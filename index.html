@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄河流域博物馆参观参考平台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/overview" aria-label="返回总览">
+      <span class="brand-mark">河</span>
+      <span class="brand-text">黄河流域博物馆参观参考平台<small>45 家馆 · 9 省 · 2019—2025</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#/overview" data-nav="overview">总览</a>
+      <a href="#/calendar" data-nav="calendar">可参观时段</a>
+      <a href="#/crowding" data-nav="crowding">拥挤度对比</a>
+      <a href="#/museum/1" data-nav="museum">单馆详情</a>
+      <a href="#/about" data-nav="about">数据说明</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="app"></main>
+<footer class="footer">
+  <div class="footer-inner">
+    <span>数据仅作课程研究 · 来源：完整数据.xlsx / 国家文物局全国博物馆年度报告信息系统</span>
+    <span>版本 v1.0 · 数据截止 2025 年度 + 2026-12 时点核验</span>
+  </div>
+</footer>
+<script src="data/bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
