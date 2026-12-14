@@ -165,6 +165,27 @@ p{margin:0 0 10px}
 .crowd-value{text-align:right;font-family:"Consolas","Courier New",monospace;font-size:12px}
 .crowd-tier{text-align:right}
 
+/* museum detail: search + same-province cards + fold */
+.museum-search-wrap{margin:12px 0 4px;max-width:760px}
+.museum-search{position:relative;margin-top:4px}
+.museum-search .input{width:100%}
+.museum-search-results{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--paper);border:1px solid var(--line);max-height:320px;overflow:auto;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.museum-search-results.open{display:block}
+.search-result{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid #e6ebe4}
+.search-result:last-child{border-bottom:0}
+.search-result:hover{background:#fbf8ee}
+.search-result strong{font-size:13px;color:var(--ink)}
+.search-result span{font-size:11px;color:var(--muted);white-space:nowrap}
+.same-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.same-item{display:block;border:1px solid var(--line);background:#fbfaf4;padding:12px 14px}
+.same-item:hover{border-color:var(--green);background:#f7f5ea}
+.same-name{font-size:14px;font-weight:600;line-height:1.4}
+.same-meta{font-size:11px;color:var(--muted);margin-top:4px}
+.same-val{font-size:12px;margin-top:8px;display:flex;align-items:center;gap:6px}
+details.fold{margin-top:6px}
+details.fold>summary{cursor:pointer;padding:8px 10px;background:#f4f7f2;border:1px solid var(--line);color:var(--green);font-size:12px;font-weight:600;margin-bottom:8px}
+details.fold>summary:hover{background:var(--sage)}
+
 /* tags */
 .tag{display:inline-block;padding:2px 7px;border:1px solid var(--line);font-size:11px;line-height:1.5;white-space:nowrap}
 .tag.free{color:var(--loose);border-color:#a9c9b6;background:#edf5ef}
@@ -332,6 +353,9 @@ p{margin:0 0 10px}
   .crowd-value{grid-area:value}
   .crowd-bar-wrap{grid-area:bar}
   .crowd-tier{grid-area:tier}
+  .same-grid{grid-template-columns:repeat(2,1fr)}
+  .search-result{flex-direction:column;align-items:flex-start;gap:2px}
+  .search-result span{white-space:normal}
   .cal-layout{grid-template-columns:1fr}
   .museum-list{position:static;height:auto;max-height:none}
   .museum-list-scroll{max-height:42vh}

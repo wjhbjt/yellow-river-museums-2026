@@ -743,13 +743,15 @@
     var rows = PANEL.filter(function (p) { return p.museumId === m.museumId; });
     var same = provinceMuseums(m.province).filter(function (x) { return x.id !== m.id; })
       .sort(function (a, b) { return (b.saturation === null ? -1 : b.saturation) - (a.saturation === null ? -1 : a.saturation); });
-    var src = SOURCES.filter(function (s) { return s.museum === m.name; }).slice(0, 10);
     app.innerHTML =
       '<div class="detail-head">' +
         '<div><div class="hero-kicker">MUSEUM DETAIL</div><h1 class="hero-title" style="font-size:30px;margin:6px 0">' + esc(m.name) + '</h1>' +
         '<div class="detail-sub">' + esc(m.province) + ' · ' + esc(m.city) + ' · ' + esc(m.systemName) + '</div>' +
         '<div class="tags">' + freeTag(m) + levelTag(m) + tierTag(m.tier) + (m.parseStatus !== '完全解析' ? '<span class="tag unknown">' + esc(m.parseStatus) + '</span>' : '') + '</div></div>' +
         '<a class="btn ghost" href="#/overview">返回总览</a>' +
+      '</div>' +
+      '<div class="museum-search-wrap"><label class="small muted" for="museum-search-input">搜索博物馆</label>' +
+        '<div class="museum-search"><input id="museum-search-input" class="input" placeholder="输入馆名、省区或地市，例如：陕西历史博物馆、山东、成都" autocomplete="off"><div id="museum-search-results" class="museum-search-results"></div></div>' +
       '</div>' +
       '<div class="kpis">' +
         '<div class="kpi"><div class="kpi-value">' + fmtWan(m.visitors2025) + '</div><div class="kpi-label">2025 年参观量</div><div class="kpi-note">精确 ' + fmt(m.visitors2025Exact) + ' 人</div></div>' +
@@ -765,7 +767,6 @@
             '<tr><th>闭馆日</th><td>' + esc(m.closedText) + '</td></tr>' +
             '<tr><th>馆方提示</th><td>' + esc(m.officialTip || '—') + '</td></tr>' +
             '<tr><th>地址</th><td>' + esc(m.address) + '</td></tr>' +
-            '<tr><th>承载量来源</th><td>' + esc(m.capacitySource || '—') + '</td></tr>' +
           '</tbody></table>' +
         '</div>' +
       '</div>' +
@@ -778,21 +779,14 @@
         '<p style="margin-top:10px">' + esc(m.highlights || '暂无代表性馆藏记录') + '</p>' +
         '<div class="small muted">据馆方公开介绍与年报系统整理；只收被点名的器物或门类。</div>' +
       '</div>' +
-      '<div class="grid grid-2 section">' +
-        '<div class="card"><div class="card-head"><div><div class="card-title">同省其他 4 家</div><div class="card-sub">按饱和度降序；未公示排后</div></div></div>' +
-          same.map(function (x) {
-            return '<a class="source-row" href="#/museum/' + x.id + '" style="display:block"><div class="s-top"><span class="s-item">' + esc(x.name) + '</span><span>' + (x.saturation === null ? '未公示' : pct(x.saturation)) + ' · ' + esc(x.tier) + '</span></div><div class="s-url">' + (x.free ? '免费' : '收费') + ' · ' + esc(x.level) + ' · ' + fmt(x.openDays) + ' 天</div></a>';
-          }).join('') +
-        '</div>' +
-        '<div class="card"><div class="card-head"><div><div class="card-title">数据来源与口径</div><div class="card-sub">完整来源表见数据说明页</div></div></div>' +
-          (m.annualReportUrl ? '<p class="small">2025 年报：<a href="' + esc(m.annualReportUrl) + '" target="_blank" rel="noopener">打开年报详情页</a></p>' : '') +
-          '<p class="small">承载量口径：' + esc(m.capacityBasis || '—') + '；核定日期：' + esc(m.capacityDate || '—') + '；可用性：' + esc(m.capacityUsability || '—') + '</p>' +
-          '<p class="small">数据备注：' + esc(m.dataNote || '—') + '</p>' +
-          '<div class="split"></div>' +
-          (src.length ? src.map(function (s) {
-            return '<div class="source-row"><div class="s-top"><span class="s-item">' + esc(s.item) + '</span><span class="muted">' + esc(s.accessDate) + '</span></div><div class="s-url">' + esc(s.value) + ' · ' + esc(s.unit) + ' · ' + esc(s.caliber) + '</div><div class="s-url">' + (s.url && s.url.indexOf('http') === 0 ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url.length > 80 ? s.url.slice(0, 80) + '…' : s.url) + '</a>' : esc(s.url || '—')) + '</div></div>';
-          }).join('') : '<div class="empty">暂无来源记录</div>') +
-        '</div>' +
+      '<div class="section card"><div class="card-head"><div><div class="card-title">同省其他 4 家</div><div class="card-sub">按饱和度降序；未公示排后；点击卡片切换</div></div></div>' +
+        '<div class="same-grid">' + same.map(function (x) {
+          return '<a class="same-item" href="#/museum/' + x.id + '">' +
+            '<div class="same-name">' + esc(x.name) + '</div>' +
+            '<div class="same-meta">' + (x.free ? '免费' : '收费') + ' · ' + esc(x.level) + ' · ' + fmt(x.openDays) + ' 天</div>' +
+            '<div class="same-val"><strong>' + (x.saturation === null ? '未公示' : pct(x.saturation)) + '</strong> ' + tierTag(x.tier) + '</div>' +
+          '</a>';
+        }).join('') + '</div>' +
       '</div>';
   }
 
@@ -812,31 +806,27 @@
       return [f.col, f.name, f.meaning, f.source, f.caliber].join(' ').indexOf(q) !== -1;
     });
     app.innerHTML =
-      '<div class="hero"><div class="hero-kicker">DATA NOTES · 口径与来源</div><h1 class="hero-title">数据说明</h1><p class="hero-sub">' + esc(META.posterYearNote) + '</p></div>' +
+      '<div class="hero"><div class="hero-kicker">DATA NOTES · 口径与来源</div><h1 class="hero-title">数据说明</h1><p class="hero-sub">本页说明平台数据的来源、字段定义、统计口径、缺失与质量情况，并提供数据文件下载。</p></div>' +
       '<div class="kpis">' +
         '<div class="kpi"><div class="kpi-value">' + META.museumCount + '</div><div class="kpi-label">博物馆</div><div class="kpi-note">9 省各 5 家</div></div>' +
         '<div class="kpi"><div class="kpi-value">' + META.panelRows + '</div><div class="kpi-label">馆-年记录</div><div class="kpi-note">45 × 2019—2025</div></div>' +
         '<div class="kpi"><div class="kpi-value">' + META.sourceRows + '</div><div class="kpi-label">来源条目</div><div class="kpi-note">逐单元格来源表</div></div>' +
         '<div class="kpi"><div class="kpi-value">' + META.fieldCount + '</div><div class="kpi-label">字段说明</div><div class="kpi-note">数据字典</div></div>' +
       '</div>' +
-      '<div class="grid grid-2">' +
-        '<div class="card"><div class="card-head"><div><div class="card-title">版本与范围</div><div class="card-sub">' + esc(META.dataFile) + ' · ' + esc(META.dataCutoff) + '</div></div></div>' +
-          '<p class="small">年度参观量 2019—2025；承载量、开放时间、馆藏为截至 2026-12 的时点核验。2026 年度值尚未公开，平台不展示 2026 年度值。</p>' +
-          '<div class="formula">承载饱和度 = 2025 参观量（人次） ÷（全年开放天数 × 日最大承载量）</div>' +
-          '<p class="small" style="margin-top:10px">三档：宽松 &lt;0.5；适中 0.5—0.9；偏挤 ≥0.9；无数字承载量=未公示。当前分布：宽松 18 / 适中 8 / 偏挤 6 / 未公示 13。若改用 0.4/0.8，分布会变成 12/12/8（敏感性说明）。</p>' +
-          '<p class="small">解析状态：完全解析 ' + (parseStats['完全解析'] || 0) + ' / 部分解析 ' + (parseStats['部分解析'] || 0) + ' / 未解析 ' + (parseStats['未解析'] || 0) + ' / 多馆区未拆分 ' + (parseStats['多馆区未拆分'] || 0) + '。</p>' +
-        '</div>' +
-        '<div class="card"><div class="card-head"><div><div class="card-title">边界</div><div class="card-sub">不做什么</div></div></div>' +
-          '<ul class="note-list">' + (META.boundaries || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
-          '<p class="small">45 家为目的性样本，不外推全国；不做实时客流。</p>' +
-        '</div>' +
+      '<div class="section card"><div class="card-head"><div><div class="card-title">版本与范围</div><div class="card-sub">' + esc(META.dataFile) + ' · ' + esc(META.dataCutoff) + '</div></div></div>' +
+        '<p class="small">年度参观量覆盖 2019—2025 年；承载量、开放时间、馆藏为截至 2026-12 的时点核验。数据共 45 家馆、315 条馆-年记录。</p>' +
+        '<div class="formula">承载饱和度 = 2025 参观量（人次） ÷（全年开放天数 × 日最大承载量）</div>' +
+        '<p class="small" style="margin-top:10px">三档：宽松 &lt;0.5；适中 0.5—0.9；偏挤 ≥0.9；无数字承载量=未公示。当前分布：宽松 18 / 适中 8 / 偏挤 6 / 未公示 13。</p>' +
+        '<p class="small">解析状态：完全解析 ' + (parseStats['完全解析'] || 0) + ' / 部分解析 ' + (parseStats['部分解析'] || 0) + ' / 未解析 ' + (parseStats['未解析'] || 0) + ' / 多馆区未拆分 ' + (parseStats['多馆区未拆分'] || 0) + '。</p>' +
       '</div>' +
       '<div class="section card"><div class="card-head"><div><div class="card-title">来源表 · ' + META.sourceRows + ' 条</div><div class="card-sub">按博物馆筛选；每条记 URL、访问日期、采集方式、覆盖、单位、口径、版权</div></div><select class="select" data-about-museum>' +
         MUSEUMS.map(function (m) { return '<option' + (m.name === state.aboutMuseum ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('') + '</select></div>' +
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>数据项</th><th>值</th><th>单位</th><th>口径</th><th>访问日期</th><th>URL</th></tr></thead><tbody>' +
+        '<details class="fold" open><summary>当前馆来源 · ' + museumSources.length + ' 条（点击展开/收起）</summary>' +
+        '<div class="table-wrap" style="max-height:420px;overflow:auto"><table class="data-table"><thead><tr><th>数据项</th><th>值</th><th>单位</th><th>口径</th><th>访问日期</th><th>URL</th></tr></thead><tbody>' +
         museumSources.map(function (s) {
           return '<tr><td>' + esc(s.item) + '</td><td>' + esc(s.value) + '</td><td>' + esc(s.unit) + '</td><td>' + esc(s.caliber) + '</td><td>' + esc(s.accessDate) + '</td><td>' + (s.url && s.url.indexOf('http') === 0 ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url.length > 56 ? s.url.slice(0, 56) + '…' : s.url) + '</a>' : esc(s.url || '—')) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
+        '</details>' +
       '</div>' +
       '<div class="grid grid-2 section">' +
         '<div class="card"><div class="card-head"><div><div class="card-title">来源类型汇总</div><div class="card-sub">按数据项计数</div></div></div>' +
@@ -971,6 +961,20 @@
 
   document.addEventListener('input', function (e) {
     var el = e.target;
+    if (el.id === 'museum-search-input') {
+      var q = el.value.trim();
+      var box = document.getElementById('museum-search-results');
+      if (!box) return;
+      if (!q) { box.innerHTML = ''; box.classList.remove('open'); return; }
+      var res = MUSEUMS.filter(function (m) {
+        return [m.name, m.systemName, m.province, m.city].join(' ').indexOf(q) !== -1;
+      }).slice(0, 8);
+      box.innerHTML = res.length ? res.map(function (m) {
+        return '<a class="search-result" href="#/museum/' + m.id + '"><strong>' + esc(m.name) + '</strong><span>' + esc(m.province) + ' · ' + esc(m.city) + ' · ' + esc(m.level) + '</span></a>';
+      }).join('') : '<div class="empty">没有匹配的博物馆</div>';
+      box.classList.add('open');
+      return;
+    }
     if (el.matches('[data-filter="search"]')) {
       var v = el.value;
       state.search = v;
@@ -985,6 +989,13 @@
       var fi = document.querySelector('[data-field-search]');
       if (fi) { fi.focus(); fi.setSelectionRange(el.value.length, el.value.length); }
       return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'museum-search-input' && e.key === 'Enter') {
+      var first = document.querySelector('#museum-search-results .search-result');
+      if (first) { e.preventDefault(); location.hash = first.getAttribute('href'); }
     }
   });
 
