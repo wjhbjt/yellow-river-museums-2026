@@ -649,54 +649,90 @@
   }
 
   /* ---------- page: crowding ---------- */
+  function crowdFiltered() {
+    var p = state.crowdingProvince, l = state.crowdingLevel;
+    return MUSEUMS.filter(function (m) {
+      return (p === '全部' || m.province === p) && (l === '全部' || m.level === l);
+    });
+  }
+  function crowdListHtml(ms) {
+    var sorted = ms.slice().sort(function (a, b) {
+      if (a.saturation === null && b.saturation === null) return a.id - b.id;
+      if (a.saturation === null) return 1;
+      if (b.saturation === null) return -1;
+      return b.saturation - a.saturation;
+    });
+    var max = 2;
+    var rows = sorted.map(function (m) {
+      var val = m.saturation;
+      var width = val === null ? 0 : Math.max(2, Math.min(100, val / max * 100));
+      var cls = val === null ? 'unknown' : tierClass(m.tier);
+      return '<a class="crowd-row" href="#/museum/' + m.id + '">' +
+        '<div class="crowd-name">' + esc(m.name) + '<span class="crowd-sub">' + esc(m.province) + ' · ' + esc(m.city) + ' · ' + esc(m.level) + '</span></div>' +
+        '<div class="crowd-bar-wrap"><span class="crowd-bar ' + cls + '" style="width:' + (val === null ? 0 : width) + '%"></span></div>' +
+        '<div class="crowd-value">' + (val === null ? '未公示' : pct(val)) + '</div>' +
+        '<div class="crowd-tier">' + tierTag(m.tier) + '</div>' +
+      '</a>';
+    }).join('');
+    return '<div class="crowd-list"><div class="crowd-head"><span>博物馆（全称）</span><span>承载饱和度</span><span>数值</span><span>档位</span></div>' + rows + '</div>';
+  }
+
   function renderCrowding() {
     var province = state.crowdingProvince;
-    var ms = provinceMuseums(province);
-    var sameItems = ms.map(function (m) { return { label: m.name, short: shortName(m.name), value: m.saturation, tier: m.tier, id: m.id }; });
-    var numeric = MUSEUMS.filter(function (m) { return m.saturation !== null; }).sort(function (a, b) { return b.saturation - a.saturation; });
-    var unknown = MUSEUMS.filter(function (m) { return m.saturation === null; });
-    var peer = state.crowdingMode === 'peer' && state.crowdingLevel !== '全部' ?
-      numeric.filter(function (m) { return m.level === state.crowdingLevel; }) : numeric;
-    var rankItems = peer.map(function (m) { return { label: m.name, value: m.saturation, tier: m.tier, id: m.id }; });
+    var level = state.crowdingLevel;
+    var filtered = crowdFiltered();
+    var numeric = filtered.filter(function (m) { return m.saturation !== null; }).sort(function (a, b) { return b.saturation - a.saturation; });
+    var unknown = filtered.filter(function (m) { return m.saturation === null; });
+    var rankItems = numeric.map(function (m) { return { label: m.name, value: m.saturation, tier: m.tier, id: m.id }; });
     var unknownPills = unknown.map(function (m) { return '<span class="pill" data-museum="' + m.id + '">' + esc(m.name) + ' · ' + esc(m.capacityLabel || '未公示') + '</span>'; }).join('');
-    var map = mapSvg(MUSEUMS, {
+    var map = mapSvg(filtered, {
       provinceFill: function (name) {
-        var a = avgSat(provinceMuseums(name));
+        if (province !== '全部' && name !== province) return '#eef2ec';
+        var ms = provinceMuseums(name).filter(function (m) { return level === '全部' || m.level === level; });
+        var a = avgSat(ms);
         if (a === null) return '#e6ece3';
         if (a < 0.5) return '#cfe2d2';
         if (a < 0.9) return '#f0d9a6';
         return '#e8b8ae';
       }
     });
+    var provStrip = PROVINCES.map(function (p) {
+      var ms = provinceMuseums(p).filter(function (m) { return level === '全部' || m.level === level; });
+      var a = avgSat(ms);
+      var t = a === null ? '未公示' : (a < 0.5 ? '宽松' : (a < 0.9 ? '适中' : '偏挤'));
+      return '<button type="button" class="province-chip' + (province === p ? ' active' : '') + '" data-province="' + p + '"><strong>' + p + '</strong><span>' + ms.length + ' 家 · ' + (a === null ? '未公示' : pct(a)) + ' · ' + t + '</span></button>';
+    }).join('');
+    var scope = (province === '全部' ? '全部省区' : province) + ' · ' + (level === '全部' ? '全部等级' : level + '馆');
+
     app.innerHTML =
-      '<div class="hero"><div class="hero-kicker">HOW CROWDED · 年度承载压力</div><h1 class="hero-title">拥挤度对比</h1><p class="hero-sub">承载饱和度 = 2025 年参观量 ÷（全年开放天数 × 日最大承载量）。它只是相对这家馆自身容量的指标，不是实时客流，也不等于物理超载。</p></div>' +
+      '<div class="hero"><div class="hero-kicker">HOW CROWDED · 年度承载压力</div><h1 class="hero-title">同省与同类馆对比</h1><p class="hero-sub">承载饱和度 = 2025 年参观量 ÷（全年开放天数 × 日最大承载量）。省区与质量等级可以同时筛选，用来比较同省馆、同级馆或两者的交集；承载压力是相对指标，不是实时客流。</p></div>' +
       '<div class="toolbar">' +
-        '<div class="field"><label>视图</label><div class="pill-row" style="margin:0"><button class="btn ' + (state.crowdingMode === 'same' ? '' : 'ghost') + ' small" data-mode="same">同省对比</button><button class="btn ' + (state.crowdingMode === 'peer' ? '' : 'ghost') + ' small" data-mode="peer">同类馆对比</button></div></div>' +
-        (state.crowdingMode === 'same' ?
-          '<div class="field"><label for="cp">省区</label><select id="cp" class="select" data-crowd-province>' + PROVINCES.map(function (p) { return '<option' + (p === province ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></div>' :
-          '<div class="field"><label for="cl">质量等级</label><select id="cl" class="select" data-crowd-level><option value="全部">全部</option>' + ['一级', '二级', '三级', '未定级'].map(function (x) { return '<option' + (x === state.crowdingLevel ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>') +
-        '<div class="spacer"></div><a class="btn ghost" href="#/overview">返回总览</a>' +
+        '<div class="field"><label for="cp">省区</label><select id="cp" class="select" data-crowd-province><option value="全部"' + (province === '全部' ? ' selected' : '') + '>全部</option>' +
+          PROVINCES.map(function (p) { return '<option' + (p === province ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
+        '</select></div>' +
+        '<div class="field"><label for="cl">质量等级（同类馆）</label><select id="cl" class="select" data-crowd-level><option value="全部"' + (level === '全部' ? ' selected' : '') + '>全部</option>' +
+          ['一级', '二级', '三级', '未定级'].map(function (x) { return '<option' + (x === level ? ' selected' : '') + '>' + x + '</option>'; }).join('') +
+        '</select></div>' +
+        '<div class="field"><label>当前筛选</label><div class="pill-row" style="margin:0"><span class="pill">' + esc(scope) + ' · ' + filtered.length + ' 家</span></div></div>' +
+        '<div class="spacer"></div><button class="btn ghost" data-crowd-reset>重置筛选</button><a class="btn ghost" href="#/overview">返回总览</a>' +
       '</div>' +
-      '<div class="grid grid-2">' +
-        '<div class="card">' +
-          '<div class="card-head"><div><div class="card-title">' + (state.crowdingMode === 'same' ? province + ' · 同省 5 馆' : '同类馆 · 按质量等级') + '</div><div class="card-sub">' + (state.crowdingMode === 'same' ? '颜色=宽松/适中/偏挤；未公示灰柱' : '完整数据未含题材类型，按质量等级对比；样本不足时自然退化') + '</div></div></div>' +
-          (state.crowdingMode === 'same' ? barVertical(sameItems, { aria: province + '同省饱和度' }) :
-            (peer.length ? barHorizontal(peer.slice(0, 10).map(function (m) { return { label: m.name, value: m.saturation, tier: m.tier, id: m.id }; }), { aria: '同类馆前10' }) + '<div class="small muted">同类馆按质量等级筛选；完整数据表未提供「题材类型」字段，因此不做题材分组。</div>' : '<div class="empty">没有符合条件的同类馆。</div>')) +
-          '<div class="legend"><span class="legend-item"><i class="dot loose"></i>宽松 &lt;0.5</span><span class="legend-item"><i class="dot mid"></i>适中 0.5—0.9</span><span class="legend-item"><i class="dot tight"></i>偏挤 ≥0.9</span><span class="legend-item"><i class="dot unknown"></i>未公示</span></div>' +
-        '</div>' +
-        '<div class="card">' +
-          '<div class="card-head"><div><div class="card-title">九省分级地图</div><div class="card-sub">省域颜色=该省可计算馆的平均饱和度；点省切换同省对比</div></div></div>' +
-          '<div class="map-wrap">' + map + '</div>' +
-          '<div class="legend"><span class="legend-item"><i class="dot loose"></i>均值 &lt;0.5</span><span class="legend-item"><i class="dot mid"></i>0.5—0.9</span><span class="legend-item"><i class="dot tight"></i>≥0.9</span><span class="legend-item"><i class="dot unknown"></i>无数据</span></div>' +
-        '</div>' +
+      '<div class="section card map-section">' +
+        '<div class="card-head"><div><div class="card-title">九省分级地图 · ' + filtered.length + ' 家</div><div class="card-sub">省域颜色=该省当前等级筛选下可计算馆的平均饱和度；点省切换省区，点馆进入详情；未选省时显示当前等级的全部馆</div></div></div>' +
+        '<div class="map-wrap map-large">' + map + '</div>' +
+        '<div class="legend"><span class="legend-item"><i class="dot loose"></i>均值 &lt;0.5</span><span class="legend-item"><i class="dot mid"></i>0.5—0.9</span><span class="legend-item"><i class="dot tight"></i>≥0.9</span><span class="legend-item"><i class="dot unknown"></i>无数据</span><span class="legend-item">点位颜色=馆的承载档位</span></div>' +
+        '<div class="province-strip">' + provStrip + '</div>' +
       '</div>' +
       '<div class="section card">' +
-        '<div class="card-head"><div><div class="card-title">拥挤度排名 · ' + rankItems.length + ' 家有数字承载量</div><div class="card-sub">按承载饱和度降序；点条形进入单馆详情。13 家未公示不参与排名。</div></div></div>' +
-        '<div class="table-wrap" style="max-height:620px">' + barHorizontal(rankItems, { aria: '拥挤度排名' }) + '</div>' +
+        '<div class="card-head"><div><div class="card-title">筛选结果 · ' + esc(scope) + '（' + filtered.length + ' 家）</div><div class="card-sub">同时按省区与质量等级筛选；名称使用全称。同类馆按质量等级，完整数据未含题材类型。</div></div></div>' +
+        (filtered.length ? crowdListHtml(filtered) : '<div class="empty">没有符合条件的博物馆。</div>') +
       '</div>' +
       '<div class="section card">' +
-        '<div class="card-head"><div><div class="card-title">13 家未公示 · 不排名</div><div class="card-sub">免预约、电话预约、疫情期值作废或空值；不用邻近馆均值或设计日接待量替代</div></div></div>' +
-        '<div class="pill-row">' + unknownPills + '</div>' +
+        '<div class="card-head"><div><div class="card-title">筛选结果排名 · ' + rankItems.length + ' 家有数字承载量</div><div class="card-sub">按承载饱和度降序；点条形进入单馆详情。未公示不参与排名。</div></div></div>' +
+        (rankItems.length ? '<div class="table-wrap" style="max-height:620px">' + barHorizontal(rankItems, { aria: '筛选结果排名' }) + '</div>' : '<div class="empty">当前筛选下没有可计算承载饱和度的馆。</div>') +
+      '</div>' +
+      '<div class="section card">' +
+        '<div class="card-head"><div><div class="card-title">未公示 · ' + unknown.length + ' 家（不排名）</div><div class="card-sub">当前筛选下无数字承载量的馆；不用邻近馆均值或设计日接待量替代</div></div></div>' +
+        (unknown.length ? '<div class="pill-row">' + unknownPills + '</div>' : '<div class="empty">当前筛选下没有未公示馆。</div>') +
         '<div class="sticky-note">承载饱和度 >1 的馆（如临汾 1.790、洛阳 1.406、陕历博 1.255）标为「限额顶满」，只说明相对该分母已满，不写「物理超载」。</div>' +
       '</div>';
   }
@@ -851,7 +887,13 @@
     var parts = raw.split('/');
     var page = parts[0];
     if (page === 'calendar') { setNav('calendar'); if (parts[1]) state.selectedId = Number(parts[1]); renderCalendar(); }
-    else if (page === 'crowding') { setNav('crowding'); if (parts[1] === 'peer') state.crowdingMode = 'peer'; else if (parts[1] === 'same') state.crowdingMode = 'same'; renderCrowding(); }
+    else if (page === 'crowding') {
+      setNav('crowding');
+      if (parts[1] === 'peer') { /* 兼容旧链接 */ }
+      else if (parts[1] && PROVINCES.indexOf(decodeURIComponent(parts[1])) !== -1) state.crowdingProvince = decodeURIComponent(parts[1]);
+      if (parts[2]) state.crowdingLevel = decodeURIComponent(parts[2]);
+      renderCrowding();
+    }
     else if (page === 'museum') { setNav('museum'); renderMuseum(parts[1] || 1); }
     else if (page === 'about') { setNav('about'); renderAbout(); }
     else { setNav('overview'); renderOverview(); }
@@ -896,6 +938,13 @@
     if (todayBtn) {
       state.todayExpanded = !state.todayExpanded;
       renderOverview();
+      return;
+    }
+    var crowdReset = e.target.closest('[data-crowd-reset]');
+    if (crowdReset) {
+      state.crowdingProvince = '全部';
+      state.crowdingLevel = '全部';
+      renderCrowding();
       return;
     }
   });

@@ -132,7 +132,9 @@ p{margin:0 0 10px}
 .map-large .map-svg{min-width:0}
 .map-svg .province-label{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .province-strip{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:12px}
-.province-chip{border:1px solid var(--line);background:#fbfaf4;padding:8px 9px;font-size:11px;line-height:1.5}
+.province-chip{border:1px solid var(--line);background:#fbfaf4;padding:8px 9px;font-size:11px;line-height:1.5;font-family:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.province-chip:hover{border-color:var(--green);background:#f6f4e8}
+.province-chip.active{border-color:var(--green);background:var(--sage)}
 .province-chip strong{display:block;color:var(--green);font-size:12px}
 .province-chip span{color:var(--muted)}
 
@@ -145,6 +147,23 @@ p{margin:0 0 10px}
 .today-meta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .today-time{font-size:12px;color:var(--green2);text-align:right;max-width:46%;line-height:1.55;align-self:center}
 .today-actions{display:flex;justify-content:center;margin-top:14px}
+
+/* crowding: full-name comparison list */
+.crowd-list{max-height:620px;overflow:auto;border:1px solid var(--line);background:var(--paper)}
+.crowd-head{display:grid;grid-template-columns:minmax(220px,1.3fr) 2fr 90px 80px;gap:12px;align-items:center;padding:9px 12px;background:var(--sage);color:var(--green);font-size:12px;font-weight:600;position:sticky;top:0;z-index:1}
+.crowd-row{display:grid;grid-template-columns:minmax(220px,1.3fr) 2fr 90px 80px;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid #e2e8e0;font-size:13px}
+.crowd-row:last-child{border-bottom:0}
+.crowd-row:hover{background:#fbf8ee}
+.crowd-name{font-weight:600;line-height:1.4;word-break:break-word}
+.crowd-sub{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:3px}
+.crowd-bar-wrap{height:14px;background:#eef2ec;border:1px solid #e2e8e0;overflow:hidden}
+.crowd-bar{display:block;height:100%}
+.crowd-bar.loose{background:var(--loose)}
+.crowd-bar.mid{background:var(--mid)}
+.crowd-bar.tight{background:var(--tight)}
+.crowd-bar.unknown{background:var(--gray);width:12%!important}
+.crowd-value{text-align:right;font-family:"Consolas","Courier New",monospace;font-size:12px}
+.crowd-tier{text-align:right}
 
 /* tags */
 .tag{display:inline-block;padding:2px 7px;border:1px solid var(--line);font-size:11px;line-height:1.5;white-space:nowrap}
@@ -307,6 +326,12 @@ p{margin:0 0 10px}
   .map-large{overflow:auto}
   .map-large .map-svg{min-width:720px}
   .section-title-row{flex-direction:column;gap:4px}
+  .crowd-head{display:none}
+  .crowd-row{grid-template-columns:1fr auto;grid-template-areas:"name value" "bar tier";gap:6px 10px}
+  .crowd-name{grid-area:name}
+  .crowd-value{grid-area:value}
+  .crowd-bar-wrap{grid-area:bar}
+  .crowd-tier{grid-area:tier}
   .cal-layout{grid-template-columns:1fr}
   .museum-list{position:static;height:auto;max-height:none}
   .museum-list-scroll{max-height:42vh}
