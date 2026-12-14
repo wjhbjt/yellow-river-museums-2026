@@ -312,7 +312,7 @@
       s += '<text x="' + (padL - 8) + '" y="' + (y + 15) + '" text-anchor="end" font-size="11" fill="#5f6f68">' + esc(label) + '</text>';
       (row.r.segments || []).forEach(function (seg) {
         var x1 = x(seg[0]), x2 = x(seg[1]);
-        s += '<rect x="' + x1 + '" y="' + y + '" width="' + Math.max(2, x2 - x1) + '" height="20" fill="#4e8c6a" opacity=".86" rx="1"><title>' + esc(label) + ' ' + seg[0] + '–' + seg[1] + '</title></rect>';
+        s += '<rect x="' + x1 + '" y="' + y + '" width="' + Math.max(2, x2 - x1) + '" height="20" fill="#3f7d5c" opacity=".9" rx="1"><title>' + esc(label) + ' ' + seg[0] + '–' + seg[1] + '</title></rect>';
         s += '<text x="' + (x1 + 3) + '" y="' + (y + 14) + '" font-size="9" fill="#fff">' + seg[0] + '–' + seg[1] + '</text>';
       });
     });
@@ -352,8 +352,9 @@
     GEO.features.forEach(function (f) {
       var p = f.properties || {};
       var name = p.name || '';
-      var fill = opts.provinceFill ? opts.provinceFill(name) : '#d5e2d2';
-      s += '<path class="province" d="' + featurePath(f, px, py) + '" fill="' + fill + '" data-province="' + esc(name) + '"><title>' + esc(name) + '</title></path>';
+      var fill = opts.provinceFill ? opts.provinceFill(name) : '#e6e0cf';
+      var selCls = (opts.selectedProvince && name === opts.selectedProvince) ? ' selected-province' : '';
+      s += '<path class="province' + selCls + '" d="' + featurePath(f, px, py) + '" fill="' + fill + '" data-province="' + esc(name) + '"><title>' + esc(name) + '</title></path>';
       var c = p.centroid || p.center;
       if (c) s += '<text class="province-label" x="' + px(c[0]) + '" y="' + py(c[1]) + '" text-anchor="middle">' + esc(name) + '</text>';
     });
@@ -361,7 +362,7 @@
       if (m.lon === null || m.lat === null) return;
       var x = px(m.lon), y = py(m.lat);
       var r = 4 + Math.min(10, Math.sqrt((m.visitors2025 || 0) / 40));
-      var color = m.tier === '宽松' ? '#4e8c6a' : m.tier === '适中' ? '#e0a33e' : m.tier === '偏挤' ? '#c4513f' : '#9aa6a0';
+      var color = m.tier === '宽松' ? '#3f7d5c' : m.tier === '适中' ? '#c8922e' : m.tier === '偏挤' ? '#b84b36' : '#9aa39b';
       s += '<circle class="point" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + color + '" data-museum="' + m.id + '"><title>' +
         esc(m.name) + ' · ' + esc(m.province) + ' · ' + fmtWan(m.visitors2025) + ' · ' + esc(m.tier) + '</title></circle>';
     });
@@ -386,7 +387,7 @@
     items.forEach(function (d, i) {
       var val = d.value, h = val === null ? 6 : Math.max(2, (val / max) * (H - padT - padB));
       var yy = H - padB - h;
-      var cls = val === null ? 'unknown' : tierClass(d.tier);
+      var cls = val === null ? 'unknown' : (d.cls || tierClass(d.tier));
       s += '<rect class="bar ' + cls + '" x="' + (x(i) - bw / 2) + '" y="' + yy + '" width="' + bw + '" height="' + h + '"' +
         (d.id ? ' data-museum="' + d.id + '"' : '') + '><title>' + esc(d.label) + ' · ' + (val === null ? '未公示' : pct(val)) + '</title></rect>';
       s += '<text class="bar-value" x="' + x(i) + '" y="' + (yy - 5) + '" text-anchor="middle">' + (val === null ? '未公示' : pct(val)) + '</text>';
@@ -487,7 +488,7 @@
       { n: '04', title: '数据说明', desc: '列明 45 家馆的数据来源、字段口径、缺失与断点，提供字段字典、质量标志与可下载数据。', href: '#/about', cta: '阅读数据说明' }
     ];
     var provItems = PROVINCES.map(function (p) {
-      return { label: p, value: provinceMuseums(p).reduce(function (s, m) { return s + (m.visitors2025 || 0); }, 0), tier: '', id: '' };
+      return { label: p, value: provinceMuseums(p).reduce(function (s, m) { return s + (m.visitors2025 || 0); }, 0), tier: '', id: '', cls: 'province' };
     });
     var provStrip = PROVINCES.map(function (p) {
       var ms = provinceMuseums(p);
@@ -686,14 +687,15 @@
     var rankItems = numeric.map(function (m) { return { label: m.name, value: m.saturation, tier: m.tier, id: m.id }; });
     var unknownPills = unknown.map(function (m) { return '<span class="pill" data-museum="' + m.id + '">' + esc(m.name) + ' · ' + esc(m.capacityLabel || '未公示') + '</span>'; }).join('');
     var map = mapSvg(filtered, {
+      selectedProvince: province !== '全部' ? province : '',
       provinceFill: function (name) {
-        if (province !== '全部' && name !== province) return '#eef2ec';
+        if (province !== '全部' && name !== province) return '#f0ebdf';
         var ms = provinceMuseums(name).filter(function (m) { return level === '全部' || m.level === level; });
         var a = avgSat(ms);
-        if (a === null) return '#e6ece3';
-        if (a < 0.5) return '#cfe2d2';
-        if (a < 0.9) return '#f0d9a6';
-        return '#e8b8ae';
+        if (a === null) return '#e8e2d2';
+        if (a < 0.5) return '#cfe0cf';
+        if (a < 0.9) return '#efd6a2';
+        return '#e4b0a2';
       }
     });
     var provStrip = PROVINCES.map(function (p) {

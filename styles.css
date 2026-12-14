@@ -1,17 +1,20 @@
 :root{
-  --ink:#1e2a28;
-  --muted:#5f6f68;
-  --green:#1f4d46;
-  --green2:#2d5a50;
-  --cream:#f7f3e8;
-  --paper:#fffdf7;
-  --sage:#dde5d9;
-  --line:#c4d0c6;
-  --loose:#4e8c6a;
-  --mid:#e0a33e;
-  --tight:#c4513f;
-  --gray:#9aa6a0;
-  --shadow:0 1px 0 rgba(31,77,70,.08);
+  --ink:#1c2622;
+  --muted:#5c6a61;
+  --green:#173f38;
+  --green2:#24584c;
+  --cream:#f3ecdc;
+  --paper:#fbf7ec;
+  --sage:#dfe5d5;
+  --line:#c9c0a9;
+  --gold:#b4863f;
+  --gold2:#d9b56e;
+  --terracotta:#b5532f;
+  --loose:#3f7d5c;
+  --mid:#c8922e;
+  --tight:#b84b36;
+  --gray:#9aa39b;
+  --shadow:0 6px 18px rgba(23,63,56,.07);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
@@ -91,7 +94,7 @@ p{margin:0 0 10px}
 /* map */
 .map-wrap{position:relative;background:#fbfaf4;border:1px solid var(--line);padding:8px}
 .map-svg{width:100%;height:auto;display:block}
-.map-svg .province{fill:#e6ece3;stroke:#fff;stroke-width:.8}
+.map-svg .province{stroke:#fff;stroke-width:.8}
 .map-svg .province.has-data{fill:#d5e2d2}
 .map-svg .province-label{font-size:13px;fill:#3f4f48;font-family:"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:none}
 .map-svg .point{cursor:pointer;stroke:#fff;stroke-width:1}
@@ -366,3 +369,148 @@ details.fold>summary:hover{background:var(--sage)}
   .detail-head{flex-direction:column}
   .data-table{min-width:760px}
 }
+
+/* ============================================================
+   2026-12 视觉升级：黄河 · 纸本 · 博物馆
+   ============================================================ */
+body{
+  background-color:#f1e8d6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='130' viewBox='0 0 260 130'%3E%3Cg fill='none' stroke='%23b4863f' stroke-opacity='.08' stroke-width='1'%3E%3Cpath d='M0 30 C40 0 80 60 120 30 S200 0 260 30'/%3E%3Cpath d='M0 70 C40 40 80 100 120 70 S200 40 260 70'/%3E%3Cpath d='M0 110 C40 80 80 140 120 110 S200 80 260 110'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 0%, rgba(180,134,63,.14), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(23,63,56,.10), transparent 46%),
+    linear-gradient(180deg,#f5eedf 0%, #f1e8d6 100%);
+  background-size:260px 130px, auto, auto, auto;
+  background-attachment:fixed;
+}
+
+/* 顶部：墨绿底 + 鎏金线 + 朱砂印 */
+.topbar{background:linear-gradient(90deg,#102f2a 0%,#173f38 55%,#1d4a41 100%);border-bottom:1px solid rgba(217,181,110,.6);box-shadow:0 4px 18px rgba(16,47,42,.22)}
+.brand-mark{background:var(--terracotta);border:1px solid rgba(251,247,236,.5);color:#fbf7ec;font-family:"Songti SC","STSong","SimSun",serif;font-weight:700;font-size:23px;box-shadow:inset 0 0 0 2px rgba(251,247,236,.18)}
+.brand-text{font-size:20px;letter-spacing:.08em}
+.brand-text small{color:rgba(247,231,194,.74);letter-spacing:.1em}
+.nav a{color:rgba(247,231,194,.78);border:0;border-bottom:2px solid transparent;border-radius:0;padding:7px 12px 5px;letter-spacing:.06em}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a.active{background:transparent;color:#f7e7c2;border-color:transparent;border-bottom:2px solid var(--gold2)}
+
+/* 首页主视觉：纸本卷轴 + 黄河水纹 + 大字水印 */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fffaf0 0%,#f6edd9 100%);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:2px;padding:34px 34px 30px;box-shadow:0 12px 34px rgba(23,63,56,.09)}
+.hero > *{position:relative;z-index:1}
+.hero::after{content:"河";position:absolute;right:22px;bottom:-64px;z-index:0;font-family:"Songti SC","STSong","SimSun",serif;font-size:260px;line-height:1;font-weight:700;color:rgba(180,134,63,.10);pointer-events:none}
+.hero-kicker{color:var(--gold);letter-spacing:.22em;font-size:11px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hero-kicker::before{content:"";display:inline-block;width:32px;height:1px;background:var(--gold)}
+.hero-title{font-size:42px;letter-spacing:.06em;color:var(--green);margin:10px 0 12px;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.hero-sub{color:#3d4a43;font-size:15px;line-height:1.9;max-width:880px}
+.hero-note{color:var(--muted);font-size:12px;border-left:2px solid var(--gold);padding-left:10px;margin-top:10px}
+.hero-actions{margin-top:16px}
+
+/* 按钮：墨绿、鎏金描边 */
+.btn{border-radius:2px;letter-spacing:.06em;box-shadow:0 2px 0 rgba(23,63,56,.16);transition:background .18s,border-color .18s,transform .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:rgba(251,247,236,.45);border-color:var(--gold);color:var(--green)}
+.btn.ghost:hover{background:rgba(180,134,63,.13)}
+
+/* 卡片：纸本、细金线、浅阴影 */
+.card{background:linear-gradient(180deg,#fffdf7 0%,#fbf7ec 100%);border:1px solid var(--line);border-top:2px solid rgba(180,134,63,.55);border-radius:2px;box-shadow:0 8px 22px rgba(23,63,56,.06)}
+.card-title{letter-spacing:.03em}
+.card-sub{letter-spacing:.01em}
+
+/* 数字卡：大字号宋体 + 金线 */
+.kpi{background:linear-gradient(160deg,#fffdf7 0%,#f7efdd 100%);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;padding:18px 20px;box-shadow:0 6px 16px rgba(23,63,56,.05)}
+.kpi-value{font-size:40px;color:var(--green);letter-spacing:.02em}
+.kpi-label{font-size:12px;letter-spacing:.06em;color:#4b5a52}
+.kpi-note{color:var(--muted)}
+
+/* 章节标题：左侧金线 */
+.section-title-row h2{position:relative;padding-left:14px;letter-spacing:.04em}
+.section-title-row h2::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;background:var(--gold);border-radius:1px}
+
+/* 平台功能卡：大号编号、悬浮 */
+.feature-card{background:linear-gradient(160deg,#fffdf6 0%,#f7efdd 100%);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:2px;box-shadow:0 8px 20px rgba(23,63,56,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+.feature-card:nth-child(2){border-top-color:var(--terracotta)}
+.feature-card:nth-child(3){border-top-color:var(--loose)}
+.feature-card:nth-child(4){border-top-color:var(--green2)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,63,56,.12);background:#fffdf7;border-color:var(--gold)}
+.feature-num{font-size:34px;line-height:1;color:rgba(180,134,63,.55);letter-spacing:.04em}
+.feature-card h3{font-size:22px;letter-spacing:.05em;margin-top:8px}
+.feature-card .cta{color:var(--terracotta);letter-spacing:.06em}
+
+/* 地图：内嵌画框 + 纸底 */
+.map-wrap{background:linear-gradient(180deg,#f9f3e4,#f4ebd8);border:1px solid var(--line);border-radius:2px;padding:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 6px #fbf7ec,inset 0 0 0 7px rgba(180,134,63,.32),0 6px 16px rgba(23,63,56,.05)}
+.map-large{padding:14px}
+.map-svg .province{stroke:#fbf7ec;stroke-width:1.2}
+.map-svg .province-label{font-family:"Songti SC","STSong","SimSun",serif;font-weight:700;fill:#33463f}
+.map-svg .point{stroke:#fbf7ec;stroke-width:1.5}
+.map-svg .province.selected-province{stroke:var(--gold);stroke-width:2.6}
+.bar.province{fill:var(--green2)}
+.province-chip{background:#fffdf6;border:1px solid var(--line);border-left:3px solid rgba(180,134,63,.55);border-radius:2px}
+.province-chip.active{background:var(--green);border-color:var(--green);border-left-color:var(--gold2)}
+.province-chip.active strong{color:#f7e7c2}
+.province-chip.active span{color:rgba(247,231,194,.78)}
+
+/* 今日可参观 */
+.today-item{background:#fffdf6;border:1px solid var(--line);border-left:3px solid rgba(180,134,63,.55);border-radius:2px;box-shadow:0 4px 10px rgba(23,63,56,.04);transition:transform .18s,box-shadow .18s,border-color .18s}
+.today-item:hover{transform:translateY(-2px);background:#fbf7ec;border-color:var(--gold);box-shadow:0 8px 18px rgba(23,63,56,.09)}
+.today-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:15px;font-weight:700;letter-spacing:.02em}
+.today-time{color:var(--green2)}
+
+/* 工具栏与表单 */
+.toolbar{background:linear-gradient(180deg,#fffdf7,#fbf7ec);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;box-shadow:0 4px 12px rgba(23,63,56,.05)}
+.select,.input{background:#fffdf6;border:1px solid var(--line);border-radius:2px}
+.select:focus,.input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(180,134,63,.18);outline:none}
+
+/* 表格与滚动区 */
+.table-wrap{border:1px solid var(--line);border-radius:2px;box-shadow:0 4px 12px rgba(23,63,56,.04)}
+.data-table th{background:linear-gradient(180deg,#e9e3d1,#dfe5d5);color:var(--green);border-bottom:2px solid var(--gold);font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.03em}
+.data-table tr:hover td{background:#fbf4e4}
+.crowd-list{border:1px solid var(--line);border-radius:2px;box-shadow:0 4px 12px rgba(23,63,56,.04)}
+.crowd-head{background:linear-gradient(180deg,#e9e3d1,#dfe5d5);border-bottom:2px solid var(--gold);letter-spacing:.04em}
+.crowd-row:hover{background:#fbf4e4}
+.crowd-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:14px;letter-spacing:.02em}
+.crowd-bar-wrap{background:#eee9dc;border:1px solid #ddd5c2}
+
+/* 单馆详情：搜索、同省卡片、折叠来源 */
+.museum-search-results{border:1px solid var(--gold);box-shadow:0 12px 28px rgba(23,63,56,.16)}
+.search-result strong{font-family:"Songti SC","STSong","SimSun",serif}
+.same-item{background:linear-gradient(160deg,#fffdf6,#f7efdd);border:1px solid var(--line);border-left:3px solid rgba(180,134,63,.55);border-radius:2px;box-shadow:0 4px 10px rgba(23,63,56,.04);transition:transform .18s,box-shadow .18s,border-color .18s}
+.same-item:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 18px rgba(23,63,56,.09)}
+.same-name{font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.02em}
+details.fold>summary{background:linear-gradient(90deg,#f4efe0,#fbf7ec);border:1px solid var(--line);border-left:3px solid var(--gold);color:var(--green);letter-spacing:.03em}
+details.fold>summary:hover{background:#f1e8d6}
+
+/* 开放日历：纸格、金框 */
+.month-weekday{background:linear-gradient(180deg,#e9e3d1,#dfe5d5);border-bottom:2px solid var(--gold);letter-spacing:.06em}
+.month-cell{background:#fffdf6;border:1px solid #d8d0bd;border-radius:2px;transition:border-color .15s,background .15s}
+.month-cell:hover{border-color:var(--gold);background:#fbf6ea}
+.month-cell.status-closed{background:#f9ece7}
+.month-cell.status-partial{background:#f8efdc}
+.month-cell.status-unknown{background:#f0ede6}
+.month-cell.selected{outline:2px solid var(--gold);outline-offset:-2px;box-shadow:inset 0 0 0 1px rgba(180,134,63,.25)}
+.month-cell.today{box-shadow:inset 0 0 0 2px var(--green)}
+.day-detail{background:linear-gradient(180deg,#fffdf6,#f8f1e1);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px}
+.info-list dt{color:#7a5a2a}
+.detail-side .card{position:relative;overflow:hidden}
+.detail-side .card > *{position:relative;z-index:1}
+.detail-side .card::after{content:"馆";position:absolute;right:16px;bottom:-34px;z-index:0;font-family:"Songti SC","STSong","SimSun",serif;font-size:150px;line-height:1;color:rgba(180,134,63,.07);pointer-events:none}
+
+/* 折叠、提示与公式 */
+.sticky-note{background:#f7efdd;border-left:3px solid var(--gold);color:#6d5a36}
+.formula{background:#f7f1e2;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px}
+.pill{background:#fffdf6;border:1px solid var(--line)}
+.chart-svg .grid-line{stroke:#e6dfcf}
+.chart-svg .band{fill:#e9e2d1}
+
+/* 页脚 */
+.footer{background:linear-gradient(90deg,#102f2a,#173f38);border-top:1px solid rgba(217,181,110,.55);color:rgba(247,231,194,.78)}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important}
+}
+@media (max-width:760px){
+  .hero{padding:22px 16px}
+  .hero::after{font-size:180px;right:8px;bottom:-40px}
+  .hero-title{font-size:27px}
+  .hero-kicker{letter-spacing:.12em}
+  .kpi-value{font-size:34px}
+}
+
