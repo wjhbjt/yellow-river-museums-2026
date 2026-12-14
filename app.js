@@ -488,6 +488,24 @@
   }
 
   /* ---------- page: overview ---------- */
+  function animateCountUp() {
+    var els = document.querySelectorAll('[data-count]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Array.prototype.forEach.call(els, function (el) {
+      var target = Number(el.getAttribute('data-count'));
+      if (!isFinite(target) || reduce) { el.textContent = String(target); return; }
+      var start = null, dur = 650;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = String(v);
+        if (p < 1) requestAnimationFrame(step); else el.textContent = String(target);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
   function todayOpen() {
     return MUSEUMS.filter(function (m) {
       return openTodayInfo(m).open;
@@ -543,7 +561,7 @@
         '<div class="hero-art" aria-hidden="true">' + heroArtSvg() + '</div>' +
       '</section>' +
       '<div class="kpis">' + kpi.map(function (k) {
-        return '<div class="kpi"><div class="kpi-value">' + k[0] + '</div><div class="kpi-label">' + k[1] + '</div><div class="kpi-note">' + k[2] + '</div></div>';
+        return '<div class="kpi"><div class="kpi-value" data-count="' + k[0] + '">' + k[0] + '</div><div class="kpi-label">' + k[1] + '</div><div class="kpi-note">' + k[2] + '</div></div>';
       }).join('') + '</div>' +
       '<div class="section"><div class="section-title-row"><h2>平台功能</h2><span class="muted">从四个入口进入分析视图</span></div>' +
         '<div class="feature-grid">' + features.map(function (f) {
@@ -563,6 +581,7 @@
         '<div class="card-head"><div><div class="card-title">九省 2025 年参观量合计</div><div class="card-sub">单位：万人次；点条形进入该省同省对比</div></div></div>' +
         barVertical(provItems, { aria: '九省2025参观量合计' }) +
       '</div>';
+    animateCountUp();
   }
 
   /* ---------- page: calendar ---------- */

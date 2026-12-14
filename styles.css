@@ -419,7 +419,8 @@ body{
 .card-sub{letter-spacing:.01em}
 
 /* 数字卡：大字号宋体 + 金线 */
-.kpi{background:linear-gradient(160deg,#fffdf7 0%,#f7efdd 100%);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;padding:18px 20px;box-shadow:0 6px 16px rgba(23,63,56,.05)}
+.kpi{background:linear-gradient(160deg,#fffdf7 0%,#f7efdd 100%);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;padding:18px 20px;box-shadow:0 6px 16px rgba(23,63,56,.05);transition:transform .18s,box-shadow .18s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,63,56,.09)}
 .kpi-value{font-size:40px;color:var(--green);letter-spacing:.02em}
 .kpi-label{font-size:12px;letter-spacing:.06em;color:#4b5a52}
 .kpi-note{color:var(--muted)}
