@@ -397,13 +397,13 @@ body{
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fffaf0 0%,#f6edd9 100%);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:2px;padding:34px 34px 30px;box-shadow:0 12px 34px rgba(23,63,56,.09)}
 .hero{isolation:isolate}
 .hero > *:not(.hero-art){position:relative;z-index:2}
-.hero::after{content:"河";position:absolute;right:22px;bottom:-64px;z-index:0;font-family:"Songti SC","STSong","SimSun",serif;font-size:260px;line-height:1;font-weight:700;color:rgba(180,134,63,.10);pointer-events:none}
-.hero-art{position:absolute;right:24px;bottom:8px;z-index:1;width:300px;max-width:36%;opacity:.6;pointer-events:none}
+.hero::before{content:"黄河";position:absolute;top:22px;right:26px;z-index:2;writing-mode:vertical-rl;background:var(--terracotta);color:#fbf7ec;font-family:"Songti SC","STSong","SimSun",serif;font-size:13px;line-height:1.2;padding:6px 4px;border:1px solid rgba(251,247,236,.5);box-shadow:inset 0 0 0 2px rgba(251,247,236,.18);letter-spacing:.1em;pointer-events:none}
+.hero-art{position:absolute;right:24px;bottom:8px;z-index:1;width:300px;max-width:36%;opacity:.65;pointer-events:none}
 .hero-art svg{width:100%;height:auto;display:block}
-.hero-kicker{color:var(--gold);letter-spacing:.22em;font-size:11px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hero-kicker{color:#8a642a;letter-spacing:.22em;font-size:11px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .hero-kicker::before{content:"";display:inline-block;width:32px;height:1px;background:var(--gold)}
 .hero-title{font-size:42px;letter-spacing:.06em;color:var(--green);margin:10px 0 12px;text-shadow:0 1px 0 rgba(255,255,255,.65)}
-.hero-sub{color:#3d4a43;font-size:15px;line-height:1.9;max-width:880px}
+.hero-sub{color:#3d4a43;font-size:15px;line-height:1.9;max-width:min(880px, calc(100% - 320px));text-wrap:pretty}
 .hero-note{color:var(--muted);font-size:12px;border-left:2px solid var(--gold);padding-left:10px;margin-top:10px}
 .hero-actions{margin-top:16px}
 
@@ -435,9 +435,17 @@ body{
 .feature-card:nth-child(3){border-top-color:var(--loose)}
 .feature-card:nth-child(4){border-top-color:var(--green2)}
 .feature-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,63,56,.12);background:#fffdf7;border-color:var(--gold)}
-.feature-num{font-size:34px;line-height:1;color:rgba(180,134,63,.55);letter-spacing:.04em}
+.feature-num{font-size:34px;line-height:1;color:#a97b35;letter-spacing:.04em}
 .feature-card h3{font-size:22px;letter-spacing:.05em;margin-top:8px}
-.feature-card .cta{color:var(--terracotta);letter-spacing:.06em}
+.feature-card .cta{color:#9c4426;letter-spacing:.06em}
+.feature-card{position:relative;overflow:hidden}
+.feature-card p{padding-right:58px}
+.feature-art{position:absolute;right:12px;bottom:8px;width:88px;height:88px;color:var(--gold);opacity:.16;pointer-events:none}
+.feature-art svg{width:100%;height:100%;display:block}
+.card{position:relative}
+.card::after{content:"";position:absolute;top:8px;right:8px;width:16px;height:16px;border-top:1px solid rgba(180,134,63,.5);border-right:1px solid rgba(180,134,63,.5);pointer-events:none}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
 
 /* 地图：内嵌画框 + 纸底 */
 .map-wrap{background:linear-gradient(180deg,#f9f3e4,#f4ebd8);border:1px solid var(--line);border-radius:2px;padding:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 6px #fbf7ec,inset 0 0 0 7px rgba(180,134,63,.32),0 6px 16px rgba(23,63,56,.05)}
@@ -513,11 +521,12 @@ details.fold>summary:hover{background:#f1e8d6}
 .footer{background:linear-gradient(90deg,#102f2a,#173f38);border-top:1px solid rgba(217,181,110,.55);color:rgba(247,231,194,.78)}
 
 @media (prefers-reduced-motion: reduce){
-  *{transition:none!important}
+  *{transition:none!important;animation:none!important}
 }
 @media (max-width:760px){
   .hero{padding:22px 16px}
-  .hero::after{font-size:180px;right:8px;bottom:-40px}
+  .hero::before{display:none}
+  .hero-sub{max-width:100%}
   .hero-title{font-size:27px}
   .hero-kicker{letter-spacing:.12em}
   .hero-art{display:none}

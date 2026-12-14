@@ -488,24 +488,6 @@
   }
 
   /* ---------- page: overview ---------- */
-  function animateCountUp() {
-    var els = document.querySelectorAll('[data-count]');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    Array.prototype.forEach.call(els, function (el) {
-      var target = Number(el.getAttribute('data-count'));
-      if (!isFinite(target) || reduce) { el.textContent = String(target); return; }
-      var start = null, dur = 650;
-      function step(ts) {
-        if (start === null) start = ts;
-        var p = Math.min(1, (ts - start) / dur);
-        var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        el.textContent = String(v);
-        if (p < 1) requestAnimationFrame(step); else el.textContent = String(target);
-      }
-      requestAnimationFrame(step);
-    });
-  }
-
   function todayOpen() {
     return MUSEUMS.filter(function (m) {
       return openTodayInfo(m).open;
@@ -521,11 +503,17 @@
     ];
     var today = todayOpen();
     var showToday = state.todayExpanded ? today : today.slice(0, 4);
+    var featureArt = {
+      calendar: '<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="18" y="24" width="84" height="76" rx="4"/><path d="M18 44 H102 M36 16 V32 M84 16 V32"/><circle cx="60" cy="72" r="16"/><path d="M60 62 V72 L68 78"/></g></svg>',
+      river: '<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 54 C24 40 40 68 58 54 S92 40 114 54"/><path d="M6 74 C24 60 40 88 58 74 S92 60 114 74"/><path d="M6 94 C24 80 40 108 58 94 S92 80 114 94"/><circle cx="36" cy="30" r="5"/><circle cx="60" cy="24" r="5"/><circle cx="84" cy="30" r="5"/></g></svg>',
+      museum: '<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 48 L60 22 L108 48"/><path d="M22 48 H98 V96 H22 Z"/><path d="M34 48 V96 M50 48 V96 M70 48 V96 M86 48 V96"/><path d="M12 100 H108"/></g></svg>',
+      book: '<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 24 H80 A12 12 0 0 1 92 36 V96 H36 A12 12 0 0 1 24 84 Z"/><path d="M36 24 V96"/><path d="M48 46 H80 M48 60 H80 M48 74 H72"/></g></svg>'
+    };
     var features = [
-      { n: '01', title: '可参观时段', desc: '按馆区与季节查看每周开放日历、闭馆日与全年开放天数，区分固定闭馆、节假日例外与未注明状态。', href: '#/calendar', cta: '查看开放日历' },
-      { n: '02', title: '拥挤度对比', desc: '以 2025 年参观量、开放天数与日最大承载量计算承载饱和度，支持同省与同类馆对比，并单列未公示馆。', href: '#/crowding', cta: '比较承载压力' },
-      { n: '03', title: '单馆详情', desc: '汇总单馆开放信息、承载量、2019—2025 年参观量、馆藏规模与代表性馆藏，附年报与来源。', href: '#/museum/1', cta: '查看单馆详情' },
-      { n: '04', title: '数据说明', desc: '列明 45 家馆的数据来源、字段口径、缺失与断点，提供字段字典、质量标志与可下载数据。', href: '#/about', cta: '阅读数据说明' }
+      { n: '01', title: '可参观时段', desc: '按馆区与季节查看每周开放日历、闭馆日与全年开放天数，区分固定闭馆、节假日例外与未注明状态。', href: '#/calendar', cta: '查看开放日历', art: featureArt.calendar },
+      { n: '02', title: '拥挤度对比', desc: '以 2025 年参观量、开放天数与日最大承载量计算承载饱和度，支持同省与同类馆对比，并单列未公示馆。', href: '#/crowding', cta: '比较承载压力', art: featureArt.river },
+      { n: '03', title: '单馆详情', desc: '汇总单馆开放信息、承载量、2019—2025 年参观量、馆藏规模与代表性馆藏，附年报与来源。', href: '#/museum/1', cta: '查看单馆详情', art: featureArt.museum },
+      { n: '04', title: '数据说明', desc: '列明 45 家馆的数据来源、字段口径、缺失与断点，提供字段字典、质量标志与可下载数据。', href: '#/about', cta: '阅读数据说明', art: featureArt.book }
     ];
     var provItems = PROVINCES.map(function (p) {
       return { label: p, value: provinceMuseums(p).reduce(function (s, m) { return s + (m.visitors2025 || 0); }, 0), tier: '', id: '', cls: 'province' };
@@ -561,11 +549,11 @@
         '<div class="hero-art" aria-hidden="true">' + heroArtSvg() + '</div>' +
       '</section>' +
       '<div class="kpis">' + kpi.map(function (k) {
-        return '<div class="kpi"><div class="kpi-value" data-count="' + k[0] + '">' + k[0] + '</div><div class="kpi-label">' + k[1] + '</div><div class="kpi-note">' + k[2] + '</div></div>';
+        return '<div class="kpi"><div class="kpi-value">' + k[0] + '</div><div class="kpi-label">' + k[1] + '</div><div class="kpi-note">' + k[2] + '</div></div>';
       }).join('') + '</div>' +
       '<div class="section"><div class="section-title-row"><h2>平台功能</h2><span class="muted">从四个入口进入分析视图</span></div>' +
         '<div class="feature-grid">' + features.map(function (f) {
-          return '<a class="feature-card" href="' + f.href + '"><div class="feature-num">' + f.n + '</div><h3>' + f.title + '</h3><p>' + f.desc + '</p><div class="cta">' + f.cta + ' →</div></a>';
+          return '<a class="feature-card" href="' + f.href + '"><div class="feature-num">' + f.n + '</div><h3>' + f.title + '</h3><p>' + f.desc + '</p><div class="cta">' + f.cta + ' →</div><div class="feature-art" aria-hidden="true">' + f.art + '</div></a>';
         }).join('') + '</div></div>' +
       '<div class="section card map-section">' +
         '<div class="card-head"><div><div class="card-title">省域分布 · 45 家重点博物馆</div><div class="card-sub">点位颜色表示承载档位，点位大小表示 2025 年参观量；点击省份进入同省对比，点击馆进入详情</div></div></div>' +
@@ -581,7 +569,6 @@
         '<div class="card-head"><div><div class="card-title">九省 2025 年参观量合计</div><div class="card-sub">单位：万人次；点条形进入该省同省对比</div></div></div>' +
         barVertical(provItems, { aria: '九省2025参观量合计' }) +
       '</div>';
-    animateCountUp();
   }
 
   /* ---------- page: calendar ---------- */
@@ -759,7 +746,7 @@
     var scope = (province === '全部' ? '全部省区' : province) + ' · ' + (level === '全部' ? '全部等级' : level + '馆');
 
     app.innerHTML =
-      '<div class="hero"><div class="hero-kicker">HOW CROWDED · 年度承载压力</div><h1 class="hero-title">同省与同类馆对比</h1><p class="hero-sub">承载饱和度 = 2025 年参观量 ÷（全年开放天数 × 日最大承载量）。省区与质量等级可以同时筛选，用来比较同省馆、同级馆或两者的交集；承载压力是相对指标，不是实时客流。</p></div>' +
+      '<div class="hero"><div class="hero-kicker">HOW CROWDED · 年度承载压力</div><h1 class="hero-title">同省与同类馆对比</h1><p class="hero-sub">承载饱和度 = 2025 年参观量 ÷（全年开放天数 × 日最大承载量）。省区与质量等级可以同时筛选，用来比较同省馆、同级馆或两者的交集；承载压力是相对指标，不是实时客流。</p><div class="hero-art" aria-hidden="true">' + heroArtSvg() + '</div></div>' +
       '<div class="toolbar">' +
         '<div class="field"><label for="cp">省区</label><select id="cp" class="select" data-crowd-province><option value="全部"' + (province === '全部' ? ' selected' : '') + '>全部</option>' +
           PROVINCES.map(function (p) { return '<option' + (p === province ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
@@ -860,7 +847,7 @@
       return [f.col, f.name, f.meaning, f.source, f.caliber].join(' ').indexOf(q) !== -1;
     });
     app.innerHTML =
-      '<div class="hero"><div class="hero-kicker">DATA NOTES · 口径与来源</div><h1 class="hero-title">数据说明</h1><p class="hero-sub">本页说明平台数据的来源、字段定义、统计口径、缺失与质量情况，并提供数据文件下载。</p></div>' +
+      '<div class="hero"><div class="hero-kicker">DATA NOTES · 口径与来源</div><h1 class="hero-title">数据说明</h1><p class="hero-sub">本页说明平台数据的来源、字段定义、统计口径、缺失与质量情况，并提供数据文件下载。</p><div class="hero-art" aria-hidden="true">' + heroArtSvg() + '</div></div>' +
       '<div class="kpis">' +
         '<div class="kpi"><div class="kpi-value">' + META.museumCount + '</div><div class="kpi-label">博物馆</div><div class="kpi-note">9 省各 5 家</div></div>' +
         '<div class="kpi"><div class="kpi-value">' + META.panelRows + '</div><div class="kpi-label">馆-年记录</div><div class="kpi-note">45 × 2019—2025</div></div>' +
