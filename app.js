@@ -26,6 +26,7 @@
     tier: '全部',
     search: '',
     month: (new Date().getMonth() + 1),
+    selectedDay: new Date().getDate(),
     selectedId: MUSEUMS.length ? MUSEUMS[0].id : 1,
     ruleChoice: {},
     todayExpanded: false,
@@ -183,6 +184,95 @@
     return h;
   }
 
+  function shortSegs(segs) {
+    return (segs || []).map(function (s) { return s[0].replace(':00', '') + '–' + s[1].replace(':00', ''); }).join('/');
+  }
+  function statusLabel(s) {
+    return s === 'open' ? '开馆' : s === 'closed' ? '闭馆' : s === 'partial' ? '部分馆区开放' : '未注明';
+  }
+  function dayDetail(m, month, day, choice) {
+    var year = new Date().getFullYear();
+    var date = new Date(year, month - 1, day);
+    var wd = ((date.getDay() + 6) % 7) + 1;
+    var zones = (m.zones || []).map(function (z) {
+      var rule = chooseRule(z, month, wd, choice);
+      var closed = rule ? (rule.closedWeekdays || []).indexOf(wd) !== -1 : false;
+      var segs = rule ? (rule.segments || []) : [];
+      var status = !rule ? 'unknown' : (closed ? 'closed' : (segs.length ? 'open' : 'unknown'));
+      return { zone: z.zone || '', status: status, segments: segs, rule: rule, note: ruleNote(rule) };
+    });
+    var openCount = zones.filter(function (z) { return z.status === 'open'; }).length;
+    var closedCount = zones.filter(function (z) { return z.status === 'closed'; }).length;
+    var unknownCount = zones.filter(function (z) { return z.status === 'unknown'; }).length;
+    var status;
+    if (!zones.length) status = 'unknown';
+    else if (openCount === zones.length) status = 'open';
+    else if (openCount > 0) status = 'partial';
+    else if (closedCount === zones.length) status = 'closed';
+    else if (closedCount > 0) status = 'partial';
+    else status = 'unknown';
+    return { date: date, wd: wd, zones: zones, status: status, openCount: openCount, closedCount: closedCount, unknownCount: unknownCount };
+  }
+  function monthCalendarHtml(m, year, month, choice, selectedDay) {
+    var first = new Date(year, month - 1, 1);
+    var start = (first.getDay() + 6) % 7;
+    var days = new Date(year, month, 0).getDate();
+    var today = new Date();
+    var isCurrent = today.getFullYear() === year && today.getMonth() + 1 === month;
+    var h = '<div class="month-grid">';
+    WEEK.forEach(function (d) { h += '<div class="month-weekday">' + d + '</div>'; });
+    for (var i = 0; i < start; i++) h += '<div class="month-cell blank"></div>';
+    for (var d = 1; d <= days; d++) {
+      var info = dayDetail(m, month, d, choice);
+      var cls = 'status-' + info.status;
+      if (isCurrent && today.getDate() === d) cls += ' today';
+      if (d === selectedDay) cls += ' selected';
+      var hours = '';
+      if (info.status === 'open' && info.zones.length === 1) {
+        hours = info.zones[0].segments.length > 1 ? '多时段' : shortSegs(info.zones[0].segments);
+      } else if (info.zones.length > 1) {
+        hours = info.openCount + '/' + info.zones.length + ' 区';
+      } else if (info.status === 'unknown') {
+        hours = '未注明';
+      }
+      var title = month + '月' + d + '日 · ' + statusLabel(info.status);
+      h += '<button type="button" class="month-cell ' + cls + '" data-day="' + d + '" title="' + esc(title) + '">' +
+        '<span class="month-date">' + d + '</span><span class="month-dot"></span>' +
+        (hours ? '<span class="month-hours">' + esc(hours) + '</span>' : '') + '</button>';
+    }
+    var total = start + days;
+    while (total % 7 !== 0) { h += '<div class="month-cell blank"></div>'; total++; }
+    h += '</div>';
+    return h;
+  }
+  function monthSummaryHtml(m, year, month, choice) {
+    var days = new Date(year, month, 0).getDate();
+    var c = { open: 0, closed: 0, partial: 0, unknown: 0 };
+    for (var d = 1; d <= days; d++) c[dayDetail(m, month, d, choice).status]++;
+    var parts = [];
+    if (c.open) parts.push('<span class="pill"><i class="dot loose"></i> 开馆 ' + c.open + ' 天</span>');
+    if (c.closed) parts.push('<span class="pill"><i class="dot tight"></i> 闭馆 ' + c.closed + ' 天</span>');
+    if (c.partial) parts.push('<span class="pill"><i class="dot mid"></i> 部分 ' + c.partial + ' 天</span>');
+    if (c.unknown) parts.push('<span class="pill"><i class="dot unknown"></i> 未注明 ' + c.unknown + ' 天</span>');
+    return '<div class="month-summary"><span class="small muted">本月 ' + days + ' 天：</span>' + parts.join('') + '</div>';
+  }
+  function dayDetailHtml(m, month, day, choice) {
+    var info = dayDetail(m, month, day, choice);
+    var tagCls = info.status === 'open' ? 'loose' : info.status === 'closed' ? 'tight' : info.status === 'partial' ? 'mid' : 'unknown';
+    var h = '<div class="day-detail"><div class="day-detail-head"><strong>' + month + '月' + day + '日 · ' + WEEK[info.wd - 1] + '</strong><span class="tag ' + tagCls + '">' + statusLabel(info.status) + '</span></div><div class="day-zone-list">';
+    info.zones.forEach(function (z) {
+      var zlabel = z.status === 'open' ? '开馆' : z.status === 'closed' ? '闭馆' : '未注明';
+      var zcls = z.status === 'open' ? 'loose' : z.status === 'closed' ? 'tight' : 'unknown';
+      var time = z.status === 'open' ? z.segments.map(function (s) { return s[0] + '–' + s[1]; }).join(' / ') : '';
+      h += '<div class="day-zone"><span class="day-zone-name">' + esc(z.zone || '本馆') + '</span>' +
+        '<span class="tag ' + zcls + '">' + zlabel + '</span>' +
+        (time ? '<span class="day-zone-time">' + esc(time) + '</span>' : '') +
+        (z.note ? '<span class="day-zone-note">' + esc(z.note) + '</span>' : '') + '</div>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
   function hoursSvg(m, month, choice) {
     var rows = [];
     (m.zones || []).forEach(function (z) {
@@ -202,7 +292,8 @@
       if (!seen[k]) { seen[k] = 1; uniq.push(x); }
     });
     if (!uniq.length) return '<div class="empty">原文未给出可解析时段</div>';
-    var W = 760, rowH = 34, padL = 112, padR = 16, padT = 22, padB = 30;
+    if (!uniq.some(function (x) { return (x.r.segments || []).length; })) return '<div class="empty">原文未给出可解析时段</div>';
+    var W = 760, rowH = 34, padL = 160, padR = 16, padT = 22, padB = 30;
     var H = padT + padB + uniq.length * rowH;
     var start = 7 * 60, end = 22 * 60;
     function x(t) {
@@ -470,6 +561,29 @@
       '</div>';
     }).join('') : '<div class="mi-empty">没有符合条件的馆。</div>';
 
+    var year = new Date().getFullYear();
+    var month = state.month;
+    var daysInMonth = new Date(year, month, 0).getDate();
+    var selectedDay = Math.min(Math.max(state.selectedDay || 1, 1), daysInMonth);
+    var ruleConds = {};
+    (m.zones || []).forEach(function (z) {
+      var rules = z.rules || [];
+      var monthly = rules.filter(function (r) { return r.months.length && r.months.indexOf(month) !== -1; });
+      if (monthly.length) {
+        monthly.forEach(function (r) { ruleConds[(z.zone ? z.zone + '：' : '') + r.condition] = 1; });
+      } else {
+        var seasonal = rules.filter(function (r) { return !r.months.length && !r.weekdays.length; });
+        if (seasonal.length) {
+          var sr = seasonal[Math.min(choice || 0, seasonal.length - 1)];
+          ruleConds[(z.zone ? z.zone + '：' : '') + sr.condition] = 1;
+        }
+        rules.filter(function (r) { return r.weekdays.length; }).forEach(function (r) {
+          ruleConds[(z.zone ? z.zone + '：' : '') + r.condition] = 1;
+        });
+      }
+    });
+    var ruleCondText = Object.keys(ruleConds).join('；') || '—';
+
     var detail =
       '<div class="detail-head">' +
         '<div><div class="detail-title">' + esc(m.name) + '</div>' +
@@ -478,20 +592,43 @@
           (m.parseStatus !== '完全解析' ? '<span class="tag unknown">' + esc(m.parseStatus) + '</span>' : '') + '</div></div>' +
       '</div>' +
       (m.parseStatus !== '完全解析' ? '<div class="sticky-note">解析状态：' + esc(m.parseStatus) + '。未解析的部分保留原文，日历显示「—」或「未注明」，不臆造时段。</div>' : '') +
-      '<h3 style="margin:16px 0 8px">每周开放日历</h3>' +
-      calendarHtml(m, state.month, choice) +
-      '<h3 style="margin:18px 0 8px">开放时段图</h3>' +
-      hoursSvg(m, state.month, choice) +
-      '<h3 style="margin:18px 0 8px">原文与字段</h3>' +
-      '<div class="table-wrap"><table class="data-table"><tbody>' +
-        '<tr><th style="width:180px">开放时间（Y）</th><td>' + esc(m.openText) + '</td></tr>' +
-        '<tr><th>闭馆日（Z）</th><td>' + esc(m.closedText) + '</td></tr>' +
-        '<tr><th>全年开放天数（AA）</th><td>' + fmt(m.openDays) + ' 天</td></tr>' +
-        '<tr><th>是否免费（I）</th><td>' + (m.free ? '是（免费）' : '否（收费）') + '</td></tr>' +
-        '<tr><th>质量等级（H）</th><td>' + esc(m.level) + '</td></tr>' +
-        '<tr><th>馆方错峰提示（AG）</th><td>' + esc(m.officialTip || '—') + '</td></tr>' +
-        '<tr><th>备注</th><td>' + esc(m.dataNote || '—') + '</td></tr>' +
-      '</tbody></table></div>';
+      '<div class="detail-grid">' +
+        '<section class="card cal-card">' +
+          '<div class="card-head"><div><div class="card-title">' + year + ' 年 ' + month + ' 月 · 每周开放日历</div><div class="card-sub">按 2025 年开放规则与当前年份日历推算；点日期查看当日详情</div></div></div>' +
+          monthCalendarHtml(m, year, month, choice, selectedDay) +
+          '<div class="legend"><span class="legend-item"><i class="dot loose"></i>开馆</span><span class="legend-item"><i class="dot tight"></i>闭馆</span><span class="legend-item"><i class="dot mid"></i>部分馆区开放</span><span class="legend-item"><i class="dot unknown"></i>未注明/无时段</span></div>' +
+          monthSummaryHtml(m, year, month, choice) +
+          dayDetailHtml(m, month, selectedDay, choice) +
+        '</section>' +
+        '<div class="detail-side">' +
+          '<section class="card"><div class="card-head"><div><div class="card-title">开放时间与闭馆日</div><div class="card-sub">原文照录；临时调整以馆方公告为准</div></div></div>' +
+            '<dl class="info-list">' +
+              '<dt>开放时间（Y）</dt><dd>' + esc(m.openText) + '</dd>' +
+              '<dt>闭馆日（Z）</dt><dd>' + esc(m.closedText) + '</dd>' +
+              '<dt>全年开放天数（AA）</dt><dd>' + fmt(m.openDays) + ' 天</dd>' +
+              '<dt>是否免费（I）</dt><dd>' + (m.free ? '是（免费）' : '否（收费）') + '</dd>' +
+              '<dt>质量等级（H）</dt><dd>' + esc(m.level) + '</dd>' +
+              '<dt>当前月规则</dt><dd>' + esc(ruleCondText) + '</dd>' +
+              '<dt>馆方错峰提示（AG）</dt><dd>' + esc(m.officialTip || '—') + '</dd>' +
+            '</dl>' +
+            '<p class="small muted" style="margin-top:12px">说明：开放时间与闭馆日按年报/馆方原文照录；法定节假日、临时闭馆与夜间开放以馆方最新公告为准。月历按当前年份与 2025 年开放规则推算。</p>' +
+          '</section>' +
+        '</div>' +
+      '</div>' +
+      '<section class="card" style="margin-top:16px"><div class="card-head"><div><div class="card-title">开放时段图</div><div class="card-sub">横轴 07:00—22:00；每个馆区/规则一行</div></div></div>' +
+        hoursSvg(m, month, choice) +
+      '</section>' +
+      '<section class="card" style="margin-top:16px"><div class="card-head"><div><div class="card-title">原文与字段</div><div class="card-sub">字段名 + 原值，可回查</div></div></div>' +
+        '<div class="table-wrap"><table class="data-table"><tbody>' +
+          '<tr><th style="width:180px">开放时间（Y）</th><td>' + esc(m.openText) + '</td></tr>' +
+          '<tr><th>闭馆日（Z）</th><td>' + esc(m.closedText) + '</td></tr>' +
+          '<tr><th>全年开放天数（AA）</th><td>' + fmt(m.openDays) + ' 天</td></tr>' +
+          '<tr><th>是否免费（I）</th><td>' + (m.free ? '是（免费）' : '否（收费）') + '</td></tr>' +
+          '<tr><th>质量等级（H）</th><td>' + esc(m.level) + '</td></tr>' +
+          '<tr><th>馆方错峰提示（AG）</th><td>' + esc(m.officialTip || '—') + '</td></tr>' +
+          '<tr><th>备注</th><td>' + esc(m.dataNote || '—') + '</td></tr>' +
+        '</tbody></table></div>' +
+      '</section>';
 
     app.innerHTML =
       '<div class="toolbar">' +
@@ -506,8 +643,8 @@
         '<div class="spacer"></div><a class="btn ghost" href="#/overview">返回总览</a>' +
       '</div>' +
       '<div class="cal-layout">' +
-        '<aside class="museum-list"><div class="museum-list-head">45 家馆 · 按序号</div>' + listHtml + '</aside>' +
-        '<section class="card">' + detail + '</section>' +
+        '<aside class="museum-list"><div class="museum-list-head">45 家馆 · 按序号</div><div class="museum-list-scroll">' + listHtml + '</div><div class="museum-list-foot"><strong>当前显示 ' + list.length + ' 家</strong><br>绿=开馆 · 红=闭馆 · 橙=部分 · 灰=未注明</div></aside>' +
+        '<div class="cal-detail">' + detail + '</div>' +
       '</div>';
   }
 
@@ -733,6 +870,12 @@
       renderCalendar();
       return;
     }
+    var dayBtn = e.target.closest('[data-day]');
+    if (dayBtn) {
+      state.selectedDay = Number(dayBtn.getAttribute('data-day'));
+      renderCalendar();
+      return;
+    }
     var prov = e.target.closest('[data-province]');
     if (prov) {
       var p = prov.getAttribute('data-province');
@@ -760,7 +903,13 @@
   document.addEventListener('change', function (e) {
     var el = e.target;
     if (el.matches('[data-filter="province"]')) { state.province = el.value; renderCalendar(); return; }
-    if (el.matches('[data-month]')) { state.month = Number(el.value); renderCalendar(); return; }
+    if (el.matches('[data-month]')) {
+      state.month = Number(el.value);
+      var now = new Date();
+      state.selectedDay = (state.month === now.getMonth() + 1) ? now.getDate() : 1;
+      renderCalendar();
+      return;
+    }
     if (el.matches('[data-rule]')) {
       state.ruleChoice[Number(el.getAttribute('data-rule'))] = Number(el.value);
       renderCalendar();
