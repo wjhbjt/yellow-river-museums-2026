@@ -59,7 +59,8 @@ p{margin:0 0 10px}
 .hero{background:var(--paper);border:1px solid var(--line);padding:28px 30px;margin-bottom:18px;box-shadow:var(--shadow);width:100%;max-width:100%}
 .hero-kicker{color:var(--green2);font-size:12px;letter-spacing:.16em;margin-bottom:8px}
 .hero-title{font-size:36px;margin-bottom:10px}
-.hero-sub{font-size:15px;color:var(--muted);max-width:900px;margin-bottom:14px}
+.hero-sub{font-size:15px;color:var(--muted);max-width:980px;margin-bottom:8px}
+.hero-note{font-size:12px;color:var(--muted);max-width:980px;margin-bottom:14px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px}
 .btn:hover{background:var(--green2)}
@@ -92,7 +93,7 @@ p{margin:0 0 10px}
 .map-svg{width:100%;height:auto;display:block}
 .map-svg .province{fill:#e6ece3;stroke:#fff;stroke-width:.8}
 .map-svg .province.has-data{fill:#d5e2d2}
-.map-svg .province-label{font-size:11px;fill:#5f6f68;font-family:"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:none}
+.map-svg .province-label{font-size:13px;fill:#3f4f48;font-family:"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:none}
 .map-svg .point{cursor:pointer;stroke:#fff;stroke-width:1}
 .map-svg .point:hover{stroke:var(--green);stroke-width:2}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
@@ -110,6 +111,40 @@ p{margin:0 0 10px}
 .entry-card .n{font-family:"Songti SC","SimSun",serif;font-size:12px;color:var(--green2);letter-spacing:.1em}
 .entry-card h3{margin:8px 0 6px}
 .entry-card p{font-size:12px;color:var(--muted);margin:0}
+
+/* overview: feature entry cards */
+.section-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-title-row h2{font-size:22px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feature-card{position:relative;display:block;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);padding:20px 18px 18px;min-height:196px}
+.feature-card:nth-child(2){border-top-color:var(--mid)}
+.feature-card:nth-child(3){border-top-color:var(--tight)}
+.feature-card:nth-child(4){border-top-color:var(--gray)}
+.feature-card:hover{background:#fbf8ee;border-color:var(--green)}
+.feature-num{font-family:"Songti SC","SimSun",serif;font-size:12px;letter-spacing:.14em;color:var(--green2)}
+.feature-card h3{font-size:20px;margin:10px 0 8px}
+.feature-card p{font-size:12px;color:var(--muted);line-height:1.7;min-height:66px;margin:0 0 14px}
+.feature-card .cta{font-size:12px;color:var(--green);font-weight:600}
+
+/* overview: full-width map */
+.map-section{padding-bottom:14px}
+.map-large{padding:10px}
+.map-large .map-svg{min-width:0}
+.map-svg .province-label{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.province-strip{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:12px}
+.province-chip{border:1px solid var(--line);background:#fbfaf4;padding:8px 9px;font-size:11px;line-height:1.5}
+.province-chip strong{display:block;color:var(--green);font-size:12px}
+.province-chip span{color:var(--muted)}
+
+/* overview: today list */
+.today-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.today-item{display:flex;justify-content:space-between;gap:14px;border:1px solid var(--line);background:#fbfaf4;padding:12px 14px;min-height:78px}
+.today-item:hover{border-color:var(--green);background:#f7f5ea}
+.today-main{min-width:0}
+.today-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+.today-meta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.today-time{font-size:12px;color:var(--green2);text-align:right;max-width:46%;line-height:1.55;align-self:center}
+.today-actions{display:flex;justify-content:center;margin-top:14px}
 
 /* tags */
 .tag{display:inline-block;padding:2px 7px;border:1px solid var(--line);font-size:11px;line-height:1.5;white-space:nowrap}
@@ -208,6 +243,8 @@ p{margin:0 0 10px}
   .grid-2{grid-template-columns:1fr}
   .grid-4,.kpis{grid-template-columns:repeat(2,1fr)}
   .entry-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .province-strip{grid-template-columns:repeat(3,1fr)}
   .cal-layout{grid-template-columns:270px 1fr}
 }
 @media (max-width:760px){
@@ -222,6 +259,14 @@ p{margin:0 0 10px}
   .hero-sub{word-break:break-all}
   .hero-title,.hero-sub{max-width:100%}
   .grid-4,.kpis,.entry-grid{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .today-grid{grid-template-columns:1fr}
+  .today-item{flex-direction:column}
+  .today-time{max-width:100%;text-align:left}
+  .province-strip{grid-template-columns:repeat(2,1fr)}
+  .map-large{overflow:auto}
+  .map-large .map-svg{min-width:720px}
+  .section-title-row{flex-direction:column;gap:4px}
   .cal-layout{grid-template-columns:1fr}
   .museum-list{max-height:42vh}
   .two-col{grid-template-columns:1fr}

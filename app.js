@@ -28,6 +28,7 @@
     month: (new Date().getMonth() + 1),
     selectedId: MUSEUMS.length ? MUSEUMS[0].id : 1,
     ruleChoice: {},
+    todayExpanded: false,
     crowdingMode: 'same',
     crowdingProvince: '陕西',
     crowdingLevel: '全部',
@@ -108,6 +109,45 @@
   }
   function ruleSegments(r) { return ((r && r.segments) || []).map(function (s) { return s[0] + '–' + s[1]; }); }
   function ruleNote(r) { return ((r && r.notes) || []).join('；'); }
+  function defaultSeasonalChoice(m, month) {
+    var rules = seasonalRules(m);
+    if (!rules.length) return 0;
+    var idx = rules.findIndex(function (r) {
+      var c = r.condition || '';
+      if (c.indexOf('夏') !== -1 && month >= 5 && month <= 10) return true;
+      if (c.indexOf('冬') !== -1 && (month >= 11 || month <= 4)) return true;
+      if (c.indexOf('旺') !== -1 && month >= 3 && month <= 11) return true;
+      if (c.indexOf('淡') !== -1 && (month === 12 || month <= 2)) return true;
+      return false;
+    });
+    return idx === -1 ? 0 : idx;
+  }
+  function openTodayInfo(m) {
+    var wd = weekdayToday();
+    var month = new Date().getMonth() + 1;
+    var choice = defaultSeasonalChoice(m, month);
+    var openZones = [];
+    (m.zones || []).forEach(function (z) {
+      var rule = chooseRule(z, month, wd, choice);
+      if (!rule) return;
+      if ((rule.closedWeekdays || []).indexOf(wd) !== -1) return;
+      if (!(rule.segments || []).length) return;
+      openZones.push({ zone: z.zone || '', segments: rule.segments, note: ruleNote(rule) });
+    });
+    return { open: openZones.length > 0, zones: openZones };
+  }
+  function formatOpenZones(info) {
+    var groups = {};
+    info.zones.forEach(function (z) {
+      var seg = z.segments.map(function (s) { return s[0] + '–' + s[1]; }).join(' / ');
+      if (!groups[seg]) groups[seg] = { seg: seg, names: [] };
+      if (z.zone) groups[seg].names.push(z.zone);
+    });
+    return Object.keys(groups).map(function (k) {
+      var g = groups[k];
+      return (g.names.length ? g.names.join('、') + ' ' : '') + g.seg;
+    }).join('；');
+  }
 
   /* ---------- calendar ---------- */
   function calendarHtml(m, month, choice) {
@@ -229,7 +269,7 @@
     museums.forEach(function (m) {
       if (m.lon === null || m.lat === null) return;
       var x = px(m.lon), y = py(m.lat);
-      var r = 3 + Math.min(8, Math.sqrt((m.visitors2025 || 0) / 40));
+      var r = 4 + Math.min(10, Math.sqrt((m.visitors2025 || 0) / 40));
       var color = m.tier === '宽松' ? '#4e8c6a' : m.tier === '适中' ? '#e0a33e' : m.tier === '偏挤' ? '#c4513f' : '#9aa6a0';
       s += '<circle class="point" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + color + '" data-museum="' + m.id + '"><title>' +
         esc(m.name) + ' · ' + esc(m.province) + ' · ' + fmtWan(m.visitors2025) + ' · ' + esc(m.tier) + '</title></circle>';
@@ -335,13 +375,9 @@
 
   /* ---------- page: overview ---------- */
   function todayOpen() {
-    var wd = weekdayToday();
     return MUSEUMS.filter(function (m) {
-      var z = (m.zones || [])[0];
-      if (!z) return false;
-      var rule = chooseRule(z, state.month, wd, 0);
-      return rule && (rule.closedWeekdays || []).indexOf(wd) === -1 && (rule.segments || []).length;
-    }).sort(function (a, b) { return (b.visitors2025 || 0) - (a.visitors2025 || 0); }).slice(0, 8);
+      return openTodayInfo(m).open;
+    }).sort(function (a, b) { return (b.visitors2025 || 0) - (a.visitors2025 || 0); });
   }
 
   function renderOverview() {
@@ -352,48 +388,64 @@
       ['37', '免费开放', '收费 8 家']
     ];
     var today = todayOpen();
+    var showToday = state.todayExpanded ? today : today.slice(0, 4);
+    var features = [
+      { n: '01', title: '可参观时段', desc: '按馆区与季节查看每周开放日历、闭馆日与全年开放天数，区分固定闭馆、节假日例外与未注明状态。', href: '#/calendar', cta: '查看开放日历' },
+      { n: '02', title: '拥挤度对比', desc: '以 2025 年参观量、开放天数与日最大承载量计算承载饱和度，支持同省与同类馆对比，并单列未公示馆。', href: '#/crowding', cta: '比较承载压力' },
+      { n: '03', title: '单馆详情', desc: '汇总单馆开放信息、承载量、2019—2025 年参观量、馆藏规模与代表性馆藏，附年报与来源。', href: '#/museum/1', cta: '查看单馆详情' },
+      { n: '04', title: '数据说明', desc: '列明 45 家馆的数据来源、字段口径、缺失与断点，提供字段字典、质量标志与可下载数据。', href: '#/about', cta: '阅读数据说明' }
+    ];
     var provItems = PROVINCES.map(function (p) {
       return { label: p, value: provinceMuseums(p).reduce(function (s, m) { return s + (m.visitors2025 || 0); }, 0), tier: '', id: '' };
     });
+    var provStrip = PROVINCES.map(function (p) {
+      var ms = provinceMuseums(p);
+      var a = avgSat(ms);
+      var t = a === null ? '未公示' : (a < 0.5 ? '宽松' : (a < 0.9 ? '适中' : '偏挤'));
+      return '<div class="province-chip"><strong>' + p + '</strong><span>' + ms.length + ' 家 · ' + (a === null ? '未公示' : pct(a)) + ' · ' + t + '</span></div>';
+    }).join('');
+    var todayHtml = showToday.length ? showToday.map(function (m) {
+      var info = openTodayInfo(m);
+      return '<a class="today-item" href="#/museum/' + m.id + '">' +
+        '<div class="today-main"><div class="today-name">' + esc(m.name) + '</div>' +
+        '<div class="today-meta">' + esc(m.province) + ' · ' + esc(m.city) + ' ' + freeTag(m) + levelTag(m) + tierTag(m.tier) + '</div></div>' +
+        '<div class="today-time">' + esc(formatOpenZones(info)) + '</div>' +
+      '</a>';
+    }).join('') : '<div class="empty">按当前规则没有可确认开馆的馆，请查看开放日历或馆方公告。</div>';
+    var todayMore = today.length > 4 ? '<div class="today-actions"><button class="btn ghost" data-today-toggle>' +
+      (state.todayExpanded ? '收起列表 ▴' : '展开全部（' + today.length + ' 家） ▾') + '</button></div>' : '';
+
     app.innerHTML =
       '<section class="hero">' +
-        '<div class="hero-kicker">公众参观决策 · 45 家馆 × 9 省 × 2019—2025</div>' +
-        '<h1 class="hero-title">沿黄 45 馆，先选一家不挤的</h1>' +
-        '<p class="hero-sub">面向普通公众的黄河流域博物馆相对拥挤程度、开放时段与门票信息对比。这里不回答「几点人最少」，只回答「同省选哪家、哪天能去、要不要门票、去了看什么」。</p>' +
+        '<div class="hero-kicker">公众参观决策支持 · 45 家馆 · 9 省 · 2019—2025</div>' +
+        '<h1 class="hero-title">黄河流域博物馆参观参考平台</h1>' +
+        '<p class="hero-sub">本平台面向公众参观决策，整合黄河流域九省区 45 家重点博物馆的年度参观量、开放时间、闭馆日、日最大承载量、门票政策与代表性馆藏信息，提供省域分布、开放日历、承载压力对比与单馆详情查询，辅助用户在出行前完成相对拥挤程度、可参观时段与门票信息的比较。</p>' +
+        '<p class="hero-note">平台以年度数据为基础，不提供实时客流或分时预约预测；承载压力为相对指标，具体开放安排以馆方公告为准。</p>' +
         '<div class="hero-actions">' +
-          '<a class="btn" href="#/calendar">查看每周开放日历</a>' +
-          '<a class="btn ghost" href="#/crowding">比较拥挤度</a>' +
-          '<a class="btn ghost" href="#/about">数据说明</a>' +
+          '<a class="btn" href="#/calendar">查看开放日历</a>' +
+          '<a class="btn ghost" href="#/crowding">比较承载压力</a>' +
+          '<a class="btn ghost" href="#/about">阅读数据说明</a>' +
         '</div>' +
       '</section>' +
       '<div class="kpis">' + kpi.map(function (k) {
         return '<div class="kpi"><div class="kpi-value">' + k[0] + '</div><div class="kpi-label">' + k[1] + '</div><div class="kpi-note">' + k[2] + '</div></div>';
       }).join('') + '</div>' +
-      '<div class="grid grid-2">' +
-        '<div class="card">' +
-          '<div class="card-head"><div><div class="card-title">九省地图 · 45 馆点位</div><div class="card-sub">颜色=拥挤档，大小=2025 参观量；点省进入同省对比，点馆进入详情</div></div></div>' +
-          '<div class="map-wrap">' + mapSvg(MUSEUMS, {}) + '</div>' +
-          '<div class="legend"><span class="legend-item"><i class="dot loose"></i>宽松</span><span class="legend-item"><i class="dot mid"></i>适中</span><span class="legend-item"><i class="dot tight"></i>偏挤</span><span class="legend-item"><i class="dot unknown"></i>未公示</span><span class="legend-item">点位越大 = 2025 参观量越大</span></div>' +
-        '</div>' +
-        '<div>' +
-          '<div class="card" style="margin-bottom:14px">' +
-            '<div class="card-head"><div><div class="card-title">今天能去</div><div class="card-sub">按 2025 年开放规则推算 · 非实时 · 节假日以馆方公告为准</div></div><a class="btn ghost small" href="#/calendar">全部日历</a></div>' +
-            (today.length ? '<div>' + today.map(function (m) {
-              var z = (m.zones || [])[0];
-              var rule = chooseRule(z, state.month, weekdayToday(), 0);
-              return '<a class="source-row" href="#/museum/' + m.id + '" style="display:block"><div class="s-top"><span class="s-item">' + esc(m.name) + '</span><span class="muted">' + esc(m.province) + ' · ' + (ruleSegments(rule).join(' / ') || '—') + '</span></div><div class="s-url">' + esc(m.city) + ' · ' + (m.free ? '免费' : '收费') + ' · ' + esc(m.level) + ' · ' + tierTag(m.tier) + '</div></a>';
-            }).join('') + '</div>' : '<div class="empty">今天没有可解析的开馆馆，请查看日历页。</div>') +
-          '</div>' +
-          '<div class="entry-grid" style="grid-template-columns:1fr 1fr;margin-top:0">' +
-            '<a class="entry-card" href="#/calendar"><div class="n">01 / WHEN</div><h3>可参观时段</h3><p>查看每周开放日历</p></a>' +
-            '<a class="entry-card" href="#/crowding"><div class="n">02 / HOW CROWDED</div><h3>拥挤度对比</h3><p>同省与同类馆排名</p></a>' +
-            '<a class="entry-card" href="#/museum/1"><div class="n">03 / DETAIL</div><h3>单馆详情</h3><p>一馆指标与馆藏看点</p></a>' +
-            '<a class="entry-card" href="#/about"><div class="n">04 / SOURCE</div><h3>数据说明</h3><p>来源、口径与缺失</p></a>' +
-          '</div>' +
-        '</div>' +
+      '<div class="section"><div class="section-title-row"><h2>平台功能</h2><span class="muted">从四个入口进入分析视图</span></div>' +
+        '<div class="feature-grid">' + features.map(function (f) {
+          return '<a class="feature-card" href="' + f.href + '"><div class="feature-num">' + f.n + '</div><h3>' + f.title + '</h3><p>' + f.desc + '</p><div class="cta">' + f.cta + ' →</div></a>';
+        }).join('') + '</div></div>' +
+      '<div class="section card map-section">' +
+        '<div class="card-head"><div><div class="card-title">省域分布 · 45 家重点博物馆</div><div class="card-sub">点位颜色表示承载档位，点位大小表示 2025 年参观量；点击省份进入同省对比，点击馆进入详情</div></div></div>' +
+        '<div class="map-wrap map-large">' + mapSvg(MUSEUMS, {}) + '</div>' +
+        '<div class="legend"><span class="legend-item"><i class="dot loose"></i>宽松</span><span class="legend-item"><i class="dot mid"></i>适中</span><span class="legend-item"><i class="dot tight"></i>偏挤</span><span class="legend-item"><i class="dot unknown"></i>未公示</span><span class="legend-item">点位越大 = 2025 参观量越大</span></div>' +
+        '<div class="province-strip">' + provStrip + '</div>' +
       '</div>' +
       '<div class="section card">' +
-        '<div class="card-head"><div><div class="card-title">九省 2025 参观量合计</div><div class="card-sub">单位：万人次；点条形进入该省同省对比</div></div></div>' +
+        '<div class="card-head"><div><div class="card-title">今日可参观博物馆</div><div class="card-sub">按馆方 2025 年开放规则与当前日期推算；法定节假日、临时闭馆以馆方公告为准</div></div><a class="btn ghost small" href="#/calendar">全部日历</a></div>' +
+        '<div class="today-grid">' + todayHtml + '</div>' + todayMore +
+      '</div>' +
+      '<div class="section card">' +
+        '<div class="card-head"><div><div class="card-title">九省 2025 年参观量合计</div><div class="card-sub">单位：万人次；点条形进入该省同省对比</div></div></div>' +
         barVertical(provItems, { aria: '九省2025参观量合计' }) +
       '</div>';
   }
@@ -403,7 +455,8 @@
     var list = filteredMuseums();
     if (list.length && !list.some(function (m) { return m.id === state.selectedId; })) state.selectedId = list[0].id;
     var m = byId(state.selectedId) || list[0] || MUSEUMS[0];
-    var choice = state.ruleChoice[m.id] || 0;
+    var choice = state.ruleChoice[m.id];
+    if (choice === undefined) choice = defaultSeasonalChoice(m, state.month);
     var seasonal = seasonalRules(m);
     var ruleSwitch = seasonal.length > 1 ?
       '<div class="field"><label for="rule">规则切换</label><select id="rule" class="select" data-rule="' + m.id + '">' +
@@ -694,6 +747,12 @@
     if (mode) {
       state.crowdingMode = mode.getAttribute('data-mode');
       renderCrowding();
+      return;
+    }
+    var todayBtn = e.target.closest('[data-today-toggle]');
+    if (todayBtn) {
+      state.todayExpanded = !state.todayExpanded;
+      renderOverview();
       return;
     }
   });
