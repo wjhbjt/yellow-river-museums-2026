@@ -395,8 +395,11 @@ body{
 
 /* 首页主视觉：纸本卷轴 + 黄河水纹 + 大字水印 */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fffaf0 0%,#f6edd9 100%);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:2px;padding:34px 34px 30px;box-shadow:0 12px 34px rgba(23,63,56,.09)}
-.hero > *{position:relative;z-index:1}
+.hero{isolation:isolate}
+.hero > *:not(.hero-art){position:relative;z-index:2}
 .hero::after{content:"河";position:absolute;right:22px;bottom:-64px;z-index:0;font-family:"Songti SC","STSong","SimSun",serif;font-size:260px;line-height:1;font-weight:700;color:rgba(180,134,63,.10);pointer-events:none}
+.hero-art{position:absolute;right:24px;bottom:8px;z-index:1;width:300px;max-width:36%;opacity:.6;pointer-events:none}
+.hero-art svg{width:100%;height:auto;display:block}
 .hero-kicker{color:var(--gold);letter-spacing:.22em;font-size:11px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .hero-kicker::before{content:"";display:inline-block;width:32px;height:1px;background:var(--gold)}
 .hero-title{font-size:42px;letter-spacing:.06em;color:var(--green);margin:10px 0 12px;text-shadow:0 1px 0 rgba(255,255,255,.65)}
@@ -440,9 +443,14 @@ body{
 .map-large{padding:14px}
 .map-svg .province{stroke:#fbf7ec;stroke-width:1.2}
 .map-svg .province-label{font-family:"Songti SC","STSong","SimSun",serif;font-weight:700;fill:#33463f}
-.map-svg .point{stroke:#fbf7ec;stroke-width:1.5}
+.map-svg .point{stroke:#fbf7ec;stroke-width:1.5;transition:transform .15s,stroke-width .15s;transform-box:fill-box;transform-origin:center}
+.map-svg .point:hover{transform:scale(1.35);stroke:var(--gold);stroke-width:2}
+.map-svg .province{cursor:pointer;transition:stroke .15s,filter .15s}
+.map-svg .province:hover{stroke:var(--gold);stroke-width:1.8;filter:brightness(1.03)}
 .map-svg .province.selected-province{stroke:var(--gold);stroke-width:2.6}
 .bar.province{fill:var(--green2)}
+@keyframes crowdFlash{0%{box-shadow:0 0 0 0 rgba(180,134,63,.45),0 8px 22px rgba(23,63,56,.06)}100%{box-shadow:0 0 0 16px rgba(180,134,63,0),0 8px 22px rgba(23,63,56,.06)}}
+.card.flash{animation:crowdFlash 1.1s ease-out}
 .province-chip{background:#fffdf6;border:1px solid var(--line);border-left:3px solid rgba(180,134,63,.55);border-radius:2px}
 .province-chip.active{background:var(--green);border-color:var(--green);border-left-color:var(--gold2)}
 .province-chip.active strong{color:#f7e7c2}
@@ -511,6 +519,7 @@ details.fold>summary:hover{background:#f1e8d6}
   .hero::after{font-size:180px;right:8px;bottom:-40px}
   .hero-title{font-size:27px}
   .hero-kicker{letter-spacing:.12em}
+  .hero-art{display:none}
   .kpi-value{font-size:34px}
 }
 

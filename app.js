@@ -66,6 +66,22 @@
   function freeTag(m) { return '<span class="tag ' + (m.free ? 'free' : 'paid') + '">' + (m.free ? '免费' : '收费') + '</span>'; }
   function levelTag(m) { return '<span class="tag level">' + esc(m.level) + '</span>'; }
   function shortName(n) { return (n.replace(/博物馆|博物院/g, '').slice(0, 6)) || n; }
+  function normProvince(n) { return String(n || '').replace(/(壮族自治区|回族自治区|维吾尔自治区|自治区|省|市)$/, ''); }
+  var LABEL_OFFSET = { '陕西': [-18, -18], '山西': [12, -6], '河南': [12, 16], '甘肃': [-18, -8], '宁夏': [-10, -14], '内蒙古': [0, -4] };
+  function heroArtSvg() {
+    return '<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<g fill="none" stroke="#b4863f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="262" cy="42" r="18" opacity=".55"/>' +
+        '<path d="M40 92 L160 40 L280 92" opacity=".7"/>' +
+        '<path d="M56 92 H264" opacity=".7"/>' +
+        '<path d="M72 92 V166 M102 92 V166 M132 92 V166 M162 92 V166 M192 92 V166 M222 92 V166 M252 92 V166" opacity=".55"/>' +
+        '<path d="M56 166 H264" opacity=".7"/>' +
+        '<path d="M44 180 H276" opacity=".55"/>' +
+        '<path d="M18 198 C70 178 110 214 160 196 S250 180 302 198" opacity=".7"/>' +
+        '<path d="M18 210 C70 190 110 226 160 208 S250 192 302 210" opacity=".35"/>' +
+      '</g>' +
+    '</svg>';
+  }
   function provinceMuseums(p) { return MUSEUMS.filter(function (m) { return m.province === p; }); }
   function avgSat(ms) {
     var a = ms.map(function (m) { return m.saturation; }).filter(function (v) { return v !== null; });
@@ -349,14 +365,19 @@
     function px(lon) { return pad + (lon - minLon) / (maxLon - minLon) * (W - 2 * pad); }
     function py(lat) { return pad + (maxLat - lat) / (maxLat - minLat) * (H - 2 * pad); }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg map-svg" role="img" aria-label="九省地图">';
+    var labels = [];
     GEO.features.forEach(function (f) {
       var p = f.properties || {};
       var name = p.name || '';
-      var fill = opts.provinceFill ? opts.provinceFill(name) : '#e6e0cf';
-      var selCls = (opts.selectedProvince && name === opts.selectedProvince) ? ' selected-province' : '';
-      s += '<path class="province' + selCls + '" d="' + featurePath(f, px, py) + '" fill="' + fill + '" data-province="' + esc(name) + '"><title>' + esc(name) + '</title></path>';
+      var short = normProvince(name);
+      var fill = opts.provinceFill ? opts.provinceFill(short) : '#e6e0cf';
+      var selCls = (opts.selectedProvince && short === opts.selectedProvince) ? ' selected-province' : '';
+      s += '<path class="province' + selCls + '" d="' + featurePath(f, px, py) + '" fill="' + fill + '" data-province="' + esc(short) + '"><title>' + esc(name) + '</title></path>';
       var c = p.centroid || p.center;
-      if (c) s += '<text class="province-label" x="' + px(c[0]) + '" y="' + py(c[1]) + '" text-anchor="middle">' + esc(name) + '</text>';
+      if (c) {
+        var off = LABEL_OFFSET[short] || [0, 0];
+        labels.push('<text class="province-label" x="' + (px(c[0]) + off[0]).toFixed(1) + '" y="' + (py(c[1]) + off[1]).toFixed(1) + '" text-anchor="middle">' + esc(name) + '</text>');
+      }
     });
     museums.forEach(function (m) {
       if (m.lon === null || m.lat === null) return;
@@ -366,6 +387,7 @@
       s += '<circle class="point" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + color + '" data-museum="' + m.id + '"><title>' +
         esc(m.name) + ' · ' + esc(m.province) + ' · ' + fmtWan(m.visitors2025) + ' · ' + esc(m.tier) + '</title></circle>';
     });
+    s += labels.join('');
     s += '</svg>';
     return s;
   }
@@ -518,6 +540,7 @@
           '<a class="btn ghost" href="#/crowding">比较承载压力</a>' +
           '<a class="btn ghost" href="#/about">阅读数据说明</a>' +
         '</div>' +
+        '<div class="hero-art" aria-hidden="true">' + heroArtSvg() + '</div>' +
       '</section>' +
       '<div class="kpis">' + kpi.map(function (k) {
         return '<div class="kpi"><div class="kpi-value">' + k[0] + '</div><div class="kpi-label">' + k[1] + '</div><div class="kpi-note">' + k[2] + '</div></div>';
@@ -678,6 +701,16 @@
     return '<div class="crowd-list"><div class="crowd-head"><span>博物馆（全称）</span><span>承载饱和度</span><span>数值</span><span>档位</span></div>' + rows + '</div>';
   }
 
+  function scrollToCrowdResult() {
+    var el = document.getElementById('crowd-result');
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1500);
+  }
+
   function renderCrowding() {
     var province = state.crowdingProvince;
     var level = state.crowdingLevel;
@@ -718,14 +751,14 @@
         '<div class="field"><label>当前筛选</label><div class="pill-row" style="margin:0"><span class="pill">' + esc(scope) + ' · ' + filtered.length + ' 家</span></div></div>' +
         '<div class="spacer"></div><button class="btn ghost" data-crowd-reset>重置筛选</button><a class="btn ghost" href="#/overview">返回总览</a>' +
       '</div>' +
-      '<div class="section card map-section">' +
-        '<div class="card-head"><div><div class="card-title">九省分级地图 · ' + filtered.length + ' 家</div><div class="card-sub">省域颜色=该省当前等级筛选下可计算馆的平均饱和度；点省切换省区，点馆进入详情；未选省时显示当前等级的全部馆</div></div></div>' +
+      '<div class="section card map-section" id="crowd-map">' +
+        '<div class="card-head"><div><div class="card-title">九省分级地图 · ' + filtered.length + ' 家</div><div class="card-sub">省域颜色=该省当前等级筛选下可计算馆的平均饱和度；点省筛选并跳到下方对比结果，点馆进入详情；未选省时显示当前等级的全部馆</div></div></div>' +
         '<div class="map-wrap map-large">' + map + '</div>' +
         '<div class="legend"><span class="legend-item"><i class="dot loose"></i>均值 &lt;0.5</span><span class="legend-item"><i class="dot mid"></i>0.5—0.9</span><span class="legend-item"><i class="dot tight"></i>≥0.9</span><span class="legend-item"><i class="dot unknown"></i>无数据</span><span class="legend-item">点位颜色=馆的承载档位</span></div>' +
         '<div class="province-strip">' + provStrip + '</div>' +
       '</div>' +
-      '<div class="section card">' +
-        '<div class="card-head"><div><div class="card-title">筛选结果 · ' + esc(scope) + '（' + filtered.length + ' 家）</div><div class="card-sub">同时按省区与质量等级筛选；名称使用全称。同类馆按质量等级，完整数据未含题材类型。</div></div></div>' +
+      '<div class="section card" id="crowd-result">' +
+        '<div class="card-head"><div><div class="card-title">筛选结果 · ' + esc(scope) + '（' + filtered.length + ' 家）</div><div class="card-sub">同时按省区与质量等级筛选；名称使用全称。同类馆按质量等级，完整数据未含题材类型。</div></div><button class="btn ghost small" data-scroll-map>回到地图 ↑</button></div>' +
         (filtered.length ? crowdListHtml(filtered) : '<div class="empty">没有符合条件的博物馆。</div>') +
       '</div>' +
       '<div class="section card">' +
@@ -915,10 +948,18 @@
       var p = prov.getAttribute('data-province');
       if (p) {
         state.crowdingProvince = p;
-        location.hash = '#/crowding';
-        if (location.hash === '#/crowding') renderCrowding();
+        try { history.replaceState(null, '', '#/crowding'); } catch (err) { location.hash = '#/crowding'; }
+        setNav('crowding');
+        renderCrowding();
+        setTimeout(scrollToCrowdResult, 40);
         return;
       }
+    }
+    var scrollMap = e.target.closest('[data-scroll-map]');
+    if (scrollMap) {
+      var mapEl = document.getElementById('crowd-map');
+      if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
     }
     var mode = e.target.closest('[data-mode]');
     if (mode) {
