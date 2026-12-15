@@ -4,29 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄河流域博物馆参观参考平台</title>
+<meta name="description" content="整合黄河流域九省区 45 家重点博物馆的年度参观量、开放时间、闭馆日、日最大承载量与门票政策，提供省域分布、开放日历、承载压力对比与单馆详情查询。">
+<meta name="theme-color" content="#081d18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23b5482c'/%3E%3Crect x='5' y='5' width='54' height='54' rx='5' fill='none' stroke='%23fbf3e2' stroke-opacity='.55' stroke-width='2'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fbf3e2'%3E%E6%B2%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar">
+<a class="skip-link" href="#app">跳到主要内容</a>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#/overview" aria-label="返回总览">
-      <span class="brand-mark">河</span>
+      <span class="brand-mark" aria-hidden="true">河</span>
       <span class="brand-text">黄河流域博物馆参观参考平台<small>45 家馆 · 9 省 · 2019—2025</small></span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a href="#/overview" data-nav="overview">总览</a>
-      <a href="#/calendar" data-nav="calendar">可参观时段</a>
-      <a href="#/crowding" data-nav="crowding">拥挤度对比</a>
-      <a href="#/museum/1" data-nav="museum">单馆详情</a>
-      <a href="#/about" data-nav="about">数据说明</a>
+      <a href="#/overview" data-nav="overview"><span>总览</span></a>
+      <a href="#/calendar" data-nav="calendar"><span>可参观时段</span></a>
+      <a href="#/crowding" data-nav="crowding"><span>拥挤度对比</span></a>
+      <a href="#/museum/1" data-nav="museum"><span>单馆详情</span></a>
+      <a href="#/about" data-nav="about"><span>数据说明</span></a>
     </nav>
   </div>
 </header>
 <main id="app" class="app"></main>
 <footer class="footer">
+  <div class="footer-river" aria-hidden="true"></div>
   <div class="footer-inner">
-    <span>数据仅作课程研究 · 来源：完整数据.xlsx / 国家文物局全国博物馆年度报告信息系统</span>
-    <span>版本 v1.0 · 数据截止 2025 年度 + 2026-12 时点核验</span>
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">河</span>
+      <div class="footer-brand-text">
+        <strong>黄河流域博物馆参观参考平台</strong>
+        <small>45 家馆 · 9 省 · 2019—2025</small>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>数据仅作课程研究 · 来源：完整数据.xlsx / 国家文物局全国博物馆年度报告信息系统</span>
+      <span>版本 v1.0 · 数据截止 2025 年度 + 2026-12 时点核验</span>
+    </div>
+    <button class="to-top" type="button" data-to-top aria-label="回到顶部"><span>回到顶部</span><i aria-hidden="true">↑</i></button>
   </div>
 </footer>
 <script src="data/bundle.js"></script>
