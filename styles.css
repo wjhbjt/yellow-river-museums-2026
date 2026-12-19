@@ -439,21 +439,84 @@ h1,h2,h3{text-wrap:balance}
 .map-wrap::before{content:""; position:absolute; inset:6px; z-index:2; border:1px solid rgba(231,203,142,.16); border-radius:4px; pointer-events:none}
 .map-wrap::after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:radial-gradient(70% 60% at 50% 50%, transparent 55%, rgba(3,12,10,.5) 100%)}
 .map-svg{position:relative; z-index:1; display:block; width:100%; height:auto}
+.map-scroll{position:relative}
 .map-large{padding:10px}
-.map-svg .province{stroke:rgba(231,203,142,.4); stroke-width:1; stroke-linejoin:round; cursor:pointer; transition:fill .4s var(--ease), stroke .25s, filter .3s}
+.map-zoom{transform-box:view-box; transform-origin:0 0; transition:transform .82s var(--ease); will-change:transform}
+.map-svg .province{stroke:rgba(231,203,142,.4); stroke-width:1; stroke-linejoin:round; cursor:pointer; outline:none; vector-effect:non-scaling-stroke; transition:fill .4s var(--ease), stroke .25s, filter .3s}
 .map-svg .province:hover{stroke:var(--gold-2); stroke-width:1.8; filter:brightness(1.25)}
+.map-svg .province:focus-visible{stroke:var(--gold-3); stroke-width:2.4; filter:brightness(1.3)}
 .map-svg .province.selected-province{stroke:#f7e4b8; stroke-width:2.2; filter:brightness(1.35)}
-.map-svg .province-label{font-family:var(--serif); font-weight:700; font-size:14px; letter-spacing:.1em; fill:#f0e2c2; opacity:.92; paint-order:stroke; stroke:#081d18; stroke-width:3.6px; stroke-linejoin:round; pointer-events:none}
-.map-svg .point{stroke:rgba(6,22,18,.92); stroke-width:1.4; cursor:pointer; transform-box:fill-box; transform-origin:center; animation:pointBreath 4.4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -0.37s); transition:transform .25s var(--ease), stroke-width .2s, filter .25s}
-.map-svg .point:hover{transform:scale(1.3); stroke:#fff7e4; stroke-width:2; animation:none; filter:drop-shadow(0 0 9px rgba(255,214,140,.95))}
-.map-svg .point-glow{pointer-events:none; animation:pointGlow 4.4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -0.37s)}
-.map-svg .point-tether{fill:none; stroke:rgba(231,203,142,.45); stroke-width:1.1; vector-effect:non-scaling-stroke; pointer-events:none}
-.map-svg .point-anchor{fill:none; stroke:rgba(231,203,142,.7); stroke-width:1.1; vector-effect:non-scaling-stroke; pointer-events:none}
-.map-svg .point-hit{fill:transparent; pointer-events:all; cursor:pointer}
+.map-wrap.is-zoomed .map-zoom .province:not(.is-focus){pointer-events:none; stroke:rgba(231,203,142,.15)}
+.map-wrap.is-zoomed .province.is-focus{stroke:var(--gold-2); stroke-width:1.6; filter:brightness(1.22)}
+
+/* 省标（全景）：数字 = 该省馆数，颜色 = 均值档位 */
+.map-svg .cluster{pointer-events:none; color:#f2b545; transition:opacity .42s ease .18s}
+.map-svg .cluster.cl-loose{color:#63dcb0}
+.map-svg .cluster.cl-mid{color:#f2b545}
+.map-svg .cluster.cl-tight{color:#ff8a6c}
+.map-svg .cluster.cl-unknown{color:#a9b8b0}
+.map-wrap.is-zoomed .cluster{opacity:0; transition:opacity .16s ease}
+.cluster .cl-halo{fill:none; stroke:rgba(231,203,142,.28); stroke-width:1; stroke-dasharray:2 5; animation:clSpin 26s linear infinite}
+.cluster .cl-ring{fill:rgba(6,23,19,.9); stroke:currentColor; stroke-width:1.5}
+.cluster .cl-core{fill:currentColor; fill-opacity:.15}
+.cluster .cl-num{font-family:var(--mono); font-weight:700; font-size:13.5px; letter-spacing:.02em; fill:currentColor; text-anchor:middle}
+.cluster .cl-name{font-family:var(--serif); font-weight:700; font-size:13px; letter-spacing:.14em; fill:#f4e7cd; text-anchor:middle; paint-order:stroke; stroke:#081d18; stroke-width:3.4px; stroke-linejoin:round}
+
+/* 引线：放大后说明圆点相对真实经纬位置的偏移 */
+.tether-g{opacity:0; pointer-events:none; transition:opacity .18s ease}
+.tether-g.on{opacity:1; transition:opacity .45s ease .4s}
+.tether-g line{stroke:rgba(231,203,142,.4); stroke-width:1; vector-effect:non-scaling-stroke}
+.tether-g .tether-anchor{fill:#0a201b; stroke:rgba(231,203,142,.7); stroke-width:1; vector-effect:non-scaling-stroke}
+
+/* 馆点：仅放大后显示；屏幕空间定尺寸，互不重叠 */
+.mp-g{pointer-events:none}
+.mp{opacity:0; transition:opacity .25s ease}
+.mp-g.on .mp{opacity:1}
+.mp-core,.mp-glow{pointer-events:none}
+.mp-glow{opacity:.26; transition:opacity .25s ease}
+.mp-core{stroke:rgba(6,22,18,.92); stroke-width:1.4; transition:stroke .2s, stroke-width .2s}
+.mp-in{transform-box:fill-box; transform-origin:center; transition:transform .28s var(--ease)}
+.mp-hit{fill:transparent; pointer-events:none}
+.mp-g.on .mp-hit{pointer-events:all; cursor:pointer}
+.mp-g.on .mp-in{animation:mpPop .6s var(--ease) backwards; animation-delay:calc(.18s + var(--i, 0) * 20ms)}
+.mp:focus{outline:none}
 .p-loose{fill:var(--loose-b)}
 .p-mid{fill:var(--mid-b)}
 .p-tight{fill:var(--tight-b)}
 .p-unknown{fill:var(--gray-b)}
+@media (hover:hover) and (pointer:fine){
+  .mp-g.on .mp:hover .mp-in, .mp-g.on .mp:focus-visible .mp-in{transform:scale(1.5)}
+  .mp-g.on .mp:hover .mp-core, .mp-g.on .mp:focus-visible .mp-core{stroke:#fff7e4; stroke-width:2}
+  .mp-g.on .mp:hover .mp-glow, .mp-g.on .mp:focus-visible .mp-glow{opacity:.62}
+}
+
+/* 地图浮层：放大标题、返回全景、馆点提示 */
+.map-ui{position:absolute; inset:0; z-index:4; pointer-events:none}
+.map-cap{position:absolute; left:18px; top:14px; display:flex; flex-direction:column; gap:3px; max-width:calc(100% - 160px); opacity:0; transform:translateY(-6px); transition:opacity .35s ease .25s, transform .45s var(--ease) .25s}
+.map-wrap.is-zoomed .map-cap{opacity:1; transform:none}
+.map-cap-title{font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:.06em; line-height:1.3; color:#f9efd8; text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.map-cap-title::before{content:""; display:inline-block; width:18px; height:1px; margin-right:9px; vertical-align:6px; background:var(--gold-2)}
+.map-cap-hint{font-size:11.5px; letter-spacing:.04em; line-height:1.5; color:rgba(240,228,204,.76)}
+.map-back{position:absolute; right:16px; top:14px; display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border:1px solid rgba(231,203,142,.42); border-radius:100px; background:rgba(5,18,14,.72); color:#f4e7cd; font:inherit; font-size:11.5px; letter-spacing:.06em; cursor:pointer; pointer-events:none; opacity:0; transform:translateY(-4px); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:opacity .3s ease, transform .3s var(--ease), border-color .25s, background .25s, color .25s}
+.map-wrap.is-zoomed .map-back{opacity:1; transform:none; pointer-events:auto}
+.map-back:hover{border-color:var(--gold-2); background:rgba(18,52,44,.92); color:#fff7e4}
+.map-back i{font-style:normal; font-family:var(--mono); font-size:12px; line-height:1}
+.map-tip{position:absolute; left:0; top:0; z-index:5; width:max-content; max-width:236px; padding:10px 13px 11px; border:1px solid rgba(231,203,142,.5); border-radius:5px; background:rgba(5,19,15,.96); color:#f4ead2; box-shadow:0 18px 38px -14px rgba(0,0,0,.72); opacity:0; transform:translateY(4px); pointer-events:none; transition:opacity .18s ease, transform .22s var(--ease)}
+.map-tip.on{opacity:1; transform:none}
+.map-tip .tip-name{font-family:var(--serif); font-size:14.5px; font-weight:700; letter-spacing:.03em; line-height:1.42; color:#fbf2df}
+.map-tip .tip-meta{margin-top:3px; font-size:11px; line-height:1.5; color:rgba(240,228,204,.68)}
+.map-tip .tip-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:7px; font-size:11.5px; color:rgba(240,228,204,.85)}
+.map-tip .tip-row b{font-family:var(--mono); font-size:13px; color:var(--gold-2)}
+.map-tip .tip-cta{margin-top:7px; padding-top:7px; border-top:1px solid rgba(231,203,142,.18); font-size:10.5px; letter-spacing:.06em; color:rgba(240,228,204,.6)}
+.map-tip .tag{padding:1px 7px; font-size:10.5px; border-color:transparent}
+.map-tip .tag.loose{background:rgba(86,211,164,.16); color:#8fe6c6}
+.map-tip .tag.mid{background:rgba(242,181,69,.16); color:#f7ca7c}
+.map-tip .tag.tight{background:rgba(255,132,101,.16); color:#ff9d88}
+.map-tip .tag.unknown{background:rgba(159,176,168,.16); color:#c3cec8}
+.legend-set{display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap}
+.lg-zoom{display:none}
+.map-wrap.is-zoomed .lg-overview{display:none}
+.map-wrap.is-zoomed .lg-zoom{display:inline-flex}
 
 .legend{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:12px; letter-spacing:.03em; color:var(--muted)}
 .legend-item{display:inline-flex; align-items:center; gap:6px}
@@ -627,6 +690,48 @@ details.fold>summary::before{content:"＋"; font-family:var(--mono); font-weight
 details.fold[open]>summary::before{content:"－"}
 details.fold>summary:hover{background:#f3ebd8}
 
+/* ---------------- 折叠 + 滚动名单面板 ---------------- */
+.fold-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start}
+.fold-grid > details.fold-panel + details.fold-panel{margin-top:0}
+details.fold-panel{position:relative; margin:0; overflow:hidden; border:1px solid var(--line); border-radius:6px; background:#fffdf7; box-shadow:0 1px 2px rgba(23,63,56,.04)}
+details.fold-panel > summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px; margin:0; padding:13px 16px; border-left:3px solid var(--gold); background:linear-gradient(90deg, #f6f0e0, #fbf7ec); transition:background .25s}
+details.fold-panel > summary::-webkit-details-marker{display:none}
+details.fold-panel > summary:hover{background:#f3ebd8}
+details.fold-panel > summary:focus-visible{outline:2px solid var(--gold); outline-offset:-2px}
+.fold-meta{flex:1; min-width:0}
+.fold-title{display:block; font-family:var(--serif); font-size:15.5px; font-weight:700; letter-spacing:.03em; line-height:1.45; color:var(--green-800)}
+.fold-count{display:inline-block; margin-left:8px; padding:1px 9px; border-radius:100px; background:var(--green-700); color:#f7ecd3; font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.02em; vertical-align:2px}
+.fold-sub{display:block; margin-top:3px; font-size:11.5px; line-height:1.65; color:var(--muted)}
+.fold-toggle{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border:1px solid var(--line); border-radius:100px; background:#fffdf7; font-size:11.5px; letter-spacing:.05em; color:var(--green-700); white-space:nowrap; transition:border-color .25s, background .25s, color .25s}
+.fold-toggle i{display:inline-block; font-style:normal; font-family:var(--mono); font-size:12px; line-height:1; color:var(--gold-ink); transition:transform .35s var(--ease)}
+details.fold-panel > summary:hover .fold-toggle{border-color:var(--gold); background:#fff; color:var(--green-800)}
+details.fold-panel .fold-open{display:none}
+details.fold-panel[open] .fold-close{display:none}
+details.fold-panel[open] .fold-open{display:inline}
+details.fold-panel[open] .fold-toggle i{transform:rotate(180deg)}
+.fold-body{padding:12px 14px 14px; border-top:1px solid var(--line-soft)}
+.scroll-box{
+  max-height:300px; overflow:auto; overscroll-behavior:contain; padding:2px 6px 2px 2px; border-radius:3px;
+  scrollbar-width:thin; scrollbar-color:rgba(180,134,63,.45) transparent;
+  background:
+    linear-gradient(#fffdf7 30%, rgba(255,253,247,0)) center top,
+    linear-gradient(rgba(255,253,247,0), #fffdf7 70%) center bottom,
+    radial-gradient(farthest-side at 50% 0, rgba(23,63,56,.16), transparent) center top,
+    radial-gradient(farthest-side at 50% 100%, rgba(23,63,56,.16), transparent) center bottom;
+  background-repeat:no-repeat;
+  background-size:100% 30px, 100% 30px, 100% 9px, 100% 9px;
+  background-attachment:local, local, scroll, scroll;
+}
+.scroll-box:focus-visible{outline:2px solid var(--gold); outline-offset:1px}
+.scroll-box::-webkit-scrollbar{width:8px; height:8px}
+.scroll-box::-webkit-scrollbar-thumb{background:rgba(180,134,63,.4); border-radius:8px}
+.scroll-box::-webkit-scrollbar-track{background:rgba(23,63,56,.05); border-radius:8px}
+.scroll-box .pill-row{margin:0; gap:7px}
+.scroll-box .pill{padding:4px 11px; font-size:11.5px}
+.scroll-box table.data-table{margin:0}
+.scroll-box--tall{max-height:340px}
+.scroll-box--pills{max-height:224px}
+
 /* ---------------- 可参观时段 ---------------- */
 .cal-layout{display:grid; grid-template-columns:300px minmax(0,1fr); gap:18px; align-items:start}
 .museum-list{position:sticky; top:84px; display:flex; flex-direction:column; height:calc(100vh - 108px); overflow:hidden; border:1px solid var(--line); border-radius:6px; background:linear-gradient(180deg, #fffdf8, #fbf7ec); box-shadow:var(--shadow-1)}
@@ -747,8 +852,8 @@ details.fold>summary:hover{background:#f3ebd8}
 .to-top:hover i{transform:translateY(-3px)}
 
 /* ---------------- 滚动条 ---------------- */
-.crowd-list::-webkit-scrollbar,.table-wrap::-webkit-scrollbar,.museum-list-scroll::-webkit-scrollbar,.map-large::-webkit-scrollbar,.museum-search-results::-webkit-scrollbar{width:8px; height:8px}
-.crowd-list::-webkit-scrollbar-thumb,.table-wrap::-webkit-scrollbar-thumb,.museum-list-scroll::-webkit-scrollbar-thumb,.map-large::-webkit-scrollbar-thumb,.museum-search-results::-webkit-scrollbar-thumb{background:rgba(180,134,63,.38); border-radius:8px}
+.crowd-list::-webkit-scrollbar,.table-wrap::-webkit-scrollbar,.museum-list-scroll::-webkit-scrollbar,.map-scroll::-webkit-scrollbar,.museum-search-results::-webkit-scrollbar{width:8px; height:8px}
+.crowd-list::-webkit-scrollbar-thumb,.table-wrap::-webkit-scrollbar-thumb,.museum-list-scroll::-webkit-scrollbar-thumb,.map-scroll::-webkit-scrollbar-thumb,.museum-search-results::-webkit-scrollbar-thumb{background:rgba(180,134,63,.38); border-radius:8px}
 .crowd-list::-webkit-scrollbar-track,.table-wrap::-webkit-scrollbar-track,.museum-list-scroll::-webkit-scrollbar-track{background:transparent}
 
 /* ---------------- 入场与滚动揭示 ---------------- */
@@ -766,6 +871,8 @@ details.fold>summary:hover{background:#f3ebd8}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes pointBreath{0%,100%{opacity:.82}50%{opacity:1}}
 @keyframes pointGlow{0%,100%{opacity:.1}50%{opacity:.26}}
+@keyframes mpPop{from{transform:scale(.15); opacity:0}to{transform:scale(1); opacity:1}}
+@keyframes clSpin{to{stroke-dashoffset:-56}}
 @keyframes waveDrift{to{transform:translateX(-100px)}}
 @keyframes scrollDrop{0%{top:-100%}62%,100%{top:100%}}
 @keyframes dialSpin{to{transform:rotate(360deg)}}
@@ -872,9 +979,23 @@ details.fold>summary:hover{background:#f3ebd8}
   .feature-art{width:68px; height:68px; right:12px; bottom:12px}
 
   .map-wrap{padding:6px}
-  .map-large{overflow-x:auto; -webkit-overflow-scrolling:touch}
-  .map-large .map-svg{min-width:680px}
+  .map-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:3px}
+  .map-scroll .map-svg{min-width:680px}
   .legend--ink{position:static; margin:8px 4px 2px; padding:8px 6px; background:transparent; border:0; -webkit-backdrop-filter:none; backdrop-filter:none}
+  .legend-set{gap:10px}
+  .map-ui{inset:0}
+  .map-cap{left:12px; top:10px; max-width:calc(100% - 118px)}
+  .map-cap-title{font-size:15px}
+  .map-cap-title::before{width:12px; margin-right:6px; vertical-align:4px}
+  .map-cap-hint{display:none}
+  .map-back{right:10px; top:10px; padding:6px 10px; font-size:11px}
+  .fold-grid{grid-template-columns:minmax(0,1fr); gap:12px}
+  details.fold-panel > summary{padding:11px 12px; gap:8px}
+  .fold-title{font-size:14.5px}
+  .fold-toggle{padding:4px 9px; font-size:11px}
+  .fold-body{padding:10px 10px 12px}
+  .scroll-box--tall{max-height:270px}
+  .scroll-box--pills{max-height:210px}
   .province-strip{grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
 
   .interlude{margin-top:34px; padding:50px 0 46px}

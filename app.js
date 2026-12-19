@@ -38,7 +38,8 @@
     crowdingProvince: '陕西',
     crowdingLevel: '全部',
     aboutMuseum: MUSEUMS.length ? MUSEUMS[0].name : '',
-    fieldSearch: ''
+    fieldSearch: '',
+    folds: {}
   };
 
   /* ---------- helpers ---------- */
@@ -71,7 +72,6 @@
   function freeTag(m) { return '<span class="tag ' + (m.free ? 'free' : 'paid') + '">' + (m.free ? '免费' : '收费') + '</span>'; }
   function levelTag(m) { return '<span class="tag level">' + esc(m.level) + '</span>'; }
   function normProvince(n) { return String(n || '').replace(/(壮族自治区|回族自治区|维吾尔自治区|自治区|省|市)$/, ''); }
-  var LABEL_OFFSET = { '陕西': [-18, -18], '山西': [12, -6], '河南': [12, 16], '甘肃': [-18, -8], '宁夏': [-10, -14], '内蒙古': [0, -4] };
   function provinceMuseums(p) { return MUSEUMS.filter(function (m) { return m.province === p; }); }
   function avgSat(ms) {
     var a = ms.map(function (m) { return m.saturation; }).filter(function (v) { return v !== null; });
@@ -108,6 +108,21 @@
     if (v >= 100) return String(Math.round(v));
     if (v >= 10) return v.toFixed(1);
     return v.toFixed(2);
+  }
+  /* 可折叠 + 内部可滚动的名单面板（宽屏默认展开，窄屏默认收起；展开状态记在 state.folds） */
+  function foldDefaultOpen() {
+    return !(window.matchMedia && window.matchMedia('(max-width: 760px)').matches);
+  }
+  function foldPanel(key, title, count, sub, bodyHtml, boxCls) {
+    var open = state.folds[key] === undefined ? foldDefaultOpen() : state.folds[key];
+    return '<details class="fold-panel" data-fold="' + key + '"' + (open ? ' open' : '') + '>' +
+      '<summary>' +
+        '<span class="fold-meta"><span class="fold-title">' + title + (count ? '<span class="fold-count">' + count + '</span>' : '') + '</span>' +
+        (sub ? '<span class="fold-sub">' + sub + '</span>' : '') + '</span>' +
+        '<span class="fold-toggle"><span class="fold-open">收起</span><span class="fold-close">展开</span><i aria-hidden="true">▾</i></span>' +
+      '</summary>' +
+      '<div class="fold-body"><div class="scroll-box ' + (boxCls || '') + '" tabindex="0" role="region" aria-label="' + esc(title + (count ? ' ' + count : '')) + '">' + bodyHtml + '</div></div>' +
+    '</details>';
   }
 
   /* ---------- rule parsing / selection ---------- */
@@ -330,8 +345,9 @@
   }
 
   var MAP_W = 900, MAP_H = 520, MAP_PAD = 18;
-  var MAP_PROJ = null, POINT_LAYOUT = null;
-  var POINT_GAP = 14, POINT_MAX_SHIFT = 28, POINT_TETHER_MIN = 2;
+  var MAP_PROJ = null, PROVINCE_FIT = null, MAP_STATE = null, MAP_CTRL = null;
+  var MAP_VIEW = { x0: 30, x1: 870, y0: 62, y1: 452 };
+  var MAP_PT_GAP = 10, MAP_PT_MAX_SHIFT = 88, MAP_PT_TETHER_MIN = 2.5;
 
   function mapProjection() {
     if (MAP_PROJ !== null) return MAP_PROJ;
@@ -358,136 +374,195 @@
     return MAP_PROJ;
   }
 
-  function pointRadius(m) {
-    return 3.6 + Math.min(11, Math.sqrt(Math.max(0, m.visitors2025 || 0) / 38));
+  /* 每个省放大到视口后的缩放倍率、平移量、质心与全称 */
+  function provinceFit() {
+    if (PROVINCE_FIT) return PROVINCE_FIT;
+    PROVINCE_FIT = {};
+    var proj = mapProjection();
+    if (!proj) return PROVINCE_FIT;
+    GEO.features.forEach(function (f) {
+      var p = f.properties || {};
+      var short = normProvince(p.name || '');
+      var g = f.geometry;
+      var polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+      var x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      polys.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (c) {
+        var x = proj.px(c[0]), y = proj.py(c[1]);
+        if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y;
+      }); }); });
+      var bw = Math.max(1, x2 - x1), bh = Math.max(1, y2 - y1);
+      var k = Math.min((MAP_VIEW.x1 - MAP_VIEW.x0) / bw, (MAP_VIEW.y1 - MAP_VIEW.y0) / bh);
+      k = Math.max(1.05, Math.min(4.8, k));
+      var cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+      var tx = (MAP_VIEW.x0 + MAP_VIEW.x1) / 2 - k * cx;
+      var ty = (MAP_VIEW.y0 + MAP_VIEW.y1) / 2 - k * cy;
+      var c = p.centroid || p.center || null;
+      var lx = c ? proj.px(c[0]) : cx, ly = c ? proj.py(c[1]) : cy;
+      PROVINCE_FIT[short] = { short: short, name: p.name || short, k: k, tx: tx, ty: ty, cx: lx, cy: ly };
+    });
+    return PROVINCE_FIT;
   }
 
-  /* 把相互贴近的点位推开到互不接触：只用全部 45 家算一次，筛选后的地图复用同一布局 */
-  function pointLayout() {
-    if (POINT_LAYOUT) return POINT_LAYOUT;
-    POINT_LAYOUT = {};
+  /* 放大后的圆点半径（屏幕单位，不随放大倍率变化） */
+  function pointRadius(m) {
+    return 4.6 + Math.min(8.2, Math.sqrt(Math.max(0, m.visitors2025 || 0) / 42));
+  }
+
+  /* 单省点位布局：先按放大后的真实经纬落点，再在屏幕空间推开到互不重叠 */
+  function layoutProvincePoints(ms, zone) {
     var proj = mapProjection();
-    if (!proj) return POINT_LAYOUT;
+    var k = zone.k, tx = zone.tx, ty = zone.ty;
+    var minX = 20, maxX = MAP_W - 20, minY = MAP_VIEW.y0 + 4, maxY = MAP_VIEW.y1 + 6;
     var pts = [];
-    MUSEUMS.forEach(function (m) {
+    ms.forEach(function (m) {
       if (m.lon === null || m.lat === null || m.lon === undefined || m.lat === undefined) return;
-      var x = proj.px(m.lon), y = proj.py(m.lat);
-      pts.push({ id: m.id, ax: x, ay: y, x: x, y: y, r: pointRadius(m) });
+      var ax = k * proj.px(m.lon) + tx;
+      var ay = k * proj.py(m.lat) + ty;
+      pts.push({ m: m, ax: ax, ay: ay, x: ax, y: ay, r: pointRadius(m) });
     });
-    function clamp(pt) {
+    function settle(pt) {
+      if (pt.x < minX) pt.x = minX; else if (pt.x > maxX) pt.x = maxX;
+      if (pt.y < minY) pt.y = minY; else if (pt.y > maxY) pt.y = maxY;
       var dx = pt.x - pt.ax, dy = pt.y - pt.ay;
       var d = Math.sqrt(dx * dx + dy * dy);
-      if (d > POINT_MAX_SHIFT) {
-        var k = POINT_MAX_SHIFT / d;
-        pt.x = pt.ax + dx * k;
-        pt.y = pt.ay + dy * k;
+      if (d > MAP_PT_MAX_SHIFT) {
+        var s = MAP_PT_MAX_SHIFT / d;
+        pt.x = pt.ax + dx * s; pt.y = pt.ay + dy * s;
+        if (pt.x < minX) pt.x = minX; else if (pt.x > maxX) pt.x = maxX;
+        if (pt.y < minY) pt.y = minY; else if (pt.y > maxY) pt.y = maxY;
       }
     }
-    for (var it = 0; it < 400; it++) {
+    for (var it = 0; it < 900; it++) {
       var worst = 0;
       for (var i = 0; i < pts.length; i++) {
+        var a = pts[i];
         for (var j = i + 1; j < pts.length; j++) {
-          var a = pts[i], b = pts[j];
-          var need = a.r + b.r + POINT_GAP;
+          var b = pts[j];
+          var need = a.r + b.r + MAP_PT_GAP;
           var dx = b.x - a.x, dy = b.y - a.y;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d >= need) continue;
-          var overlap = need - d, ux, uy;
+          var d2 = dx * dx + dy * dy;
+          if (d2 >= need * need) continue;
+          var d = Math.sqrt(d2), overlap = need - d, ux, uy;
           if (d < 0.001) {
-            var ang = ((a.id * 137 + b.id * 61) % 360) * Math.PI / 180;
+            var ang = ((a.m.id * 137 + b.m.id * 61) % 360) * Math.PI / 180;
             ux = Math.cos(ang); uy = Math.sin(ang);
           } else {
             ux = dx / d; uy = dy / d;
           }
-          /* 越大移得越少，但小点也不独自承担全部位移 */
+          /* 大点移得少，小点也不独自承担全部位移 */
           var wa = 1 / (a.r + 2), wb = 1 / (b.r + 2);
           var sa = overlap * wa / (wa + wb), sb = overlap * wb / (wa + wb);
           a.x -= ux * sa; a.y -= uy * sa;
           b.x += ux * sb; b.y += uy * sb;
-          clamp(a); clamp(b);
+          settle(a); settle(b);
           if (overlap > worst) worst = overlap;
         }
       }
-      if (worst < 0.01) break;
+      if (worst < 0.02) break;
     }
     pts.forEach(function (pt) {
       var dx = pt.x - pt.ax, dy = pt.y - pt.ay;
-      POINT_LAYOUT[pt.id] = {
-        x: pt.x, y: pt.y, ax: pt.ax, ay: pt.ay, r: pt.r,
-        moved: Math.sqrt(dx * dx + dy * dy)
-      };
+      pt.moved = Math.sqrt(dx * dx + dy * dy);
     });
-    return POINT_LAYOUT;
+    return pts;
   }
+
+  var MAP_LEGEND =
+    '<span class="legend-set lg-overview">' +
+      '<span class="legend-item"><i class="dot loose"></i>宽松</span><span class="legend-item"><i class="dot mid"></i>适中</span><span class="legend-item"><i class="dot tight"></i>偏挤</span><span class="legend-item"><i class="dot unknown"></i>暂不可比</span>' +
+      '<span class="legend-item">省标数字 = 该省馆数（颜色 = 均值档位）· 悬停省份放大</span>' +
+    '</span>' +
+    '<span class="legend-set lg-zoom">' +
+      '<span class="legend-item"><i class="dot loose"></i>宽松</span><span class="legend-item"><i class="dot mid"></i>适中</span><span class="legend-item"><i class="dot tight"></i>偏挤</span><span class="legend-item"><i class="dot unknown"></i>暂不可比</span>' +
+      '<span class="legend-item">圆点越大 = 2025 参观量 · 点击圆点进入单馆详情</span>' +
+    '</span>';
 
   function mapSvg(museums, opts) {
     opts = opts || {};
     var proj = mapProjection();
     if (!proj) return '<div class="empty">地图数据未加载</div>';
     var W = proj.W, H = proj.H, px = proj.px, py = proj.py;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg map-svg" role="img" aria-label="九省地图">';
+    var fit = provinceFit();
+    var state = { zones: fit, counts: {}, tiers: {}, byId: {} };
+    museums.forEach(function (m) { state.byId[m.id] = m; });
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg map-svg" role="group" aria-label="九省地图：悬停或聚焦省份放大查看各馆点位，点击圆点进入单馆详情">';
     s += '<defs>' +
       '<radialGradient id="mapGlow" cx="52%" cy="46%" r="62%"><stop offset="0%" stop-color="#e0b36a" stop-opacity=".2"/><stop offset="100%" stop-color="#e0b36a" stop-opacity="0"/></radialGradient>' +
       '<pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="rgba(231,203,142,.07)" stroke-width="1"/></pattern>' +
       '</defs>';
     s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#mapGrid)"/>';
     s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#mapGlow)"/>';
-    var labels = [];
+
+    /* 省界层：悬停省份时整体缩放 */
+    s += '<g class="map-zoom">';
     GEO.features.forEach(function (f) {
       var p = f.properties || {};
       var name = p.name || '';
       var short = normProvince(name);
       var fill = opts.provinceFill ? opts.provinceFill(short) : '#16413a';
       var selCls = (opts.selectedProvince && short === opts.selectedProvince) ? ' selected-province' : '';
-      s += '<path class="province' + selCls + '" d="' + featurePath(f, px, py) + '" fill="' + fill + '" data-province="' + esc(short) + '"><title>' + esc(name) + '</title></path>';
-      var c = p.centroid || p.center;
-      if (c) {
-        var off = LABEL_OFFSET[short] || [0, 0];
-        labels.push('<text class="province-label" x="' + (px(c[0]) + off[0]).toFixed(1) + '" y="' + (py(c[1]) + off[1]).toFixed(1) + '" text-anchor="middle">' + esc(name) + '</text>');
-      }
+      s += '<path class="province' + selCls + '" d="' + featurePath(f, px, py) + '" fill="' + fill + '" data-province="' + esc(short) + '" tabindex="0" role="button" aria-label="' + esc(name) + '，聚焦放大查看各馆点位"></path>';
     });
-    s += labels.join('');
+    s += '</g>';
 
-    var layout = pointLayout();
-    var drawn = [];
-    museums.forEach(function (m) {
-      var pt = layout[m.id];
-      if (!pt) return;
-      drawn.push({ m: m, pt: pt, r: pointRadius(m) });
-    });
-    var tethers = [], hits = [], glows = [], dots = [], seenAnchors = {};
-    drawn.forEach(function (d, di) {
-      var m = d.m, pt = d.pt, r = d.r;
-      var x = pt.x, y = pt.y;
-      var cls = 'p-' + tierClass(m.tier);
-      var idx = '--i:' + (di % 12);
-      var xa = pt.ax.toFixed(1), ya = pt.ay.toFixed(1);
-      var xs = x.toFixed(1), ys = y.toFixed(1);
-      if (pt.moved > POINT_TETHER_MIN) {
-        tethers.push('<line class="point-tether" x1="' + xa + '" y1="' + ya + '" x2="' + xs + '" y2="' + ys + '"/>');
-        var akey = Math.round(pt.ax / 2) + ',' + Math.round(pt.ay / 2);
-        if (!seenAnchors[akey]) {
-          seenAnchors[akey] = true;
-          tethers.push('<circle class="point-anchor" cx="' + xa + '" cy="' + ya + '" r="1.8"/>');
-        }
+    /* 全景省标 + 各省放大后的馆点与引线 */
+    var perProv = {};
+    PROVINCES.forEach(function (p) { perProv[p] = []; });
+    museums.forEach(function (m) { if (perProv[m.province]) perProv[m.province].push(m); });
+    var clusters = [], tetherGroups = [], pointGroups = [];
+    PROVINCES.forEach(function (p) {
+      var z = fit[p];
+      if (!z) return;
+      var ms = perProv[p].slice().sort(function (a, b) { return a.id - b.id; });
+      state.counts[p] = ms.length;
+      var avg = avgSat(ms);
+      var tCls = avg === null ? 'unknown' : (avg < 0.5 ? 'loose' : (avg < 0.9 ? 'mid' : 'tight'));
+      state.tiers[p] = tCls;
+      if (ms.length) {
+        var cr = 15.5 + Math.min(3.6, Math.sqrt(ms.length) * 0.55);
+        clusters.push('<g class="cluster cl-' + tCls + '" data-cluster="' + esc(p) + '" style="transform:translate(' + z.cx.toFixed(1) + 'px,' + z.cy.toFixed(1) + 'px)" aria-hidden="true">' +
+          '<circle class="cl-halo" r="' + (cr + 8).toFixed(1) + '"/>' +
+          '<circle class="cl-ring" r="' + cr.toFixed(1) + '"/>' +
+          '<circle class="cl-core" r="' + (cr - 3.8).toFixed(1) + '"/>' +
+          '<text class="cl-num" y="4.5">' + ms.length + '</text>' +
+          '<text class="cl-name" y="' + (cr + 19.5).toFixed(1) + '">' + esc(z.short) + '</text>' +
+          '</g>');
       }
-      var nearest = Infinity;
-      drawn.forEach(function (o) {
-        if (o === d) return;
-        var ox = o.pt.x - x, oy = o.pt.y - y;
-        var dd = Math.sqrt(ox * ox + oy * oy);
-        if (dd < nearest) nearest = dd;
+      var pts = layoutProvincePoints(ms, z);
+      var tg = [], pg = [];
+      pts.forEach(function (pt, i) {
+        var m = pt.m, r = pt.r;
+        var cls = 'p-' + tierClass(m.tier);
+        var label = m.name + ' · ' + m.province + ' · ' + fmtWan(m.visitors2025) + ' · ' + tierName(m.tier);
+        pg.push('<g class="mp" data-museum="' + m.id + '" data-p="' + p + '" style="--i:' + Math.min(i, 14) + ';transform:translate(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px)" role="button" tabindex="-1" aria-label="' + esc(label) + '">' +
+          '<g class="mp-in"><circle class="mp-glow ' + cls + '" r="' + (r + 7.5).toFixed(1) + '"/><circle class="mp-core ' + cls + '" r="' + r.toFixed(1) + '"/></g>' +
+          '<circle class="mp-hit" r="' + (r + 5.5).toFixed(1) + '"/>' +
+          '</g>');
+        if (pt.moved > MAP_PT_TETHER_MIN) {
+          tg.push('<line x1="' + pt.ax.toFixed(1) + '" y1="' + pt.ay.toFixed(1) + '" x2="' + pt.x.toFixed(1) + '" y2="' + pt.y.toFixed(1) + '"/>');
+          tg.push('<circle class="tether-anchor" cx="' + pt.ax.toFixed(1) + '" cy="' + pt.ay.toFixed(1) + '" r="1.7"/>');
+        }
       });
-      var hitR = Math.max(r, 7);
-      if (nearest < Infinity) hitR = Math.min(hitR, nearest / 2 - 0.5);
-      hits.push('<circle class="point-hit" cx="' + xs + '" cy="' + ys + '" r="' + Math.max(1, hitR).toFixed(1) + '" data-museum="' + m.id + '"/>');
-      glows.push('<circle class="point-glow ' + cls + '" cx="' + xs + '" cy="' + ys + '" r="' + (r + 5).toFixed(1) + '" style="' + idx + '"/>');
-      dots.push('<circle class="point ' + cls + '" cx="' + xs + '" cy="' + ys + '" r="' + r.toFixed(1) + '" style="' + idx + '" data-museum="' + m.id + '"><title>' +
-        esc(m.name) + ' · ' + esc(m.province) + ' · ' + fmtWan(m.visitors2025) + ' · ' + esc(m.tier) + '</title></circle>');
+      if (tg.length) tetherGroups.push('<g class="tether-g" data-p="' + p + '" aria-hidden="true">' + tg.join('') + '</g>');
+      if (pg.length) pointGroups.push('<g class="mp-g" data-p="' + p + '">' + pg.join('') + '</g>');
     });
-    s += tethers.join('') + hits.join('') + glows.join('') + dots.join('');
+    s += clusters.join('') + tetherGroups.join('') + pointGroups.join('');
     s += '</svg>';
+    MAP_STATE = state;
     return s;
+  }
+
+  function mapBlock(museums, opts) {
+    return '<div class="map-wrap map-large" data-map-wrap>' +
+      '<div class="map-scroll">' + mapSvg(museums, opts) + '</div>' +
+      '<div class="legend legend--ink">' + MAP_LEGEND + '</div>' +
+      '<div class="map-ui">' +
+        '<div class="map-cap"><b class="map-cap-title"></b><span class="map-cap-hint"></span></div>' +
+        '<button type="button" class="map-back" data-map-reset><i aria-hidden="true">←</i><span>返回全景</span></button>' +
+        '<div class="map-tip" role="status" aria-live="polite"></div>' +
+      '</div>' +
+    '</div>';
   }
 
   /* ---------- bars ---------- */
@@ -1260,6 +1335,140 @@
     });
   }
 
+  /* 九省地图：全景显示省标；悬停（或聚焦/点按）省份 → 放大地图并展开该省馆点，点馆点进详情 */
+  function initMapZoom() {
+    var wrap = document.querySelector('[data-map-wrap]');
+    if (!wrap || !MAP_STATE) return;
+    var st = MAP_STATE;
+    var zoomLayer = wrap.querySelector('.map-zoom');
+    var capTitle = wrap.querySelector('.map-cap-title');
+    var capHint = wrap.querySelector('.map-cap-hint');
+    var tip = wrap.querySelector('.map-tip');
+    var pathEls = Array.prototype.slice.call(wrap.querySelectorAll('.province'));
+    var pointGroups = Array.prototype.slice.call(wrap.querySelectorAll('.mp-g'));
+    var tetherGroups = Array.prototype.slice.call(wrap.querySelectorAll('.tether-g'));
+    var allPoints = Array.prototype.slice.call(wrap.querySelectorAll('.mp'));
+    var zoomed = '', suppressUntil = 0;
+
+    function hideTip() { tip.classList.remove('on'); }
+    function apply(p) {
+      if (p === zoomed) return;
+      if (p && !st.zones[p]) return;
+      zoomed = p;
+      hideTip();
+      var i;
+      for (i = 0; i < pathEls.length; i++) pathEls[i].classList.toggle('is-focus', !!p && pathEls[i].getAttribute('data-province') === p);
+      for (i = 0; i < pointGroups.length; i++) pointGroups[i].classList.toggle('on', !!p && pointGroups[i].getAttribute('data-p') === p);
+      for (i = 0; i < tetherGroups.length; i++) tetherGroups[i].classList.toggle('on', !!p && tetherGroups[i].getAttribute('data-p') === p);
+      if (p) {
+        var z = st.zones[p];
+        zoomLayer.style.transform = 'translate(' + z.tx.toFixed(2) + 'px,' + z.ty.toFixed(2) + 'px) scale(' + z.k.toFixed(4) + ')';
+        capTitle.textContent = z.name + ' · ' + (st.counts[p] || 0) + ' 家博物馆';
+        capHint.textContent = '圆点颜色 = 承载档位 · 圆点越大 = 2025 参观量越大 · 移出地图或按 Esc 返回全景';
+        wrap.classList.add('is-zoomed');
+        wrap.setAttribute('data-zoom', p);
+        for (i = 0; i < allPoints.length; i++) allPoints[i].setAttribute('tabindex', allPoints[i].getAttribute('data-p') === p ? '0' : '-1');
+      } else {
+        zoomLayer.style.transform = 'translate(0px,0px) scale(1)';
+        wrap.classList.remove('is-zoomed');
+        wrap.removeAttribute('data-zoom');
+        for (i = 0; i < allPoints.length; i++) allPoints[i].setAttribute('tabindex', '-1');
+      }
+    }
+
+    function showTip(g) {
+      var m = st.byId[g.getAttribute('data-museum')];
+      if (!m) return;
+      tip.innerHTML = '<div class="tip-name">' + esc(m.name) + '</div>' +
+        '<div class="tip-meta">' + esc(m.province) + ' · ' + esc(m.city) + ' · ' + esc(m.level) + '</div>' +
+        '<div class="tip-row"><b>' + fmtWan(m.visitors2025) + '</b><span>2025 参观量</span>' + tierTag(m.tier) + '</div>' +
+        '<div class="tip-cta">点击进入单馆详情 →</div>';
+      var wr = wrap.getBoundingClientRect();
+      var gr = g.getBoundingClientRect();
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var cx = gr.left + gr.width / 2 - wr.left;
+      var top = gr.top - wr.top - th - 12;
+      if (top < 8) top = gr.bottom - wr.top + 12;
+      var left = Math.max(8, Math.min(wr.width - tw - 8, cx - tw / 2));
+      tip.style.left = left.toFixed(1) + 'px';
+      tip.style.top = top.toFixed(1) + 'px';
+      tip.classList.add('on');
+    }
+
+    function findProv(e) {
+      var el = e.target && e.target.closest ? e.target.closest('.province') : null;
+      return el && wrap.contains(el) ? el : null;
+    }
+    function findPoint(e) {
+      var el = e.target && e.target.closest ? e.target.closest('.mp') : null;
+      return el && wrap.contains(el) ? el : null;
+    }
+    function pointOn(g) {
+      var grp = g.parentNode;
+      return !!(grp && grp.classList && grp.classList.contains('on'));
+    }
+    function onOver(e) {
+      var mp = findPoint(e);
+      if (mp) { if (pointOn(mp)) showTip(mp); return; }
+      var prov = findProv(e);
+      if (prov && finePointer && performance.now() >= suppressUntil) apply(prov.getAttribute('data-province'));
+    }
+    function onMove(e) { if (e.movementX || e.movementY) suppressUntil = 0; }
+    function onOut(e) { if (findPoint(e)) hideTip(); }
+    function onLeave(e) {
+      /* 触屏抬手后浏览器也会派发 pointerleave，不能据此复位，否则点「返回全景」/点圆点会落空 */
+      if (e && e.pointerType === 'touch') return;
+      hideTip(); apply('');
+    }
+    function onReset() { suppressUntil = performance.now() + 650; apply(''); }
+    function onClick(e) {
+      /* 触屏没有悬停：第一次点省份放大，不触发跳转/筛选；再点一次返回全景 */
+      if (finePointer) return;
+      if (findPoint(e)) return;
+      var prov = findProv(e);
+      if (!prov) return;
+      if (performance.now() < suppressUntil) { e.preventDefault(); e.stopPropagation(); return; }
+      var p = prov.getAttribute('data-province');
+      apply(zoomed === p ? '' : p);
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    function onFocusIn(e) {
+      /* 只在键盘聚焦（:focus-visible）时放大/提示；鼠标点按与触屏不触发，避免与点按逻辑冲突 */
+      var prov = findProv(e);
+      if (prov) { if (prov.matches && prov.matches(':focus-visible')) apply(prov.getAttribute('data-province')); return; }
+      var mp = findPoint(e);
+      if (mp && pointOn(mp) && mp.matches && mp.matches(':focus-visible')) showTip(mp);
+    }
+    function onFocusOut(e) {
+      if (findPoint(e)) hideTip();
+      var next = e.relatedTarget;
+      if (!next || !wrap.contains(next)) apply('');
+    }
+
+    wrap.addEventListener('pointerover', onOver);
+    wrap.addEventListener('pointermove', onMove);
+    wrap.addEventListener('pointerout', onOut);
+    wrap.addEventListener('pointerleave', onLeave);
+    wrap.addEventListener('click', onClick);
+    wrap.addEventListener('focusin', onFocusIn);
+    wrap.addEventListener('focusout', onFocusOut);
+    var rbtn = wrap.querySelector('[data-map-reset]');
+    if (rbtn) rbtn.addEventListener('click', onReset);
+    MAP_CTRL = { reset: onReset, zoom: apply };
+    onCleanup(function () {
+      wrap.removeEventListener('pointerover', onOver);
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerout', onOut);
+      wrap.removeEventListener('pointerleave', onLeave);
+      wrap.removeEventListener('click', onClick);
+      wrap.removeEventListener('focusin', onFocusIn);
+      wrap.removeEventListener('focusout', onFocusOut);
+      if (rbtn) rbtn.removeEventListener('click', onReset);
+      if (MAP_CTRL && MAP_CTRL.zoom === apply) MAP_CTRL = null;
+    });
+  }
+
   function enhance() {
     var mode = enterQueue;
     enterQueue = 'instant';
@@ -1269,6 +1478,7 @@
     initTilt();
     initMagnetic();
     initRiver();
+    initMapZoom();
   }
 
   /* ---------- page: overview ---------- */
@@ -1348,10 +1558,8 @@
         }).join('') + '</div>' +
       '</div>' +
       '<section class="section card map-section" data-reveal>' +
-        '<div class="card-head"><div><div class="card-title">省域分布 · ' + TOTAL + ' 家博物馆</div><div class="card-sub">点位颜色表示承载档位，点位大小表示 2025 年参观量；点击省份进入同省对比，点击馆进入详情</div></div></div>' +
-        '<div class="map-wrap map-large">' + mapSvg(MUSEUMS, {}) +
-          '<div class="legend legend--ink"><span class="legend-item"><i class="dot loose"></i>宽松</span><span class="legend-item"><i class="dot mid"></i>适中</span><span class="legend-item"><i class="dot tight"></i>偏挤</span><span class="legend-item"><i class="dot unknown"></i>暂不可比</span><span class="legend-item">点位越大 = 2025 参观量越大</span></div>' +
-        '</div>' +
+        '<div class="card-head"><div><div class="card-title">省域分布 · ' + TOTAL + ' 家博物馆</div><div class="card-sub">省标数字为该省馆数，颜色为该省均值档位；悬停（或聚焦）省份放大，馆点分散显示，点击圆点进入单馆详情，点击省份进入同省对比</div></div></div>' +
+        mapBlock(MUSEUMS, {}) +
         '<div class="province-strip">' + provStrip + '</div>' +
       '</section>' +
       interludeHtml() +
@@ -1529,7 +1737,7 @@
     var unknown = filtered.filter(function (m) { return m.saturation === null; });
     var rankItems = numeric.map(function (m) { return { label: m.name, value: m.saturation, tier: m.tier, id: m.id }; });
     var unknownPills = unknown.map(function (m) { return '<span class="pill" data-museum="' + m.id + '">' + esc(m.name) + ' · ' + esc(m.capacityLabel || '未公布') + '</span>'; }).join('');
-    var map = mapSvg(filtered, {
+    var map = mapBlock(filtered, {
       selectedProvince: province !== '全部' ? province : '',
       provinceFill: function (name) {
         if (province !== '全部' && name !== province) return '#0d241f';
@@ -1569,10 +1777,8 @@
         '<div class="spacer"></div><button class="btn btn-outline" type="button" data-crowd-reset>重置筛选</button><a class="btn btn-outline" href="#/overview">返回总览</a>' +
       '</div>' +
       '<div class="section card map-section" id="crowd-map" style="margin-top:0" data-reveal>' +
-        '<div class="card-head"><div><div class="card-title">九省分级地图 · ' + filtered.length + ' 家</div><div class="card-sub">省域颜色=该省当前等级筛选下可计算馆的平均饱和度；点省筛选并跳到下方对比结果，点馆进入详情；未选省时显示当前等级的全部馆</div></div></div>' +
-        '<div class="map-wrap map-large">' + map +
-          '<div class="legend legend--ink"><span class="legend-item"><i class="dot loose"></i>均值 &lt;0.5</span><span class="legend-item"><i class="dot mid"></i>0.5—0.9</span><span class="legend-item"><i class="dot tight"></i>≥0.9</span><span class="legend-item"><i class="dot unknown"></i>无数据</span><span class="legend-item">点位颜色=馆的承载档位</span></div>' +
-        '</div>' +
+        '<div class="card-head"><div><div class="card-title">九省分级地图 · ' + filtered.length + ' 家</div><div class="card-sub">省域颜色=该省当前等级筛选下可计算馆的平均饱和度；悬停省份放大查看各馆点位，点击圆点进详情；点击省份筛选并跳到下方结果</div></div></div>' +
+        map +
         '<div class="province-strip">' + provStrip + '</div>' +
       '</div>' +
       '<div class="section card" id="crowd-result" data-reveal>' +
@@ -1584,8 +1790,10 @@
         (rankItems.length ? '<div class="table-wrap" style="max-height:620px;padding:8px 6px">' + barHorizontal(rankItems, { aria: '筛选结果排名' }) + '</div>' : '<div class="empty">当前筛选下没有可计算承载饱和度的馆。</div>') +
       '</div>' +
       '<div class="section card" data-reveal>' +
-        '<div class="card-head"><div><div class="card-title">暂不可比 · ' + unknown.length + ' 家（不排名）</div><div class="card-sub">当前筛选下原表未给出可用承载饱和度的馆；不用邻近馆均值或设计日接待量替代</div></div></div>' +
-        (unknown.length ? '<div class="pill-row">' + unknownPills + '</div>' : '<div class="empty">当前筛选下没有暂不可比的馆。</div>') +
+        foldPanel('crowd-unknown', '暂不可比 · 不排名', unknown.length + ' 家',
+          '当前筛选下原表未给出可用承载饱和度的馆；不用邻近馆均值或设计日接待量替代。名单可滚动，点馆名进入单馆详情。',
+          unknown.length ? '<div class="pill-row">' + unknownPills + '</div>' : '<div class="empty">当前筛选下没有暂不可比的馆。</div>',
+          'scroll-box--pills') +
         '<div class="sticky-note">承载饱和度 >1 的馆（如临汾 1.790、洛阳 1.406、陕历博 1.255）标为「限额顶满」，只说明相对该分母已满，不写「物理超载」。</div>' +
       '</div>';
     enhance();
@@ -1627,7 +1835,7 @@
         '<div class="hero-inner">' +
           '<div class="hero-top">' +
             '<div class="hero-copy">' +
-              '<div class="hero-kicker" data-reveal="now" style="--d:80"><span class="kicker-line"></span><span>MUSEUM DOSSIER · NO.' + (m.id < 100 ? ('0' + m.id).slice(-2) : String(m.id)) + ' / ' + MUSEUMS.length + '</span></div>' +
+              '<div class="hero-kicker" data-reveal="now" style="--d:80"><span class="kicker-line"></span><span>MUSEUM DOSSIER · NO.' + ('0' + m.id).slice(-2) + ' / ' + MUSEUMS.length + '</span></div>' +
               '<h1 class="hero-title" data-reveal="now" style="--d:160">' + esc(m.name) + '</h1>' +
               '<div class="detail-sub" data-reveal="now" style="--d:240">' + esc(m.province) + ' · ' + esc(m.city) + ' · ' + esc(m.systemName) + '</div>' +
               '<div class="tags" data-reveal="now" style="--d:300">' + freeTag(m) + levelTag(m) + tierTag(m.tier) + (m.parseStatus !== '完全解析' ? '<span class="tag unknown">' + esc(m.parseStatus) + '</span>' : '') + '</div>' +
@@ -1755,10 +1963,17 @@
           return '<tr><td>' + esc(f.col) + '</td><td>' + esc(f.name) + '</td><td>' + esc(f.meaning) + '</td><td>' + esc(f.type) + ' · ' + esc(f.unit) + '</td><td>' + esc(f.missing) + '</td><td>' + esc(f.source) + '</td><td>' + esc(f.caliber) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
       '</div>' +
-      '<div class="section card" data-reveal><div class="card-head"><div><div class="card-title">' + noRank.length + ' 家暂不可比 / ' + nameDiff.length + ' 家馆名差异</div><div class="card-sub">完整名单</div></div></div>' +
-        '<div class="two-col"><div><h3>' + noRank.length + ' 家无可比较饱和度</h3><div class="pill-row">' + noRank.map(function (m) { return '<span class="pill" data-museum="' + m.id + '">' + esc(m.name) + ' · ' + esc(m.capacityLabel || '空值') + '</span>'; }).join('') + '</div></div>' +
-        (nameDiff.length ? '<div><h3>' + nameDiff.length + ' 家馆名差异</h3><table class="data-table"><thead><tr><th>标准名</th><th>年报系统名</th></tr></thead><tbody>' +
-        nameDiff.map(function (m) { return '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.systemName) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
+      '<div class="section card" data-reveal><div class="card-head"><div><div class="card-title">' + noRank.length + ' 家暂不可比 / ' + nameDiff.length + ' 家馆名差异</div><div class="card-sub">完整名单；两块均可折叠、可滚动，点馆名进入单馆详情</div></div></div>' +
+        '<div class="fold-grid">' +
+          foldPanel('about-norank', '无可比较饱和度', noRank.length + ' 家',
+            '原表未给出可用承载饱和度的馆；点馆名进入详情。',
+            '<div class="pill-row">' + noRank.map(function (m) { return '<span class="pill" data-museum="' + m.id + '">' + esc(m.name) + ' · ' + esc(m.capacityLabel || '空值') + '</span>'; }).join('') + '</div>',
+            'scroll-box--tall') +
+          (nameDiff.length ? foldPanel('about-namediff', '馆名差异', nameDiff.length + ' 家',
+            '标准名与年报系统馆名对照；年报系统名可含登记全称。',
+            '<table class="data-table"><thead><tr><th>标准名</th><th>年报系统名</th></tr></thead><tbody>' +
+            nameDiff.map(function (m) { return '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.systemName) + '</td></tr>'; }).join('') + '</tbody></table>',
+            'scroll-box--tall') : '') +
         '</div>' +
       '</div>' +
       '<div class="section card" data-reveal><div class="card-head"><div><div class="card-title">下载与复现</div><div class="card-sub">平台数字与 data/*.json 一致</div></div></div>' +
@@ -1963,10 +2178,30 @@
     }
   });
 
+  /* 折叠面板展开状态（toggle 不冒泡，用捕获阶段记录，重渲染后保持） */
+  document.addEventListener('toggle', function (e) {
+    var el = e.target;
+    if (el && el.matches && el.matches('details.fold-panel[data-fold]')) {
+      state.folds[el.getAttribute('data-fold')] = el.open;
+    }
+  }, true);
+
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.id === 'museum-search-input' && e.key === 'Enter') {
       var first = document.querySelector('#museum-search-results .search-result');
       if (first) { e.preventDefault(); location.hash = first.getAttribute('href'); }
+    }
+    if (e.key === 'Escape' && MAP_CTRL) { MAP_CTRL.reset(); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
+      var mp = e.target.closest('.mp');
+      if (mp && mp.getAttribute('tabindex') === '0') {
+        e.preventDefault();
+        var mid = mp.getAttribute('data-museum');
+        if (mid) location.hash = '#/museum/' + mid;
+        return;
+      }
+      var prov = e.target.closest('.map-svg .province');
+      if (prov && MAP_CTRL) { e.preventDefault(); MAP_CTRL.zoom(prov.getAttribute('data-province')); return; }
     }
   });
 
