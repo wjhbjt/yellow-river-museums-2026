@@ -1,1 +1,6260 @@
-[{"museumId":"m01","name":"青海省博物馆","year":2019,"visitorsWan":118},{"museumId":"m01","name":"青海省博物馆","year":2020,"visitorsWan":58},{"museumId":"m01","name":"青海省博物馆","year":2021,"visitorsWan":3.23},{"museumId":"m01","name":"青海省博物馆","year":2022,"visitorsWan":8.73},{"museumId":"m01","name":"青海省博物馆","year":2023,"visitorsWan":48.7},{"museumId":"m01","name":"青海省博物馆","year":2024,"visitorsWan":81.35},{"museumId":"m01","name":"青海省博物馆","year":2025,"visitorsWan":93.92},{"museumId":"m02","name":"玉树州博物馆","year":2019,"visitorsWan":7.72},{"museumId":"m02","name":"玉树州博物馆","year":2020,"visitorsWan":5.87},{"museumId":"m02","name":"玉树州博物馆","year":2021,"visitorsWan":1.6},{"museumId":"m02","name":"玉树州博物馆","year":2022,"visitorsWan":0.8},{"museumId":"m02","name":"玉树州博物馆","year":2023,"visitorsWan":3},{"museumId":"m02","name":"玉树州博物馆","year":2024,"visitorsWan":2.71},{"museumId":"m02","name":"玉树州博物馆","year":2025,"visitorsWan":3.07},{"museumId":"m03","name":"青海柳湾彩陶博物馆","year":2019,"visitorsWan":6},{"museumId":"m03","name":"青海柳湾彩陶博物馆","year":2020,"visitorsWan":4},{"museumId":"m03","name":"青海柳湾彩陶博物馆","year":2021,"visitorsWan":9.18},{"museumId":"m03","name":"青海柳湾彩陶博物馆","year":2022,"visitorsWan":4.5},{"museumId":"m03","name":"青海柳湾彩陶博物馆","year":2023,"visitorsWan":15},{"museumId":"m03","name":"青海柳湾彩陶博物馆","year":2024,"visitorsWan":9.88},{"museumId":"m03","name":"青海柳湾彩陶博物馆","year":2025,"visitorsWan":4.59},{"museumId":"m04","name":"喇家遗址博物馆","year":2019,"visitorsWan":1},{"museumId":"m04","name":"喇家遗址博物馆","year":2020,"visitorsWan":null},{"museumId":"m04","name":"喇家遗址博物馆","year":2021,"visitorsWan":2.8},{"museumId":"m04","name":"喇家遗址博物馆","year":2022,"visitorsWan":0.55},{"museumId":"m04","name":"喇家遗址博物馆","year":2023,"visitorsWan":1.22},{"museumId":"m04","name":"喇家遗址博物馆","year":2024,"visitorsWan":0.29},{"museumId":"m04","name":"喇家遗址博物馆","year":2025,"visitorsWan":13.29},{"museumId":"m05","name":"黄南州民族博物馆","year":2019,"visitorsWan":1.43},{"museumId":"m05","name":"黄南州民族博物馆","year":2020,"visitorsWan":2.58},{"museumId":"m05","name":"黄南州民族博物馆","year":2021,"visitorsWan":6.5},{"museumId":"m05","name":"黄南州民族博物馆","year":2022,"visitorsWan":0.17},{"museumId":"m05","name":"黄南州民族博物馆","year":2023,"visitorsWan":3},{"museumId":"m05","name":"黄南州民族博物馆","year":2024,"visitorsWan":6.55},{"museumId":"m05","name":"黄南州民族博物馆","year":2025,"visitorsWan":4.32},{"museumId":"m06","name":"四川博物院","year":2019,"visitorsWan":110.4},{"museumId":"m06","name":"四川博物院","year":2020,"visitorsWan":40.65},{"museumId":"m06","name":"四川博物院","year":2021,"visitorsWan":57.65},{"museumId":"m06","name":"四川博物院","year":2022,"visitorsWan":42.03},{"museumId":"m06","name":"四川博物院","year":2023,"visitorsWan":140.15},{"museumId":"m06","name":"四川博物院","year":2024,"visitorsWan":160.58},{"museumId":"m06","name":"四川博物院","year":2025,"visitorsWan":168.55},{"museumId":"m07","name":"成都博物馆","year":2019,"visitorsWan":225.9},{"museumId":"m07","name":"成都博物馆","year":2020,"visitorsWan":115.12},{"museumId":"m07","name":"成都博物馆","year":2021,"visitorsWan":159},{"museumId":"m07","name":"成都博物馆","year":2022,"visitorsWan":140.47},{"museumId":"m07","name":"成都博物馆","year":2023,"visitorsWan":313.41},{"museumId":"m07","name":"成都博物馆","year":2024,"visitorsWan":333.89},{"museumId":"m07","name":"成都博物馆","year":2025,"visitorsWan":339.8},{"museumId":"m08","name":"三星堆博物馆","year":2019,"visitorsWan":65},{"museumId":"m08","name":"三星堆博物馆","year":2020,"visitorsWan":37.62},{"museumId":"m08","name":"三星堆博物馆","year":2021,"visitorsWan":146.85},{"museumId":"m08","name":"三星堆博物馆","year":2022,"visitorsWan":85.54},{"museumId":"m08","name":"三星堆博物馆","year":2023,"visitorsWan":329.04},{"museumId":"m08","name":"三星堆博物馆","year":2024,"visitorsWan":600.01},{"museumId":"m08","name":"三星堆博物馆","year":2025,"visitorsWan":608.09},{"museumId":"m09","name":"甘孜藏族自治州民族博物馆","year":2019,"visitorsWan":12},{"museumId":"m09","name":"甘孜藏族自治州民族博物馆","year":2020,"visitorsWan":8.19},{"museumId":"m09","name":"甘孜藏族自治州民族博物馆","year":2021,"visitorsWan":11},{"museumId":"m09","name":"甘孜藏族自治州民族博物馆","year":2022,"visitorsWan":10.99},{"museumId":"m09","name":"甘孜藏族自治州民族博物馆","year":2023,"visitorsWan":12.94},{"museumId":"m09","name":"甘孜藏族自治州民族博物馆","year":2024,"visitorsWan":16.58},{"museumId":"m09","name":"甘孜藏族自治州民族博物馆","year":2025,"visitorsWan":7.09},{"museumId":"m10","name":"阿坝州博物馆","year":2019,"visitorsWan":6.3},{"museumId":"m10","name":"阿坝州博物馆","year":2020,"visitorsWan":3.91},{"museumId":"m10","name":"阿坝州博物馆","year":2021,"visitorsWan":2.49},{"museumId":"m10","name":"阿坝州博物馆","year":2022,"visitorsWan":1.57},{"museumId":"m10","name":"阿坝州博物馆","year":2023,"visitorsWan":3.91},{"museumId":"m10","name":"阿坝州博物馆","year":2024,"visitorsWan":5.02},{"museumId":"m10","name":"阿坝州博物馆","year":2025,"visitorsWan":5.1},{"museumId":"m11","name":"甘肃省博物馆","year":2019,"visitorsWan":138.29},{"museumId":"m11","name":"甘肃省博物馆","year":2020,"visitorsWan":53.19},{"museumId":"m11","name":"甘肃省博物馆","year":2021,"visitorsWan":82.63},{"museumId":"m11","name":"甘肃省博物馆","year":2022,"visitorsWan":26.88},{"museumId":"m11","name":"甘肃省博物馆","year":2023,"visitorsWan":207.42},{"museumId":"m11","name":"甘肃省博物馆","year":2024,"visitorsWan":249.44},{"museumId":"m11","name":"甘肃省博物馆","year":2025,"visitorsWan":258.66},{"museumId":"m12","name":"天水市博物馆","year":2019,"visitorsWan":92.65},{"museumId":"m12","name":"天水市博物馆","year":2020,"visitorsWan":21.12},{"museumId":"m12","name":"天水市博物馆","year":2021,"visitorsWan":27.23},{"museumId":"m12","name":"天水市博物馆","year":2022,"visitorsWan":7.44},{"museumId":"m12","name":"天水市博物馆","year":2023,"visitorsWan":73.28},{"museumId":"m12","name":"天水市博物馆","year":2024,"visitorsWan":137},{"museumId":"m12","name":"天水市博物馆","year":2025,"visitorsWan":134.32},{"museumId":"m13","name":"临夏回族自治州彩陶馆（州博物馆）","year":2019,"visitorsWan":19.6},{"museumId":"m13","name":"临夏回族自治州彩陶馆（州博物馆）","year":2020,"visitorsWan":15.87},{"museumId":"m13","name":"临夏回族自治州彩陶馆（州博物馆）","year":2021,"visitorsWan":22.8},{"museumId":"m13","name":"临夏回族自治州彩陶馆（州博物馆）","year":2022,"visitorsWan":16.4},{"museumId":"m13","name":"临夏回族自治州彩陶馆（州博物馆）","year":2023,"visitorsWan":30.31},{"museumId":"m13","name":"临夏回族自治州彩陶馆（州博物馆）","year":2024,"visitorsWan":48.63},{"museumId":"m13","name":"临夏回族自治州彩陶馆（州博物馆）","year":2025,"visitorsWan":42.05},{"museumId":"m14","name":"庆城县博物馆","year":2019,"visitorsWan":11.47},{"museumId":"m14","name":"庆城县博物馆","year":2020,"visitorsWan":7.67},{"museumId":"m14","name":"庆城县博物馆","year":2021,"visitorsWan":7.87},{"museumId":"m14","name":"庆城县博物馆","year":2022,"visitorsWan":7.97},{"museumId":"m14","name":"庆城县博物馆","year":2023,"visitorsWan":11.32},{"museumId":"m14","name":"庆城县博物馆","year":2024,"visitorsWan":21.43},{"museumId":"m14","name":"庆城县博物馆","year":2025,"visitorsWan":22.36},{"museumId":"m15","name":"红军长征胜利纪念馆","year":2019,"visitorsWan":163},{"museumId":"m15","name":"红军长征胜利纪念馆","year":2020,"visitorsWan":58.03},{"museumId":"m15","name":"红军长征胜利纪念馆","year":2021,"visitorsWan":95.1},{"museumId":"m15","name":"红军长征胜利纪念馆","year":2022,"visitorsWan":50},{"museumId":"m15","name":"红军长征胜利纪念馆","year":2023,"visitorsWan":85},{"museumId":"m15","name":"红军长征胜利纪念馆","year":2024,"visitorsWan":142.35},{"museumId":"m15","name":"红军长征胜利纪念馆","year":2025,"visitorsWan":160.8},{"museumId":"m16","name":"宁夏回族自治区博物馆","year":2019,"visitorsWan":60},{"museumId":"m16","name":"宁夏回族自治区博物馆","year":2020,"visitorsWan":23.26},{"museumId":"m16","name":"宁夏回族自治区博物馆","year":2021,"visitorsWan":43.37},{"museumId":"m16","name":"宁夏回族自治区博物馆","year":2022,"visitorsWan":17.75},{"museumId":"m16","name":"宁夏回族自治区博物馆","year":2023,"visitorsWan":73.12},{"museumId":"m16","name":"宁夏回族自治区博物馆","year":2024,"visitorsWan":125.8},{"museumId":"m16","name":"宁夏回族自治区博物馆","year":2025,"visitorsWan":130.6},{"museumId":"m17","name":"西夏博物馆","year":2019,"visitorsWan":50.31},{"museumId":"m17","name":"西夏博物馆","year":2020,"visitorsWan":7.98},{"museumId":"m17","name":"西夏博物馆","year":2021,"visitorsWan":26.28},{"museumId":"m17","name":"西夏博物馆","year":2022,"visitorsWan":14.04},{"museumId":"m17","name":"西夏博物馆","year":2023,"visitorsWan":78},{"museumId":"m17","name":"西夏博物馆","year":2024,"visitorsWan":118.99},{"museumId":"m17","name":"西夏博物馆","year":2025,"visitorsWan":123.95},{"museumId":"m18","name":"固原博物馆","year":2019,"visitorsWan":15.3},{"museumId":"m18","name":"固原博物馆","year":2020,"visitorsWan":5.56},{"museumId":"m18","name":"固原博物馆","year":2021,"visitorsWan":7.61},{"museumId":"m18","name":"固原博物馆","year":2022,"visitorsWan":7.94},{"museumId":"m18","name":"固原博物馆","year":2023,"visitorsWan":12.85},{"museumId":"m18","name":"固原博物馆","year":2024,"visitorsWan":35.66},{"museumId":"m18","name":"固原博物馆","year":2025,"visitorsWan":41.95},{"museumId":"m19","name":"石嘴山市博物馆","year":2019,"visitorsWan":15},{"museumId":"m19","name":"石嘴山市博物馆","year":2020,"visitorsWan":0.42},{"museumId":"m19","name":"石嘴山市博物馆","year":2021,"visitorsWan":4.19},{"museumId":"m19","name":"石嘴山市博物馆","year":2022,"visitorsWan":5.1},{"museumId":"m19","name":"石嘴山市博物馆","year":2023,"visitorsWan":10.54},{"museumId":"m19","name":"石嘴山市博物馆","year":2024,"visitorsWan":9.56},{"museumId":"m19","name":"石嘴山市博物馆","year":2025,"visitorsWan":10.66},{"museumId":"m20","name":"盐池县博物馆","year":2019,"visitorsWan":62.67},{"museumId":"m20","name":"盐池县博物馆","year":2020,"visitorsWan":2.22},{"museumId":"m20","name":"盐池县博物馆","year":2021,"visitorsWan":28.93},{"museumId":"m20","name":"盐池县博物馆","year":2022,"visitorsWan":28.38},{"museumId":"m20","name":"盐池县博物馆","year":2023,"visitorsWan":43.64},{"museumId":"m20","name":"盐池县博物馆","year":2024,"visitorsWan":47.05},{"museumId":"m20","name":"盐池县博物馆","year":2025,"visitorsWan":50.99},{"museumId":"m21","name":"内蒙古博物院","year":2019,"visitorsWan":236.1},{"museumId":"m21","name":"内蒙古博物院","year":2020,"visitorsWan":48.07},{"museumId":"m21","name":"内蒙古博物院","year":2021,"visitorsWan":83.14},{"museumId":"m21","name":"内蒙古博物院","year":2022,"visitorsWan":34.7},{"museumId":"m21","name":"内蒙古博物院","year":2023,"visitorsWan":202.88},{"museumId":"m21","name":"内蒙古博物院","year":2024,"visitorsWan":233.5},{"museumId":"m21","name":"内蒙古博物院","year":2025,"visitorsWan":272.75},{"museumId":"m22","name":"呼和浩特博物馆","year":2019,"visitorsWan":39},{"museumId":"m22","name":"呼和浩特博物馆","year":2020,"visitorsWan":7.44},{"museumId":"m22","name":"呼和浩特博物馆","year":2021,"visitorsWan":20.81},{"museumId":"m22","name":"呼和浩特博物馆","year":2022,"visitorsWan":6.17},{"museumId":"m22","name":"呼和浩特博物馆","year":2023,"visitorsWan":123.97},{"museumId":"m22","name":"呼和浩特博物馆","year":2024,"visitorsWan":216.09},{"museumId":"m22","name":"呼和浩特博物馆","year":2025,"visitorsWan":246.4},{"museumId":"m23","name":"内蒙古河套文化博物院","year":2019,"visitorsWan":12.7},{"museumId":"m23","name":"内蒙古河套文化博物院","year":2020,"visitorsWan":6.1},{"museumId":"m23","name":"内蒙古河套文化博物院","year":2021,"visitorsWan":9.26},{"museumId":"m23","name":"内蒙古河套文化博物院","year":2022,"visitorsWan":6.27},{"museumId":"m23","name":"内蒙古河套文化博物院","year":2023,"visitorsWan":15.32},{"museumId":"m23","name":"内蒙古河套文化博物院","year":2024,"visitorsWan":22.24},{"museumId":"m23","name":"内蒙古河套文化博物院","year":2025,"visitorsWan":22.69},{"museumId":"m24","name":"鄂尔多斯市博物院","year":2019,"visitorsWan":50.66},{"museumId":"m24","name":"鄂尔多斯市博物院","year":2020,"visitorsWan":16.31},{"museumId":"m24","name":"鄂尔多斯市博物院","year":2021,"visitorsWan":31.55},{"museumId":"m24","name":"鄂尔多斯市博物院","year":2022,"visitorsWan":13.48},{"museumId":"m24","name":"鄂尔多斯市博物院","year":2023,"visitorsWan":26.41},{"museumId":"m24","name":"鄂尔多斯市博物院","year":2024,"visitorsWan":68.68},{"museumId":"m24","name":"鄂尔多斯市博物院","year":2025,"visitorsWan":70.23},{"museumId":"m25","name":"包头博物馆","year":2019,"visitorsWan":33},{"museumId":"m25","name":"包头博物馆","year":2020,"visitorsWan":20},{"museumId":"m25","name":"包头博物馆","year":2021,"visitorsWan":21},{"museumId":"m25","name":"包头博物馆","year":2022,"visitorsWan":19.21},{"museumId":"m25","name":"包头博物馆","year":2023,"visitorsWan":51},{"museumId":"m25","name":"包头博物馆","year":2024,"visitorsWan":59.21},{"museumId":"m25","name":"包头博物馆","year":2025,"visitorsWan":71.16},{"museumId":"m26","name":"陕西历史博物馆","year":2019,"visitorsWan":511.3},{"museumId":"m26","name":"陕西历史博物馆","year":2020,"visitorsWan":139},{"museumId":"m26","name":"陕西历史博物馆","year":2021,"visitorsWan":151},{"museumId":"m26","name":"陕西历史博物馆","year":2022,"visitorsWan":69},{"museumId":"m26","name":"陕西历史博物馆","year":2023,"visitorsWan":302.75},{"museumId":"m26","name":"陕西历史博物馆","year":2024,"visitorsWan":495.33},{"museumId":"m26","name":"陕西历史博物馆","year":2025,"visitorsWan":521.01},{"museumId":"m27","name":"秦始皇帝陵博物院","year":2019,"visitorsWan":902.91},{"museumId":"m27","name":"秦始皇帝陵博物院","year":2020,"visitorsWan":330.33},{"museumId":"m27","name":"秦始皇帝陵博物院","year":2021,"visitorsWan":402.76},{"museumId":"m27","name":"秦始皇帝陵博物院","year":2022,"visitorsWan":111.39},{"museumId":"m27","name":"秦始皇帝陵博物院","year":2023,"visitorsWan":1122.14},{"museumId":"m27","name":"秦始皇帝陵博物院","year":2024,"visitorsWan":1161.04},{"museumId":"m27","name":"秦始皇帝陵博物院","year":2025,"visitorsWan":1097.66},{"museumId":"m28","name":"西安碑林博物馆","year":2019,"visitorsWan":87.68},{"museumId":"m28","name":"西安碑林博物馆","year":2020,"visitorsWan":47.55},{"museumId":"m28","name":"西安碑林博物馆","year":2021,"visitorsWan":45.41},{"museumId":"m28","name":"西安碑林博物馆","year":2022,"visitorsWan":15.9},{"museumId":"m28","name":"西安碑林博物馆","year":2023,"visitorsWan":138.7},{"museumId":"m28","name":"西安碑林博物馆","year":2024,"visitorsWan":108.9},{"museumId":"m28","name":"西安碑林博物馆","year":2025,"visitorsWan":107.69},{"museumId":"m29","name":"延安革命纪念馆","year":2019,"visitorsWan":389},{"museumId":"m29","name":"延安革命纪念馆","year":2020,"visitorsWan":69.92},{"museumId":"m29","name":"延安革命纪念馆","year":2021,"visitorsWan":110.04},{"museumId":"m29","name":"延安革命纪念馆","year":2022,"visitorsWan":34.99},{"museumId":"m29","name":"延安革命纪念馆","year":2023,"visitorsWan":233.29},{"museumId":"m29","name":"延安革命纪念馆","year":2024,"visitorsWan":237.25},{"museumId":"m29","name":"延安革命纪念馆","year":2025,"visitorsWan":208.32},{"museumId":"m30","name":"韩城市博物馆","year":2019,"visitorsWan":63.8},{"museumId":"m30","name":"韩城市博物馆","year":2020,"visitorsWan":6.35},{"museumId":"m30","name":"韩城市博物馆","year":2021,"visitorsWan":5.32},{"museumId":"m30","name":"韩城市博物馆","year":2022,"visitorsWan":null},{"museumId":"m30","name":"韩城市博物馆","year":2023,"visitorsWan":5},{"museumId":"m30","name":"韩城市博物馆","year":2024,"visitorsWan":5.28},{"museumId":"m30","name":"韩城市博物馆","year":2025,"visitorsWan":7.14},{"museumId":"m31","name":"山西博物院","year":2019,"visitorsWan":141.52},{"museumId":"m31","name":"山西博物院","year":2020,"visitorsWan":52.38},{"museumId":"m31","name":"山西博物院","year":2021,"visitorsWan":92.68},{"museumId":"m31","name":"山西博物院","year":2022,"visitorsWan":67.51},{"museumId":"m31","name":"山西博物院","year":2023,"visitorsWan":236.1},{"museumId":"m31","name":"山西博物院","year":2024,"visitorsWan":324.45},{"museumId":"m31","name":"山西博物院","year":2025,"visitorsWan":343.12},{"museumId":"m32","name":"山西省艺术博物馆","year":2019,"visitorsWan":12},{"museumId":"m32","name":"山西省艺术博物馆","year":2020,"visitorsWan":2.77},{"museumId":"m32","name":"山西省艺术博物馆","year":2021,"visitorsWan":3.18},{"museumId":"m32","name":"山西省艺术博物馆","year":2022,"visitorsWan":2.35},{"museumId":"m32","name":"山西省艺术博物馆","year":2023,"visitorsWan":17.66},{"museumId":"m32","name":"山西省艺术博物馆","year":2024,"visitorsWan":42.6},{"museumId":"m32","name":"山西省艺术博物馆","year":2025,"visitorsWan":29.61},{"museumId":"m33","name":"山西省民俗博物馆","year":2019,"visitorsWan":7.8},{"museumId":"m33","name":"山西省民俗博物馆","year":2020,"visitorsWan":0.59},{"museumId":"m33","name":"山西省民俗博物馆","year":2021,"visitorsWan":3.1},{"museumId":"m33","name":"山西省民俗博物馆","year":2022,"visitorsWan":2.43},{"museumId":"m33","name":"山西省民俗博物馆","year":2023,"visitorsWan":6.43},{"museumId":"m33","name":"山西省民俗博物馆","year":2024,"visitorsWan":7.39},{"museumId":"m33","name":"山西省民俗博物馆","year":2025,"visitorsWan":6.66},{"museumId":"m34","name":"临汾市博物馆","year":2019,"visitorsWan":114},{"museumId":"m34","name":"临汾市博物馆","year":2020,"visitorsWan":5.52},{"museumId":"m34","name":"临汾市博物馆","year":2021,"visitorsWan":15.48},{"museumId":"m34","name":"临汾市博物馆","year":2022,"visitorsWan":11.4},{"museumId":"m34","name":"临汾市博物馆","year":2023,"visitorsWan":19.54},{"museumId":"m34","name":"临汾市博物馆","year":2024,"visitorsWan":52.98},{"museumId":"m34","name":"临汾市博物馆","year":2025,"visitorsWan":55.32},{"museumId":"m35","name":"大同市博物馆","year":2019,"visitorsWan":195.3},{"museumId":"m35","name":"大同市博物馆","year":2020,"visitorsWan":135.15},{"museumId":"m35","name":"大同市博物馆","year":2021,"visitorsWan":137.9},{"museumId":"m35","name":"大同市博物馆","year":2022,"visitorsWan":56.39},{"museumId":"m35","name":"大同市博物馆","year":2023,"visitorsWan":258.39},{"museumId":"m35","name":"大同市博物馆","year":2024,"visitorsWan":157.22},{"museumId":"m35","name":"大同市博物馆","year":2025,"visitorsWan":148.36},{"museumId":"m36","name":"河南博物院","year":2019,"visitorsWan":174},{"museumId":"m36","name":"河南博物院","year":2020,"visitorsWan":66.18},{"museumId":"m36","name":"河南博物院","year":2021,"visitorsWan":195.56},{"museumId":"m36","name":"河南博物院","year":2022,"visitorsWan":64},{"museumId":"m36","name":"河南博物院","year":2023,"visitorsWan":273},{"museumId":"m36","name":"河南博物院","year":2024,"visitorsWan":309.95},{"museumId":"m36","name":"河南博物院","year":2025,"visitorsWan":354.36},{"museumId":"m37","name":"黄河博物馆","year":2019,"visitorsWan":11.2},{"museumId":"m37","name":"黄河博物馆","year":2020,"visitorsWan":7},{"museumId":"m37","name":"黄河博物馆","year":2021,"visitorsWan":7.2},{"museumId":"m37","name":"黄河博物馆","year":2022,"visitorsWan":3.99},{"museumId":"m37","name":"黄河博物馆","year":2023,"visitorsWan":9.62},{"museumId":"m37","name":"黄河博物馆","year":2024,"visitorsWan":7.01},{"museumId":"m37","name":"黄河博物馆","year":2025,"visitorsWan":8.61},{"museumId":"m38","name":"郑州博物馆","year":2019,"visitorsWan":75},{"museumId":"m38","name":"郑州博物馆","year":2020,"visitorsWan":52.61},{"museumId":"m38","name":"郑州博物馆","year":2021,"visitorsWan":75.06},{"museumId":"m38","name":"郑州博物馆","year":2022,"visitorsWan":60.29},{"museumId":"m38","name":"郑州博物馆","year":2023,"visitorsWan":129.49},{"museumId":"m38","name":"郑州博物馆","year":2024,"visitorsWan":123.43},{"museumId":"m38","name":"郑州博物馆","year":2025,"visitorsWan":150},{"museumId":"m39","name":"洛阳博物馆","year":2019,"visitorsWan":120},{"museumId":"m39","name":"洛阳博物馆","year":2020,"visitorsWan":51},{"museumId":"m39","name":"洛阳博物馆","year":2021,"visitorsWan":86.7},{"museumId":"m39","name":"洛阳博物馆","year":2022,"visitorsWan":50},{"museumId":"m39","name":"洛阳博物馆","year":2023,"visitorsWan":252.45},{"museumId":"m39","name":"洛阳博物馆","year":2024,"visitorsWan":361.6},{"museumId":"m39","name":"洛阳博物馆","year":2025,"visitorsWan":363.23},{"museumId":"m40","name":"开封市博物馆","year":2019,"visitorsWan":120.1},{"museumId":"m40","name":"开封市博物馆","year":2020,"visitorsWan":64.18},{"museumId":"m40","name":"开封市博物馆","year":2021,"visitorsWan":59.25},{"museumId":"m40","name":"开封市博物馆","year":2022,"visitorsWan":64.73},{"museumId":"m40","name":"开封市博物馆","year":2023,"visitorsWan":139.55},{"museumId":"m40","name":"开封市博物馆","year":2024,"visitorsWan":171.71},{"museumId":"m40","name":"开封市博物馆","year":2025,"visitorsWan":182.74},{"museumId":"m41","name":"山东博物馆","year":2019,"visitorsWan":210},{"museumId":"m41","name":"山东博物馆","year":2020,"visitorsWan":63.42},{"museumId":"m41","name":"山东博物馆","year":2021,"visitorsWan":95.02},{"museumId":"m41","name":"山东博物馆","year":2022,"visitorsWan":96.22},{"museumId":"m41","name":"山东博物馆","year":2023,"visitorsWan":254.35},{"museumId":"m41","name":"山东博物馆","year":2024,"visitorsWan":301.27},{"museumId":"m41","name":"山东博物馆","year":2025,"visitorsWan":328.88},{"museumId":"m42","name":"济南市博物馆","year":2019,"visitorsWan":40},{"museumId":"m42","name":"济南市博物馆","year":2020,"visitorsWan":15.44},{"museumId":"m42","name":"济南市博物馆","year":2021,"visitorsWan":32.37},{"museumId":"m42","name":"济南市博物馆","year":2022,"visitorsWan":31.33},{"museumId":"m42","name":"济南市博物馆","year":2023,"visitorsWan":38},{"museumId":"m42","name":"济南市博物馆","year":2024,"visitorsWan":41.99},{"museumId":"m42","name":"济南市博物馆","year":2025,"visitorsWan":44.53},{"museumId":"m43","name":"孔子博物馆","year":2019,"visitorsWan":43.5},{"museumId":"m43","name":"孔子博物馆","year":2020,"visitorsWan":24.65},{"museumId":"m43","name":"孔子博物馆","year":2021,"visitorsWan":53.25},{"museumId":"m43","name":"孔子博物馆","year":2022,"visitorsWan":26.06},{"museumId":"m43","name":"孔子博物馆","year":2023,"visitorsWan":115.69},{"museumId":"m43","name":"孔子博物馆","year":2024,"visitorsWan":193.66},{"museumId":"m43","name":"孔子博物馆","year":2025,"visitorsWan":130},{"museumId":"m44","name":"济宁市博物馆","year":2019,"visitorsWan":50},{"museumId":"m44","name":"济宁市博物馆","year":2020,"visitorsWan":26},{"museumId":"m44","name":"济宁市博物馆","year":2021,"visitorsWan":31.23},{"museumId":"m44","name":"济宁市博物馆","year":2022,"visitorsWan":17.1},{"museumId":"m44","name":"济宁市博物馆","year":2023,"visitorsWan":68.4},{"museumId":"m44","name":"济宁市博物馆","year":2024,"visitorsWan":85.1},{"museumId":"m44","name":"济宁市博物馆","year":2025,"visitorsWan":90.4},{"museumId":"m45","name":"菏泽市博物馆","year":2019,"visitorsWan":12},{"museumId":"m45","name":"菏泽市博物馆","year":2020,"visitorsWan":6},{"museumId":"m45","name":"菏泽市博物馆","year":2021,"visitorsWan":18.56},{"museumId":"m45","name":"菏泽市博物馆","year":2022,"visitorsWan":7.71},{"museumId":"m45","name":"菏泽市博物馆","year":2023,"visitorsWan":29.06},{"museumId":"m45","name":"菏泽市博物馆","year":2024,"visitorsWan":25.01},{"museumId":"m45","name":"菏泽市博物馆","year":2025,"visitorsWan":27.52}]
+[
+ {
+  "museumId": "m01",
+  "name": "青海省博物馆",
+  "year": 2019,
+  "visitorsWan": 118
+ },
+ {
+  "museumId": "m01",
+  "name": "青海省博物馆",
+  "year": 2020,
+  "visitorsWan": 58
+ },
+ {
+  "museumId": "m01",
+  "name": "青海省博物馆",
+  "year": 2021,
+  "visitorsWan": 3.23
+ },
+ {
+  "museumId": "m01",
+  "name": "青海省博物馆",
+  "year": 2022,
+  "visitorsWan": 8.73
+ },
+ {
+  "museumId": "m01",
+  "name": "青海省博物馆",
+  "year": 2023,
+  "visitorsWan": 48.7
+ },
+ {
+  "museumId": "m01",
+  "name": "青海省博物馆",
+  "year": 2024,
+  "visitorsWan": 81.35
+ },
+ {
+  "museumId": "m01",
+  "name": "青海省博物馆",
+  "year": 2025,
+  "visitorsWan": 93.92
+ },
+ {
+  "museumId": "m02",
+  "name": "玉树州博物馆",
+  "year": 2019,
+  "visitorsWan": 7.72
+ },
+ {
+  "museumId": "m02",
+  "name": "玉树州博物馆",
+  "year": 2020,
+  "visitorsWan": 5.87
+ },
+ {
+  "museumId": "m02",
+  "name": "玉树州博物馆",
+  "year": 2021,
+  "visitorsWan": 1.6
+ },
+ {
+  "museumId": "m02",
+  "name": "玉树州博物馆",
+  "year": 2022,
+  "visitorsWan": 0.8
+ },
+ {
+  "museumId": "m02",
+  "name": "玉树州博物馆",
+  "year": 2023,
+  "visitorsWan": 3
+ },
+ {
+  "museumId": "m02",
+  "name": "玉树州博物馆",
+  "year": 2024,
+  "visitorsWan": 2.71
+ },
+ {
+  "museumId": "m02",
+  "name": "玉树州博物馆",
+  "year": 2025,
+  "visitorsWan": 3.07
+ },
+ {
+  "museumId": "m03",
+  "name": "青海柳湾彩陶博物馆",
+  "year": 2019,
+  "visitorsWan": 6
+ },
+ {
+  "museumId": "m03",
+  "name": "青海柳湾彩陶博物馆",
+  "year": 2020,
+  "visitorsWan": 4
+ },
+ {
+  "museumId": "m03",
+  "name": "青海柳湾彩陶博物馆",
+  "year": 2021,
+  "visitorsWan": 9.18
+ },
+ {
+  "museumId": "m03",
+  "name": "青海柳湾彩陶博物馆",
+  "year": 2022,
+  "visitorsWan": 4.5
+ },
+ {
+  "museumId": "m03",
+  "name": "青海柳湾彩陶博物馆",
+  "year": 2023,
+  "visitorsWan": 15
+ },
+ {
+  "museumId": "m03",
+  "name": "青海柳湾彩陶博物馆",
+  "year": 2024,
+  "visitorsWan": 9.88
+ },
+ {
+  "museumId": "m03",
+  "name": "青海柳湾彩陶博物馆",
+  "year": 2025,
+  "visitorsWan": 4.59
+ },
+ {
+  "museumId": "m04",
+  "name": "喇家遗址博物馆",
+  "year": 2019,
+  "visitorsWan": 1
+ },
+ {
+  "museumId": "m04",
+  "name": "喇家遗址博物馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m04",
+  "name": "喇家遗址博物馆",
+  "year": 2021,
+  "visitorsWan": 2.8
+ },
+ {
+  "museumId": "m04",
+  "name": "喇家遗址博物馆",
+  "year": 2022,
+  "visitorsWan": 0.55
+ },
+ {
+  "museumId": "m04",
+  "name": "喇家遗址博物馆",
+  "year": 2023,
+  "visitorsWan": 1.22
+ },
+ {
+  "museumId": "m04",
+  "name": "喇家遗址博物馆",
+  "year": 2024,
+  "visitorsWan": 0.29
+ },
+ {
+  "museumId": "m04",
+  "name": "喇家遗址博物馆",
+  "year": 2025,
+  "visitorsWan": 13.29
+ },
+ {
+  "museumId": "m05",
+  "name": "黄南州民族博物馆",
+  "year": 2019,
+  "visitorsWan": 1.43
+ },
+ {
+  "museumId": "m05",
+  "name": "黄南州民族博物馆",
+  "year": 2020,
+  "visitorsWan": 2.58
+ },
+ {
+  "museumId": "m05",
+  "name": "黄南州民族博物馆",
+  "year": 2021,
+  "visitorsWan": 6.5
+ },
+ {
+  "museumId": "m05",
+  "name": "黄南州民族博物馆",
+  "year": 2022,
+  "visitorsWan": 0.17
+ },
+ {
+  "museumId": "m05",
+  "name": "黄南州民族博物馆",
+  "year": 2023,
+  "visitorsWan": 3
+ },
+ {
+  "museumId": "m05",
+  "name": "黄南州民族博物馆",
+  "year": 2024,
+  "visitorsWan": 6.55
+ },
+ {
+  "museumId": "m05",
+  "name": "黄南州民族博物馆",
+  "year": 2025,
+  "visitorsWan": 4.32
+ },
+ {
+  "museumId": "m06",
+  "name": "四川博物院",
+  "year": 2019,
+  "visitorsWan": 110.4
+ },
+ {
+  "museumId": "m06",
+  "name": "四川博物院",
+  "year": 2020,
+  "visitorsWan": 40.65
+ },
+ {
+  "museumId": "m06",
+  "name": "四川博物院",
+  "year": 2021,
+  "visitorsWan": 57.65
+ },
+ {
+  "museumId": "m06",
+  "name": "四川博物院",
+  "year": 2022,
+  "visitorsWan": 42.03
+ },
+ {
+  "museumId": "m06",
+  "name": "四川博物院",
+  "year": 2023,
+  "visitorsWan": 140.15
+ },
+ {
+  "museumId": "m06",
+  "name": "四川博物院",
+  "year": 2024,
+  "visitorsWan": 160.58
+ },
+ {
+  "museumId": "m06",
+  "name": "四川博物院",
+  "year": 2025,
+  "visitorsWan": 168.55
+ },
+ {
+  "museumId": "m07",
+  "name": "成都博物馆",
+  "year": 2019,
+  "visitorsWan": 225.9
+ },
+ {
+  "museumId": "m07",
+  "name": "成都博物馆",
+  "year": 2020,
+  "visitorsWan": 115.12
+ },
+ {
+  "museumId": "m07",
+  "name": "成都博物馆",
+  "year": 2021,
+  "visitorsWan": 159
+ },
+ {
+  "museumId": "m07",
+  "name": "成都博物馆",
+  "year": 2022,
+  "visitorsWan": 140.47
+ },
+ {
+  "museumId": "m07",
+  "name": "成都博物馆",
+  "year": 2023,
+  "visitorsWan": 313.41
+ },
+ {
+  "museumId": "m07",
+  "name": "成都博物馆",
+  "year": 2024,
+  "visitorsWan": 333.89
+ },
+ {
+  "museumId": "m07",
+  "name": "成都博物馆",
+  "year": 2025,
+  "visitorsWan": 339.8
+ },
+ {
+  "museumId": "m08",
+  "name": "三星堆博物馆",
+  "year": 2019,
+  "visitorsWan": 65
+ },
+ {
+  "museumId": "m08",
+  "name": "三星堆博物馆",
+  "year": 2020,
+  "visitorsWan": 37.62
+ },
+ {
+  "museumId": "m08",
+  "name": "三星堆博物馆",
+  "year": 2021,
+  "visitorsWan": 146.85
+ },
+ {
+  "museumId": "m08",
+  "name": "三星堆博物馆",
+  "year": 2022,
+  "visitorsWan": 85.54
+ },
+ {
+  "museumId": "m08",
+  "name": "三星堆博物馆",
+  "year": 2023,
+  "visitorsWan": 329.04
+ },
+ {
+  "museumId": "m08",
+  "name": "三星堆博物馆",
+  "year": 2024,
+  "visitorsWan": 600.01
+ },
+ {
+  "museumId": "m08",
+  "name": "三星堆博物馆",
+  "year": 2025,
+  "visitorsWan": 608.09
+ },
+ {
+  "museumId": "m09",
+  "name": "甘孜藏族自治州民族博物馆",
+  "year": 2019,
+  "visitorsWan": 12
+ },
+ {
+  "museumId": "m09",
+  "name": "甘孜藏族自治州民族博物馆",
+  "year": 2020,
+  "visitorsWan": 8.19
+ },
+ {
+  "museumId": "m09",
+  "name": "甘孜藏族自治州民族博物馆",
+  "year": 2021,
+  "visitorsWan": 11
+ },
+ {
+  "museumId": "m09",
+  "name": "甘孜藏族自治州民族博物馆",
+  "year": 2022,
+  "visitorsWan": 10.99
+ },
+ {
+  "museumId": "m09",
+  "name": "甘孜藏族自治州民族博物馆",
+  "year": 2023,
+  "visitorsWan": 12.94
+ },
+ {
+  "museumId": "m09",
+  "name": "甘孜藏族自治州民族博物馆",
+  "year": 2024,
+  "visitorsWan": 16.58
+ },
+ {
+  "museumId": "m09",
+  "name": "甘孜藏族自治州民族博物馆",
+  "year": 2025,
+  "visitorsWan": 7.09
+ },
+ {
+  "museumId": "m10",
+  "name": "阿坝州博物馆",
+  "year": 2019,
+  "visitorsWan": 6.3
+ },
+ {
+  "museumId": "m10",
+  "name": "阿坝州博物馆",
+  "year": 2020,
+  "visitorsWan": 3.91
+ },
+ {
+  "museumId": "m10",
+  "name": "阿坝州博物馆",
+  "year": 2021,
+  "visitorsWan": 2.49
+ },
+ {
+  "museumId": "m10",
+  "name": "阿坝州博物馆",
+  "year": 2022,
+  "visitorsWan": 1.57
+ },
+ {
+  "museumId": "m10",
+  "name": "阿坝州博物馆",
+  "year": 2023,
+  "visitorsWan": 3.91
+ },
+ {
+  "museumId": "m10",
+  "name": "阿坝州博物馆",
+  "year": 2024,
+  "visitorsWan": 5.02
+ },
+ {
+  "museumId": "m10",
+  "name": "阿坝州博物馆",
+  "year": 2025,
+  "visitorsWan": 5.1
+ },
+ {
+  "museumId": "m11",
+  "name": "甘肃省博物馆",
+  "year": 2019,
+  "visitorsWan": 138.29
+ },
+ {
+  "museumId": "m11",
+  "name": "甘肃省博物馆",
+  "year": 2020,
+  "visitorsWan": 53.19
+ },
+ {
+  "museumId": "m11",
+  "name": "甘肃省博物馆",
+  "year": 2021,
+  "visitorsWan": 82.63
+ },
+ {
+  "museumId": "m11",
+  "name": "甘肃省博物馆",
+  "year": 2022,
+  "visitorsWan": 26.88
+ },
+ {
+  "museumId": "m11",
+  "name": "甘肃省博物馆",
+  "year": 2023,
+  "visitorsWan": 207.42
+ },
+ {
+  "museumId": "m11",
+  "name": "甘肃省博物馆",
+  "year": 2024,
+  "visitorsWan": 249.44
+ },
+ {
+  "museumId": "m11",
+  "name": "甘肃省博物馆",
+  "year": 2025,
+  "visitorsWan": 258.66
+ },
+ {
+  "museumId": "m12",
+  "name": "天水市博物馆",
+  "year": 2019,
+  "visitorsWan": 92.65
+ },
+ {
+  "museumId": "m12",
+  "name": "天水市博物馆",
+  "year": 2020,
+  "visitorsWan": 21.12
+ },
+ {
+  "museumId": "m12",
+  "name": "天水市博物馆",
+  "year": 2021,
+  "visitorsWan": 27.23
+ },
+ {
+  "museumId": "m12",
+  "name": "天水市博物馆",
+  "year": 2022,
+  "visitorsWan": 7.44
+ },
+ {
+  "museumId": "m12",
+  "name": "天水市博物馆",
+  "year": 2023,
+  "visitorsWan": 73.28
+ },
+ {
+  "museumId": "m12",
+  "name": "天水市博物馆",
+  "year": 2024,
+  "visitorsWan": 137
+ },
+ {
+  "museumId": "m12",
+  "name": "天水市博物馆",
+  "year": 2025,
+  "visitorsWan": 134.32
+ },
+ {
+  "museumId": "m13",
+  "name": "临夏回族自治州彩陶馆（州博物馆）",
+  "year": 2019,
+  "visitorsWan": 19.6
+ },
+ {
+  "museumId": "m13",
+  "name": "临夏回族自治州彩陶馆（州博物馆）",
+  "year": 2020,
+  "visitorsWan": 15.87
+ },
+ {
+  "museumId": "m13",
+  "name": "临夏回族自治州彩陶馆（州博物馆）",
+  "year": 2021,
+  "visitorsWan": 22.8
+ },
+ {
+  "museumId": "m13",
+  "name": "临夏回族自治州彩陶馆（州博物馆）",
+  "year": 2022,
+  "visitorsWan": 16.4
+ },
+ {
+  "museumId": "m13",
+  "name": "临夏回族自治州彩陶馆（州博物馆）",
+  "year": 2023,
+  "visitorsWan": 30.31
+ },
+ {
+  "museumId": "m13",
+  "name": "临夏回族自治州彩陶馆（州博物馆）",
+  "year": 2024,
+  "visitorsWan": 48.63
+ },
+ {
+  "museumId": "m13",
+  "name": "临夏回族自治州彩陶馆（州博物馆）",
+  "year": 2025,
+  "visitorsWan": 42.05
+ },
+ {
+  "museumId": "m14",
+  "name": "庆城县博物馆",
+  "year": 2019,
+  "visitorsWan": 11.47
+ },
+ {
+  "museumId": "m14",
+  "name": "庆城县博物馆",
+  "year": 2020,
+  "visitorsWan": 7.67
+ },
+ {
+  "museumId": "m14",
+  "name": "庆城县博物馆",
+  "year": 2021,
+  "visitorsWan": 7.87
+ },
+ {
+  "museumId": "m14",
+  "name": "庆城县博物馆",
+  "year": 2022,
+  "visitorsWan": 7.97
+ },
+ {
+  "museumId": "m14",
+  "name": "庆城县博物馆",
+  "year": 2023,
+  "visitorsWan": 11.32
+ },
+ {
+  "museumId": "m14",
+  "name": "庆城县博物馆",
+  "year": 2024,
+  "visitorsWan": 21.43
+ },
+ {
+  "museumId": "m14",
+  "name": "庆城县博物馆",
+  "year": 2025,
+  "visitorsWan": 22.36
+ },
+ {
+  "museumId": "m15",
+  "name": "红军长征胜利纪念馆",
+  "year": 2019,
+  "visitorsWan": 163
+ },
+ {
+  "museumId": "m15",
+  "name": "红军长征胜利纪念馆",
+  "year": 2020,
+  "visitorsWan": 58.03
+ },
+ {
+  "museumId": "m15",
+  "name": "红军长征胜利纪念馆",
+  "year": 2021,
+  "visitorsWan": 95.1
+ },
+ {
+  "museumId": "m15",
+  "name": "红军长征胜利纪念馆",
+  "year": 2022,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m15",
+  "name": "红军长征胜利纪念馆",
+  "year": 2023,
+  "visitorsWan": 85
+ },
+ {
+  "museumId": "m15",
+  "name": "红军长征胜利纪念馆",
+  "year": 2024,
+  "visitorsWan": 142.35
+ },
+ {
+  "museumId": "m15",
+  "name": "红军长征胜利纪念馆",
+  "year": 2025,
+  "visitorsWan": 160.8
+ },
+ {
+  "museumId": "m16",
+  "name": "宁夏回族自治区博物馆",
+  "year": 2019,
+  "visitorsWan": 60
+ },
+ {
+  "museumId": "m16",
+  "name": "宁夏回族自治区博物馆",
+  "year": 2020,
+  "visitorsWan": 23.26
+ },
+ {
+  "museumId": "m16",
+  "name": "宁夏回族自治区博物馆",
+  "year": 2021,
+  "visitorsWan": 43.37
+ },
+ {
+  "museumId": "m16",
+  "name": "宁夏回族自治区博物馆",
+  "year": 2022,
+  "visitorsWan": 17.75
+ },
+ {
+  "museumId": "m16",
+  "name": "宁夏回族自治区博物馆",
+  "year": 2023,
+  "visitorsWan": 73.12
+ },
+ {
+  "museumId": "m16",
+  "name": "宁夏回族自治区博物馆",
+  "year": 2024,
+  "visitorsWan": 125.8
+ },
+ {
+  "museumId": "m16",
+  "name": "宁夏回族自治区博物馆",
+  "year": 2025,
+  "visitorsWan": 130.6
+ },
+ {
+  "museumId": "m17",
+  "name": "西夏博物馆",
+  "year": 2019,
+  "visitorsWan": 50.31
+ },
+ {
+  "museumId": "m17",
+  "name": "西夏博物馆",
+  "year": 2020,
+  "visitorsWan": 7.98
+ },
+ {
+  "museumId": "m17",
+  "name": "西夏博物馆",
+  "year": 2021,
+  "visitorsWan": 26.28
+ },
+ {
+  "museumId": "m17",
+  "name": "西夏博物馆",
+  "year": 2022,
+  "visitorsWan": 14.04
+ },
+ {
+  "museumId": "m17",
+  "name": "西夏博物馆",
+  "year": 2023,
+  "visitorsWan": 78
+ },
+ {
+  "museumId": "m17",
+  "name": "西夏博物馆",
+  "year": 2024,
+  "visitorsWan": 118.99
+ },
+ {
+  "museumId": "m17",
+  "name": "西夏博物馆",
+  "year": 2025,
+  "visitorsWan": 123.95
+ },
+ {
+  "museumId": "m18",
+  "name": "固原博物馆",
+  "year": 2019,
+  "visitorsWan": 15.3
+ },
+ {
+  "museumId": "m18",
+  "name": "固原博物馆",
+  "year": 2020,
+  "visitorsWan": 5.56
+ },
+ {
+  "museumId": "m18",
+  "name": "固原博物馆",
+  "year": 2021,
+  "visitorsWan": 7.61
+ },
+ {
+  "museumId": "m18",
+  "name": "固原博物馆",
+  "year": 2022,
+  "visitorsWan": 7.94
+ },
+ {
+  "museumId": "m18",
+  "name": "固原博物馆",
+  "year": 2023,
+  "visitorsWan": 12.85
+ },
+ {
+  "museumId": "m18",
+  "name": "固原博物馆",
+  "year": 2024,
+  "visitorsWan": 35.66
+ },
+ {
+  "museumId": "m18",
+  "name": "固原博物馆",
+  "year": 2025,
+  "visitorsWan": 41.95
+ },
+ {
+  "museumId": "m19",
+  "name": "石嘴山市博物馆",
+  "year": 2019,
+  "visitorsWan": 15
+ },
+ {
+  "museumId": "m19",
+  "name": "石嘴山市博物馆",
+  "year": 2020,
+  "visitorsWan": 0.42
+ },
+ {
+  "museumId": "m19",
+  "name": "石嘴山市博物馆",
+  "year": 2021,
+  "visitorsWan": 4.19
+ },
+ {
+  "museumId": "m19",
+  "name": "石嘴山市博物馆",
+  "year": 2022,
+  "visitorsWan": 5.1
+ },
+ {
+  "museumId": "m19",
+  "name": "石嘴山市博物馆",
+  "year": 2023,
+  "visitorsWan": 10.54
+ },
+ {
+  "museumId": "m19",
+  "name": "石嘴山市博物馆",
+  "year": 2024,
+  "visitorsWan": 9.56
+ },
+ {
+  "museumId": "m19",
+  "name": "石嘴山市博物馆",
+  "year": 2025,
+  "visitorsWan": 10.66
+ },
+ {
+  "museumId": "m20",
+  "name": "盐池县博物馆",
+  "year": 2019,
+  "visitorsWan": 62.67
+ },
+ {
+  "museumId": "m20",
+  "name": "盐池县博物馆",
+  "year": 2020,
+  "visitorsWan": 2.22
+ },
+ {
+  "museumId": "m20",
+  "name": "盐池县博物馆",
+  "year": 2021,
+  "visitorsWan": 28.93
+ },
+ {
+  "museumId": "m20",
+  "name": "盐池县博物馆",
+  "year": 2022,
+  "visitorsWan": 28.38
+ },
+ {
+  "museumId": "m20",
+  "name": "盐池县博物馆",
+  "year": 2023,
+  "visitorsWan": 43.64
+ },
+ {
+  "museumId": "m20",
+  "name": "盐池县博物馆",
+  "year": 2024,
+  "visitorsWan": 47.05
+ },
+ {
+  "museumId": "m20",
+  "name": "盐池县博物馆",
+  "year": 2025,
+  "visitorsWan": 50.99
+ },
+ {
+  "museumId": "m21",
+  "name": "内蒙古博物院",
+  "year": 2019,
+  "visitorsWan": 236.1
+ },
+ {
+  "museumId": "m21",
+  "name": "内蒙古博物院",
+  "year": 2020,
+  "visitorsWan": 48.07
+ },
+ {
+  "museumId": "m21",
+  "name": "内蒙古博物院",
+  "year": 2021,
+  "visitorsWan": 83.14
+ },
+ {
+  "museumId": "m21",
+  "name": "内蒙古博物院",
+  "year": 2022,
+  "visitorsWan": 34.7
+ },
+ {
+  "museumId": "m21",
+  "name": "内蒙古博物院",
+  "year": 2023,
+  "visitorsWan": 202.88
+ },
+ {
+  "museumId": "m21",
+  "name": "内蒙古博物院",
+  "year": 2024,
+  "visitorsWan": 233.5
+ },
+ {
+  "museumId": "m21",
+  "name": "内蒙古博物院",
+  "year": 2025,
+  "visitorsWan": 272.75
+ },
+ {
+  "museumId": "m22",
+  "name": "呼和浩特博物馆",
+  "year": 2019,
+  "visitorsWan": 39
+ },
+ {
+  "museumId": "m22",
+  "name": "呼和浩特博物馆",
+  "year": 2020,
+  "visitorsWan": 7.44
+ },
+ {
+  "museumId": "m22",
+  "name": "呼和浩特博物馆",
+  "year": 2021,
+  "visitorsWan": 20.81
+ },
+ {
+  "museumId": "m22",
+  "name": "呼和浩特博物馆",
+  "year": 2022,
+  "visitorsWan": 6.17
+ },
+ {
+  "museumId": "m22",
+  "name": "呼和浩特博物馆",
+  "year": 2023,
+  "visitorsWan": 123.97
+ },
+ {
+  "museumId": "m22",
+  "name": "呼和浩特博物馆",
+  "year": 2024,
+  "visitorsWan": 216.09
+ },
+ {
+  "museumId": "m22",
+  "name": "呼和浩特博物馆",
+  "year": 2025,
+  "visitorsWan": 246.4
+ },
+ {
+  "museumId": "m23",
+  "name": "内蒙古河套文化博物院",
+  "year": 2019,
+  "visitorsWan": 12.7
+ },
+ {
+  "museumId": "m23",
+  "name": "内蒙古河套文化博物院",
+  "year": 2020,
+  "visitorsWan": 6.1
+ },
+ {
+  "museumId": "m23",
+  "name": "内蒙古河套文化博物院",
+  "year": 2021,
+  "visitorsWan": 9.26
+ },
+ {
+  "museumId": "m23",
+  "name": "内蒙古河套文化博物院",
+  "year": 2022,
+  "visitorsWan": 6.27
+ },
+ {
+  "museumId": "m23",
+  "name": "内蒙古河套文化博物院",
+  "year": 2023,
+  "visitorsWan": 15.32
+ },
+ {
+  "museumId": "m23",
+  "name": "内蒙古河套文化博物院",
+  "year": 2024,
+  "visitorsWan": 22.24
+ },
+ {
+  "museumId": "m23",
+  "name": "内蒙古河套文化博物院",
+  "year": 2025,
+  "visitorsWan": 22.69
+ },
+ {
+  "museumId": "m24",
+  "name": "鄂尔多斯市博物院",
+  "year": 2019,
+  "visitorsWan": 50.66
+ },
+ {
+  "museumId": "m24",
+  "name": "鄂尔多斯市博物院",
+  "year": 2020,
+  "visitorsWan": 16.31
+ },
+ {
+  "museumId": "m24",
+  "name": "鄂尔多斯市博物院",
+  "year": 2021,
+  "visitorsWan": 31.55
+ },
+ {
+  "museumId": "m24",
+  "name": "鄂尔多斯市博物院",
+  "year": 2022,
+  "visitorsWan": 13.48
+ },
+ {
+  "museumId": "m24",
+  "name": "鄂尔多斯市博物院",
+  "year": 2023,
+  "visitorsWan": 26.41
+ },
+ {
+  "museumId": "m24",
+  "name": "鄂尔多斯市博物院",
+  "year": 2024,
+  "visitorsWan": 68.68
+ },
+ {
+  "museumId": "m24",
+  "name": "鄂尔多斯市博物院",
+  "year": 2025,
+  "visitorsWan": 70.23
+ },
+ {
+  "museumId": "m25",
+  "name": "包头博物馆",
+  "year": 2019,
+  "visitorsWan": 33
+ },
+ {
+  "museumId": "m25",
+  "name": "包头博物馆",
+  "year": 2020,
+  "visitorsWan": 20
+ },
+ {
+  "museumId": "m25",
+  "name": "包头博物馆",
+  "year": 2021,
+  "visitorsWan": 21
+ },
+ {
+  "museumId": "m25",
+  "name": "包头博物馆",
+  "year": 2022,
+  "visitorsWan": 19.21
+ },
+ {
+  "museumId": "m25",
+  "name": "包头博物馆",
+  "year": 2023,
+  "visitorsWan": 51
+ },
+ {
+  "museumId": "m25",
+  "name": "包头博物馆",
+  "year": 2024,
+  "visitorsWan": 59.21
+ },
+ {
+  "museumId": "m25",
+  "name": "包头博物馆",
+  "year": 2025,
+  "visitorsWan": 71.16
+ },
+ {
+  "museumId": "m26",
+  "name": "陕西历史博物馆",
+  "year": 2019,
+  "visitorsWan": 511.3
+ },
+ {
+  "museumId": "m26",
+  "name": "陕西历史博物馆",
+  "year": 2020,
+  "visitorsWan": 139
+ },
+ {
+  "museumId": "m26",
+  "name": "陕西历史博物馆",
+  "year": 2021,
+  "visitorsWan": 151
+ },
+ {
+  "museumId": "m26",
+  "name": "陕西历史博物馆",
+  "year": 2022,
+  "visitorsWan": 69
+ },
+ {
+  "museumId": "m26",
+  "name": "陕西历史博物馆",
+  "year": 2023,
+  "visitorsWan": 302.75
+ },
+ {
+  "museumId": "m26",
+  "name": "陕西历史博物馆",
+  "year": 2024,
+  "visitorsWan": 495.33
+ },
+ {
+  "museumId": "m26",
+  "name": "陕西历史博物馆",
+  "year": 2025,
+  "visitorsWan": 521.01
+ },
+ {
+  "museumId": "m27",
+  "name": "秦始皇帝陵博物院",
+  "year": 2019,
+  "visitorsWan": 902.91
+ },
+ {
+  "museumId": "m27",
+  "name": "秦始皇帝陵博物院",
+  "year": 2020,
+  "visitorsWan": 330.33
+ },
+ {
+  "museumId": "m27",
+  "name": "秦始皇帝陵博物院",
+  "year": 2021,
+  "visitorsWan": 402.76
+ },
+ {
+  "museumId": "m27",
+  "name": "秦始皇帝陵博物院",
+  "year": 2022,
+  "visitorsWan": 111.39
+ },
+ {
+  "museumId": "m27",
+  "name": "秦始皇帝陵博物院",
+  "year": 2023,
+  "visitorsWan": 1122.14
+ },
+ {
+  "museumId": "m27",
+  "name": "秦始皇帝陵博物院",
+  "year": 2024,
+  "visitorsWan": 1161.04
+ },
+ {
+  "museumId": "m27",
+  "name": "秦始皇帝陵博物院",
+  "year": 2025,
+  "visitorsWan": 1097.66
+ },
+ {
+  "museumId": "m28",
+  "name": "西安碑林博物馆",
+  "year": 2019,
+  "visitorsWan": 87.68
+ },
+ {
+  "museumId": "m28",
+  "name": "西安碑林博物馆",
+  "year": 2020,
+  "visitorsWan": 47.55
+ },
+ {
+  "museumId": "m28",
+  "name": "西安碑林博物馆",
+  "year": 2021,
+  "visitorsWan": 45.41
+ },
+ {
+  "museumId": "m28",
+  "name": "西安碑林博物馆",
+  "year": 2022,
+  "visitorsWan": 15.9
+ },
+ {
+  "museumId": "m28",
+  "name": "西安碑林博物馆",
+  "year": 2023,
+  "visitorsWan": 138.7
+ },
+ {
+  "museumId": "m28",
+  "name": "西安碑林博物馆",
+  "year": 2024,
+  "visitorsWan": 108.9
+ },
+ {
+  "museumId": "m28",
+  "name": "西安碑林博物馆",
+  "year": 2025,
+  "visitorsWan": 107.69
+ },
+ {
+  "museumId": "m29",
+  "name": "延安革命纪念馆",
+  "year": 2019,
+  "visitorsWan": 389
+ },
+ {
+  "museumId": "m29",
+  "name": "延安革命纪念馆",
+  "year": 2020,
+  "visitorsWan": 69.92
+ },
+ {
+  "museumId": "m29",
+  "name": "延安革命纪念馆",
+  "year": 2021,
+  "visitorsWan": 110.04
+ },
+ {
+  "museumId": "m29",
+  "name": "延安革命纪念馆",
+  "year": 2022,
+  "visitorsWan": 34.99
+ },
+ {
+  "museumId": "m29",
+  "name": "延安革命纪念馆",
+  "year": 2023,
+  "visitorsWan": 233.29
+ },
+ {
+  "museumId": "m29",
+  "name": "延安革命纪念馆",
+  "year": 2024,
+  "visitorsWan": 237.25
+ },
+ {
+  "museumId": "m29",
+  "name": "延安革命纪念馆",
+  "year": 2025,
+  "visitorsWan": 208.32
+ },
+ {
+  "museumId": "m30",
+  "name": "韩城市博物馆",
+  "year": 2019,
+  "visitorsWan": 63.8
+ },
+ {
+  "museumId": "m30",
+  "name": "韩城市博物馆",
+  "year": 2020,
+  "visitorsWan": 6.35
+ },
+ {
+  "museumId": "m30",
+  "name": "韩城市博物馆",
+  "year": 2021,
+  "visitorsWan": 5.32
+ },
+ {
+  "museumId": "m30",
+  "name": "韩城市博物馆",
+  "year": 2022,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m30",
+  "name": "韩城市博物馆",
+  "year": 2023,
+  "visitorsWan": 5
+ },
+ {
+  "museumId": "m30",
+  "name": "韩城市博物馆",
+  "year": 2024,
+  "visitorsWan": 5.28
+ },
+ {
+  "museumId": "m30",
+  "name": "韩城市博物馆",
+  "year": 2025,
+  "visitorsWan": 7.14
+ },
+ {
+  "museumId": "m31",
+  "name": "山西博物院",
+  "year": 2019,
+  "visitorsWan": 141.52
+ },
+ {
+  "museumId": "m31",
+  "name": "山西博物院",
+  "year": 2020,
+  "visitorsWan": 52.38
+ },
+ {
+  "museumId": "m31",
+  "name": "山西博物院",
+  "year": 2021,
+  "visitorsWan": 92.68
+ },
+ {
+  "museumId": "m31",
+  "name": "山西博物院",
+  "year": 2022,
+  "visitorsWan": 67.51
+ },
+ {
+  "museumId": "m31",
+  "name": "山西博物院",
+  "year": 2023,
+  "visitorsWan": 236.1
+ },
+ {
+  "museumId": "m31",
+  "name": "山西博物院",
+  "year": 2024,
+  "visitorsWan": 324.45
+ },
+ {
+  "museumId": "m31",
+  "name": "山西博物院",
+  "year": 2025,
+  "visitorsWan": 343.12
+ },
+ {
+  "museumId": "m32",
+  "name": "山西省艺术博物馆",
+  "year": 2019,
+  "visitorsWan": 12
+ },
+ {
+  "museumId": "m32",
+  "name": "山西省艺术博物馆",
+  "year": 2020,
+  "visitorsWan": 2.77
+ },
+ {
+  "museumId": "m32",
+  "name": "山西省艺术博物馆",
+  "year": 2021,
+  "visitorsWan": 3.18
+ },
+ {
+  "museumId": "m32",
+  "name": "山西省艺术博物馆",
+  "year": 2022,
+  "visitorsWan": 2.35
+ },
+ {
+  "museumId": "m32",
+  "name": "山西省艺术博物馆",
+  "year": 2023,
+  "visitorsWan": 17.66
+ },
+ {
+  "museumId": "m32",
+  "name": "山西省艺术博物馆",
+  "year": 2024,
+  "visitorsWan": 42.6
+ },
+ {
+  "museumId": "m32",
+  "name": "山西省艺术博物馆",
+  "year": 2025,
+  "visitorsWan": 29.61
+ },
+ {
+  "museumId": "m33",
+  "name": "山西省民俗博物馆",
+  "year": 2019,
+  "visitorsWan": 7.8
+ },
+ {
+  "museumId": "m33",
+  "name": "山西省民俗博物馆",
+  "year": 2020,
+  "visitorsWan": 0.59
+ },
+ {
+  "museumId": "m33",
+  "name": "山西省民俗博物馆",
+  "year": 2021,
+  "visitorsWan": 3.1
+ },
+ {
+  "museumId": "m33",
+  "name": "山西省民俗博物馆",
+  "year": 2022,
+  "visitorsWan": 2.43
+ },
+ {
+  "museumId": "m33",
+  "name": "山西省民俗博物馆",
+  "year": 2023,
+  "visitorsWan": 6.43
+ },
+ {
+  "museumId": "m33",
+  "name": "山西省民俗博物馆",
+  "year": 2024,
+  "visitorsWan": 7.39
+ },
+ {
+  "museumId": "m33",
+  "name": "山西省民俗博物馆",
+  "year": 2025,
+  "visitorsWan": 6.66
+ },
+ {
+  "museumId": "m34",
+  "name": "临汾市博物馆",
+  "year": 2019,
+  "visitorsWan": 114
+ },
+ {
+  "museumId": "m34",
+  "name": "临汾市博物馆",
+  "year": 2020,
+  "visitorsWan": 5.52
+ },
+ {
+  "museumId": "m34",
+  "name": "临汾市博物馆",
+  "year": 2021,
+  "visitorsWan": 15.48
+ },
+ {
+  "museumId": "m34",
+  "name": "临汾市博物馆",
+  "year": 2022,
+  "visitorsWan": 11.4
+ },
+ {
+  "museumId": "m34",
+  "name": "临汾市博物馆",
+  "year": 2023,
+  "visitorsWan": 19.54
+ },
+ {
+  "museumId": "m34",
+  "name": "临汾市博物馆",
+  "year": 2024,
+  "visitorsWan": 52.98
+ },
+ {
+  "museumId": "m34",
+  "name": "临汾市博物馆",
+  "year": 2025,
+  "visitorsWan": 55.32
+ },
+ {
+  "museumId": "m35",
+  "name": "大同市博物馆",
+  "year": 2019,
+  "visitorsWan": 195.3
+ },
+ {
+  "museumId": "m35",
+  "name": "大同市博物馆",
+  "year": 2020,
+  "visitorsWan": 135.15
+ },
+ {
+  "museumId": "m35",
+  "name": "大同市博物馆",
+  "year": 2021,
+  "visitorsWan": 137.9
+ },
+ {
+  "museumId": "m35",
+  "name": "大同市博物馆",
+  "year": 2022,
+  "visitorsWan": 56.39
+ },
+ {
+  "museumId": "m35",
+  "name": "大同市博物馆",
+  "year": 2023,
+  "visitorsWan": 258.39
+ },
+ {
+  "museumId": "m35",
+  "name": "大同市博物馆",
+  "year": 2024,
+  "visitorsWan": 157.22
+ },
+ {
+  "museumId": "m35",
+  "name": "大同市博物馆",
+  "year": 2025,
+  "visitorsWan": 148.36
+ },
+ {
+  "museumId": "m36",
+  "name": "河南博物院",
+  "year": 2019,
+  "visitorsWan": 174
+ },
+ {
+  "museumId": "m36",
+  "name": "河南博物院",
+  "year": 2020,
+  "visitorsWan": 66.18
+ },
+ {
+  "museumId": "m36",
+  "name": "河南博物院",
+  "year": 2021,
+  "visitorsWan": 195.56
+ },
+ {
+  "museumId": "m36",
+  "name": "河南博物院",
+  "year": 2022,
+  "visitorsWan": 64
+ },
+ {
+  "museumId": "m36",
+  "name": "河南博物院",
+  "year": 2023,
+  "visitorsWan": 273
+ },
+ {
+  "museumId": "m36",
+  "name": "河南博物院",
+  "year": 2024,
+  "visitorsWan": 309.95
+ },
+ {
+  "museumId": "m36",
+  "name": "河南博物院",
+  "year": 2025,
+  "visitorsWan": 354.36
+ },
+ {
+  "museumId": "m37",
+  "name": "黄河博物馆",
+  "year": 2019,
+  "visitorsWan": 11.2
+ },
+ {
+  "museumId": "m37",
+  "name": "黄河博物馆",
+  "year": 2020,
+  "visitorsWan": 7
+ },
+ {
+  "museumId": "m37",
+  "name": "黄河博物馆",
+  "year": 2021,
+  "visitorsWan": 7.2
+ },
+ {
+  "museumId": "m37",
+  "name": "黄河博物馆",
+  "year": 2022,
+  "visitorsWan": 3.99
+ },
+ {
+  "museumId": "m37",
+  "name": "黄河博物馆",
+  "year": 2023,
+  "visitorsWan": 9.62
+ },
+ {
+  "museumId": "m37",
+  "name": "黄河博物馆",
+  "year": 2024,
+  "visitorsWan": 7.01
+ },
+ {
+  "museumId": "m37",
+  "name": "黄河博物馆",
+  "year": 2025,
+  "visitorsWan": 8.61
+ },
+ {
+  "museumId": "m38",
+  "name": "郑州博物馆",
+  "year": 2019,
+  "visitorsWan": 75
+ },
+ {
+  "museumId": "m38",
+  "name": "郑州博物馆",
+  "year": 2020,
+  "visitorsWan": 52.61
+ },
+ {
+  "museumId": "m38",
+  "name": "郑州博物馆",
+  "year": 2021,
+  "visitorsWan": 75.06
+ },
+ {
+  "museumId": "m38",
+  "name": "郑州博物馆",
+  "year": 2022,
+  "visitorsWan": 60.29
+ },
+ {
+  "museumId": "m38",
+  "name": "郑州博物馆",
+  "year": 2023,
+  "visitorsWan": 129.49
+ },
+ {
+  "museumId": "m38",
+  "name": "郑州博物馆",
+  "year": 2024,
+  "visitorsWan": 123.43
+ },
+ {
+  "museumId": "m38",
+  "name": "郑州博物馆",
+  "year": 2025,
+  "visitorsWan": 150
+ },
+ {
+  "museumId": "m39",
+  "name": "洛阳博物馆",
+  "year": 2019,
+  "visitorsWan": 120
+ },
+ {
+  "museumId": "m39",
+  "name": "洛阳博物馆",
+  "year": 2020,
+  "visitorsWan": 51
+ },
+ {
+  "museumId": "m39",
+  "name": "洛阳博物馆",
+  "year": 2021,
+  "visitorsWan": 86.7
+ },
+ {
+  "museumId": "m39",
+  "name": "洛阳博物馆",
+  "year": 2022,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m39",
+  "name": "洛阳博物馆",
+  "year": 2023,
+  "visitorsWan": 252.45
+ },
+ {
+  "museumId": "m39",
+  "name": "洛阳博物馆",
+  "year": 2024,
+  "visitorsWan": 361.6
+ },
+ {
+  "museumId": "m39",
+  "name": "洛阳博物馆",
+  "year": 2025,
+  "visitorsWan": 363.23
+ },
+ {
+  "museumId": "m40",
+  "name": "开封市博物馆",
+  "year": 2019,
+  "visitorsWan": 120.1
+ },
+ {
+  "museumId": "m40",
+  "name": "开封市博物馆",
+  "year": 2020,
+  "visitorsWan": 64.18
+ },
+ {
+  "museumId": "m40",
+  "name": "开封市博物馆",
+  "year": 2021,
+  "visitorsWan": 59.25
+ },
+ {
+  "museumId": "m40",
+  "name": "开封市博物馆",
+  "year": 2022,
+  "visitorsWan": 64.73
+ },
+ {
+  "museumId": "m40",
+  "name": "开封市博物馆",
+  "year": 2023,
+  "visitorsWan": 139.55
+ },
+ {
+  "museumId": "m40",
+  "name": "开封市博物馆",
+  "year": 2024,
+  "visitorsWan": 171.71
+ },
+ {
+  "museumId": "m40",
+  "name": "开封市博物馆",
+  "year": 2025,
+  "visitorsWan": 182.74
+ },
+ {
+  "museumId": "m41",
+  "name": "山东博物馆",
+  "year": 2019,
+  "visitorsWan": 210
+ },
+ {
+  "museumId": "m41",
+  "name": "山东博物馆",
+  "year": 2020,
+  "visitorsWan": 63.42
+ },
+ {
+  "museumId": "m41",
+  "name": "山东博物馆",
+  "year": 2021,
+  "visitorsWan": 95.02
+ },
+ {
+  "museumId": "m41",
+  "name": "山东博物馆",
+  "year": 2022,
+  "visitorsWan": 96.22
+ },
+ {
+  "museumId": "m41",
+  "name": "山东博物馆",
+  "year": 2023,
+  "visitorsWan": 254.35
+ },
+ {
+  "museumId": "m41",
+  "name": "山东博物馆",
+  "year": 2024,
+  "visitorsWan": 301.27
+ },
+ {
+  "museumId": "m41",
+  "name": "山东博物馆",
+  "year": 2025,
+  "visitorsWan": 328.88
+ },
+ {
+  "museumId": "m42",
+  "name": "济南市博物馆",
+  "year": 2019,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m42",
+  "name": "济南市博物馆",
+  "year": 2020,
+  "visitorsWan": 15.44
+ },
+ {
+  "museumId": "m42",
+  "name": "济南市博物馆",
+  "year": 2021,
+  "visitorsWan": 32.37
+ },
+ {
+  "museumId": "m42",
+  "name": "济南市博物馆",
+  "year": 2022,
+  "visitorsWan": 31.33
+ },
+ {
+  "museumId": "m42",
+  "name": "济南市博物馆",
+  "year": 2023,
+  "visitorsWan": 38
+ },
+ {
+  "museumId": "m42",
+  "name": "济南市博物馆",
+  "year": 2024,
+  "visitorsWan": 41.99
+ },
+ {
+  "museumId": "m42",
+  "name": "济南市博物馆",
+  "year": 2025,
+  "visitorsWan": 44.53
+ },
+ {
+  "museumId": "m43",
+  "name": "孔子博物馆",
+  "year": 2019,
+  "visitorsWan": 43.5
+ },
+ {
+  "museumId": "m43",
+  "name": "孔子博物馆",
+  "year": 2020,
+  "visitorsWan": 24.65
+ },
+ {
+  "museumId": "m43",
+  "name": "孔子博物馆",
+  "year": 2021,
+  "visitorsWan": 53.25
+ },
+ {
+  "museumId": "m43",
+  "name": "孔子博物馆",
+  "year": 2022,
+  "visitorsWan": 26.06
+ },
+ {
+  "museumId": "m43",
+  "name": "孔子博物馆",
+  "year": 2023,
+  "visitorsWan": 115.69
+ },
+ {
+  "museumId": "m43",
+  "name": "孔子博物馆",
+  "year": 2024,
+  "visitorsWan": 193.66
+ },
+ {
+  "museumId": "m43",
+  "name": "孔子博物馆",
+  "year": 2025,
+  "visitorsWan": 130
+ },
+ {
+  "museumId": "m44",
+  "name": "济宁市博物馆",
+  "year": 2019,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m44",
+  "name": "济宁市博物馆",
+  "year": 2020,
+  "visitorsWan": 26
+ },
+ {
+  "museumId": "m44",
+  "name": "济宁市博物馆",
+  "year": 2021,
+  "visitorsWan": 31.23
+ },
+ {
+  "museumId": "m44",
+  "name": "济宁市博物馆",
+  "year": 2022,
+  "visitorsWan": 17.1
+ },
+ {
+  "museumId": "m44",
+  "name": "济宁市博物馆",
+  "year": 2023,
+  "visitorsWan": 68.4
+ },
+ {
+  "museumId": "m44",
+  "name": "济宁市博物馆",
+  "year": 2024,
+  "visitorsWan": 85.1
+ },
+ {
+  "museumId": "m44",
+  "name": "济宁市博物馆",
+  "year": 2025,
+  "visitorsWan": 90.4
+ },
+ {
+  "museumId": "m45",
+  "name": "菏泽市博物馆",
+  "year": 2019,
+  "visitorsWan": 12
+ },
+ {
+  "museumId": "m45",
+  "name": "菏泽市博物馆",
+  "year": 2020,
+  "visitorsWan": 6
+ },
+ {
+  "museumId": "m45",
+  "name": "菏泽市博物馆",
+  "year": 2021,
+  "visitorsWan": 18.56
+ },
+ {
+  "museumId": "m45",
+  "name": "菏泽市博物馆",
+  "year": 2022,
+  "visitorsWan": 7.71
+ },
+ {
+  "museumId": "m45",
+  "name": "菏泽市博物馆",
+  "year": 2023,
+  "visitorsWan": 29.06
+ },
+ {
+  "museumId": "m45",
+  "name": "菏泽市博物馆",
+  "year": 2024,
+  "visitorsWan": 25.01
+ },
+ {
+  "museumId": "m45",
+  "name": "菏泽市博物馆",
+  "year": 2025,
+  "visitorsWan": 27.52
+ },
+ {
+  "museumId": "m046",
+  "name": "山东大学博物馆",
+  "year": 2019,
+  "visitorsWan": 31.07
+ },
+ {
+  "museumId": "m046",
+  "name": "山东大学博物馆",
+  "year": 2020,
+  "visitorsWan": 15.38
+ },
+ {
+  "museumId": "m046",
+  "name": "山东大学博物馆",
+  "year": 2021,
+  "visitorsWan": 14.47
+ },
+ {
+  "museumId": "m046",
+  "name": "山东大学博物馆",
+  "year": 2022,
+  "visitorsWan": 5.93
+ },
+ {
+  "museumId": "m046",
+  "name": "山东大学博物馆",
+  "year": 2023,
+  "visitorsWan": 12.78
+ },
+ {
+  "museumId": "m046",
+  "name": "山东大学博物馆",
+  "year": 2024,
+  "visitorsWan": 25.36
+ },
+ {
+  "museumId": "m046",
+  "name": "山东大学博物馆",
+  "year": 2025,
+  "visitorsWan": 24.28
+ },
+ {
+  "museumId": "m047",
+  "name": "中国人民解放军海军博物馆",
+  "year": 2019,
+  "visitorsWan": 85
+ },
+ {
+  "museumId": "m047",
+  "name": "中国人民解放军海军博物馆",
+  "year": 2020,
+  "visitorsWan": 23.5
+ },
+ {
+  "museumId": "m047",
+  "name": "中国人民解放军海军博物馆",
+  "year": 2021,
+  "visitorsWan": 30
+ },
+ {
+  "museumId": "m047",
+  "name": "中国人民解放军海军博物馆",
+  "year": 2022,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m047",
+  "name": "中国人民解放军海军博物馆",
+  "year": 2023,
+  "visitorsWan": 360
+ },
+ {
+  "museumId": "m047",
+  "name": "中国人民解放军海军博物馆",
+  "year": 2024,
+  "visitorsWan": 380
+ },
+ {
+  "museumId": "m047",
+  "name": "中国人民解放军海军博物馆",
+  "year": 2025,
+  "visitorsWan": 420
+ },
+ {
+  "museumId": "m048",
+  "name": "青岛市博物馆",
+  "year": 2019,
+  "visitorsWan": 52.94
+ },
+ {
+  "museumId": "m048",
+  "name": "青岛市博物馆",
+  "year": 2020,
+  "visitorsWan": 35.63
+ },
+ {
+  "museumId": "m048",
+  "name": "青岛市博物馆",
+  "year": 2021,
+  "visitorsWan": 22.13
+ },
+ {
+  "museumId": "m048",
+  "name": "青岛市博物馆",
+  "year": 2022,
+  "visitorsWan": 42.62
+ },
+ {
+  "museumId": "m048",
+  "name": "青岛市博物馆",
+  "year": 2023,
+  "visitorsWan": 94.5
+ },
+ {
+  "museumId": "m048",
+  "name": "青岛市博物馆",
+  "year": 2024,
+  "visitorsWan": 93.4
+ },
+ {
+  "museumId": "m048",
+  "name": "青岛市博物馆",
+  "year": 2025,
+  "visitorsWan": 62.4
+ },
+ {
+  "museumId": "m049",
+  "name": "淄博陶瓷琉璃博物馆",
+  "year": 2019,
+  "visitorsWan": 39.8
+ },
+ {
+  "museumId": "m049",
+  "name": "淄博陶瓷琉璃博物馆",
+  "year": 2020,
+  "visitorsWan": 13.9
+ },
+ {
+  "museumId": "m049",
+  "name": "淄博陶瓷琉璃博物馆",
+  "year": 2021,
+  "visitorsWan": 15.2
+ },
+ {
+  "museumId": "m049",
+  "name": "淄博陶瓷琉璃博物馆",
+  "year": 2022,
+  "visitorsWan": 11.27
+ },
+ {
+  "museumId": "m049",
+  "name": "淄博陶瓷琉璃博物馆",
+  "year": 2023,
+  "visitorsWan": 180.05
+ },
+ {
+  "museumId": "m049",
+  "name": "淄博陶瓷琉璃博物馆",
+  "year": 2024,
+  "visitorsWan": 271.31
+ },
+ {
+  "museumId": "m049",
+  "name": "淄博陶瓷琉璃博物馆",
+  "year": 2025,
+  "visitorsWan": 306.52
+ },
+ {
+  "museumId": "m050",
+  "name": "齐文化博物院",
+  "year": 2019,
+  "visitorsWan": 57
+ },
+ {
+  "museumId": "m050",
+  "name": "齐文化博物院",
+  "year": 2020,
+  "visitorsWan": 15.36
+ },
+ {
+  "museumId": "m050",
+  "name": "齐文化博物院",
+  "year": 2021,
+  "visitorsWan": 33.18
+ },
+ {
+  "museumId": "m050",
+  "name": "齐文化博物院",
+  "year": 2022,
+  "visitorsWan": 18.32
+ },
+ {
+  "museumId": "m050",
+  "name": "齐文化博物院",
+  "year": 2023,
+  "visitorsWan": 62.64
+ },
+ {
+  "museumId": "m050",
+  "name": "齐文化博物院",
+  "year": 2024,
+  "visitorsWan": 62.87
+ },
+ {
+  "museumId": "m050",
+  "name": "齐文化博物院",
+  "year": 2025,
+  "visitorsWan": 60.72
+ },
+ {
+  "museumId": "m051",
+  "name": "潍坊市博物馆",
+  "year": 2019,
+  "visitorsWan": 58
+ },
+ {
+  "museumId": "m051",
+  "name": "潍坊市博物馆",
+  "year": 2020,
+  "visitorsWan": 25.06
+ },
+ {
+  "museumId": "m051",
+  "name": "潍坊市博物馆",
+  "year": 2021,
+  "visitorsWan": 52.66
+ },
+ {
+  "museumId": "m051",
+  "name": "潍坊市博物馆",
+  "year": 2022,
+  "visitorsWan": 48.5
+ },
+ {
+  "museumId": "m051",
+  "name": "潍坊市博物馆",
+  "year": 2023,
+  "visitorsWan": 51.6
+ },
+ {
+  "museumId": "m051",
+  "name": "潍坊市博物馆",
+  "year": 2024,
+  "visitorsWan": 45.2
+ },
+ {
+  "museumId": "m051",
+  "name": "潍坊市博物馆",
+  "year": 2025,
+  "visitorsWan": 62.4
+ },
+ {
+  "museumId": "m052",
+  "name": "青州市博物馆",
+  "year": 2019,
+  "visitorsWan": 70
+ },
+ {
+  "museumId": "m052",
+  "name": "青州市博物馆",
+  "year": 2020,
+  "visitorsWan": 23.66
+ },
+ {
+  "museumId": "m052",
+  "name": "青州市博物馆",
+  "year": 2021,
+  "visitorsWan": 33.81
+ },
+ {
+  "museumId": "m052",
+  "name": "青州市博物馆",
+  "year": 2022,
+  "visitorsWan": 35.25
+ },
+ {
+  "museumId": "m052",
+  "name": "青州市博物馆",
+  "year": 2023,
+  "visitorsWan": 98.3
+ },
+ {
+  "museumId": "m052",
+  "name": "青州市博物馆",
+  "year": 2024,
+  "visitorsWan": 203.16
+ },
+ {
+  "museumId": "m052",
+  "name": "青州市博物馆",
+  "year": 2025,
+  "visitorsWan": 214.21
+ },
+ {
+  "museumId": "m053",
+  "name": "烟台市博物馆",
+  "year": 2019,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m053",
+  "name": "烟台市博物馆",
+  "year": 2020,
+  "visitorsWan": 59
+ },
+ {
+  "museumId": "m053",
+  "name": "烟台市博物馆",
+  "year": 2021,
+  "visitorsWan": 18.06
+ },
+ {
+  "museumId": "m053",
+  "name": "烟台市博物馆",
+  "year": 2022,
+  "visitorsWan": 9
+ },
+ {
+  "museumId": "m053",
+  "name": "烟台市博物馆",
+  "year": 2023,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m053",
+  "name": "烟台市博物馆",
+  "year": 2024,
+  "visitorsWan": 42.2
+ },
+ {
+  "museumId": "m053",
+  "name": "烟台市博物馆",
+  "year": 2025,
+  "visitorsWan": 45.1
+ },
+ {
+  "museumId": "m054",
+  "name": "临沂市博物馆",
+  "year": 2019,
+  "visitorsWan": 45.5
+ },
+ {
+  "museumId": "m054",
+  "name": "临沂市博物馆",
+  "year": 2020,
+  "visitorsWan": 29.81
+ },
+ {
+  "museumId": "m054",
+  "name": "临沂市博物馆",
+  "year": 2021,
+  "visitorsWan": 26.44
+ },
+ {
+  "museumId": "m054",
+  "name": "临沂市博物馆",
+  "year": 2022,
+  "visitorsWan": 12.46
+ },
+ {
+  "museumId": "m054",
+  "name": "临沂市博物馆",
+  "year": 2023,
+  "visitorsWan": 68.76
+ },
+ {
+  "museumId": "m054",
+  "name": "临沂市博物馆",
+  "year": 2024,
+  "visitorsWan": 57.21
+ },
+ {
+  "museumId": "m054",
+  "name": "临沂市博物馆",
+  "year": 2025,
+  "visitorsWan": 59.39
+ },
+ {
+  "museumId": "m055",
+  "name": "威海市博物馆",
+  "year": 2019,
+  "visitorsWan": 35
+ },
+ {
+  "museumId": "m055",
+  "name": "威海市博物馆",
+  "year": 2020,
+  "visitorsWan": 20
+ },
+ {
+  "museumId": "m055",
+  "name": "威海市博物馆",
+  "year": 2021,
+  "visitorsWan": 37
+ },
+ {
+  "museumId": "m055",
+  "name": "威海市博物馆",
+  "year": 2022,
+  "visitorsWan": 34
+ },
+ {
+  "museumId": "m055",
+  "name": "威海市博物馆",
+  "year": 2023,
+  "visitorsWan": 39.88
+ },
+ {
+  "museumId": "m055",
+  "name": "威海市博物馆",
+  "year": 2024,
+  "visitorsWan": 42
+ },
+ {
+  "museumId": "m055",
+  "name": "威海市博物馆",
+  "year": 2025,
+  "visitorsWan": 44.65
+ },
+ {
+  "museumId": "m056",
+  "name": "荣成博物馆",
+  "year": 2019,
+  "visitorsWan": 35
+ },
+ {
+  "museumId": "m056",
+  "name": "荣成博物馆",
+  "year": 2020,
+  "visitorsWan": 11.3
+ },
+ {
+  "museumId": "m056",
+  "name": "荣成博物馆",
+  "year": 2021,
+  "visitorsWan": 22.4
+ },
+ {
+  "museumId": "m056",
+  "name": "荣成博物馆",
+  "year": 2022,
+  "visitorsWan": 35.2
+ },
+ {
+  "museumId": "m056",
+  "name": "荣成博物馆",
+  "year": 2023,
+  "visitorsWan": 43.7
+ },
+ {
+  "museumId": "m056",
+  "name": "荣成博物馆",
+  "year": 2024,
+  "visitorsWan": 66.1
+ },
+ {
+  "museumId": "m056",
+  "name": "荣成博物馆",
+  "year": 2025,
+  "visitorsWan": 67.3
+ },
+ {
+  "museumId": "m057",
+  "name": "寿光市博物馆",
+  "year": 2019,
+  "visitorsWan": 20
+ },
+ {
+  "museumId": "m057",
+  "name": "寿光市博物馆",
+  "year": 2020,
+  "visitorsWan": 10
+ },
+ {
+  "museumId": "m057",
+  "name": "寿光市博物馆",
+  "year": 2021,
+  "visitorsWan": 15
+ },
+ {
+  "museumId": "m057",
+  "name": "寿光市博物馆",
+  "year": 2022,
+  "visitorsWan": 14
+ },
+ {
+  "museumId": "m057",
+  "name": "寿光市博物馆",
+  "year": 2023,
+  "visitorsWan": 14.8
+ },
+ {
+  "museumId": "m057",
+  "name": "寿光市博物馆",
+  "year": 2024,
+  "visitorsWan": 15.5
+ },
+ {
+  "museumId": "m057",
+  "name": "寿光市博物馆",
+  "year": 2025,
+  "visitorsWan": 15.85
+ },
+ {
+  "museumId": "m058",
+  "name": "昌邑市博物馆（昌邑市文物保护中心）",
+  "year": 2019,
+  "visitorsWan": 12
+ },
+ {
+  "museumId": "m058",
+  "name": "昌邑市博物馆（昌邑市文物保护中心）",
+  "year": 2020,
+  "visitorsWan": 5
+ },
+ {
+  "museumId": "m058",
+  "name": "昌邑市博物馆（昌邑市文物保护中心）",
+  "year": 2021,
+  "visitorsWan": 52.5
+ },
+ {
+  "museumId": "m058",
+  "name": "昌邑市博物馆（昌邑市文物保护中心）",
+  "year": 2022,
+  "visitorsWan": 21
+ },
+ {
+  "museumId": "m058",
+  "name": "昌邑市博物馆（昌邑市文物保护中心）",
+  "year": 2023,
+  "visitorsWan": 19.5
+ },
+ {
+  "museumId": "m058",
+  "name": "昌邑市博物馆（昌邑市文物保护中心）",
+  "year": 2024,
+  "visitorsWan": 17.96
+ },
+ {
+  "museumId": "m058",
+  "name": "昌邑市博物馆（昌邑市文物保护中心）",
+  "year": 2025,
+  "visitorsWan": 18.08
+ },
+ {
+  "museumId": "m059",
+  "name": "胶州市博物馆",
+  "year": 2019,
+  "visitorsWan": 1
+ },
+ {
+  "museumId": "m059",
+  "name": "胶州市博物馆",
+  "year": 2020,
+  "visitorsWan": 3.1
+ },
+ {
+  "museumId": "m059",
+  "name": "胶州市博物馆",
+  "year": 2021,
+  "visitorsWan": 6
+ },
+ {
+  "museumId": "m059",
+  "name": "胶州市博物馆",
+  "year": 2022,
+  "visitorsWan": 6.56
+ },
+ {
+  "museumId": "m059",
+  "name": "胶州市博物馆",
+  "year": 2023,
+  "visitorsWan": 21.9
+ },
+ {
+  "museumId": "m059",
+  "name": "胶州市博物馆",
+  "year": 2024,
+  "visitorsWan": 2.49
+ },
+ {
+  "museumId": "m059",
+  "name": "胶州市博物馆",
+  "year": 2025,
+  "visitorsWan": 2.85
+ },
+ {
+  "museumId": "m060",
+  "name": "台儿庄大战纪念馆",
+  "year": 2019,
+  "visitorsWan": 300
+ },
+ {
+  "museumId": "m060",
+  "name": "台儿庄大战纪念馆",
+  "year": 2020,
+  "visitorsWan": 28.72
+ },
+ {
+  "museumId": "m060",
+  "name": "台儿庄大战纪念馆",
+  "year": 2021,
+  "visitorsWan": 88.53
+ },
+ {
+  "museumId": "m060",
+  "name": "台儿庄大战纪念馆",
+  "year": 2022,
+  "visitorsWan": 15.53
+ },
+ {
+  "museumId": "m060",
+  "name": "台儿庄大战纪念馆",
+  "year": 2023,
+  "visitorsWan": 430.03
+ },
+ {
+  "museumId": "m060",
+  "name": "台儿庄大战纪念馆",
+  "year": 2024,
+  "visitorsWan": 120.64
+ },
+ {
+  "museumId": "m060",
+  "name": "台儿庄大战纪念馆",
+  "year": 2025,
+  "visitorsWan": 150.13
+ },
+ {
+  "museumId": "m061",
+  "name": "烟台市福山区王懿荣纪念馆",
+  "year": 2019,
+  "visitorsWan": 31.6
+ },
+ {
+  "museumId": "m061",
+  "name": "烟台市福山区王懿荣纪念馆",
+  "year": 2020,
+  "visitorsWan": 28.45
+ },
+ {
+  "museumId": "m061",
+  "name": "烟台市福山区王懿荣纪念馆",
+  "year": 2021,
+  "visitorsWan": 33.25
+ },
+ {
+  "museumId": "m061",
+  "name": "烟台市福山区王懿荣纪念馆",
+  "year": 2022,
+  "visitorsWan": 36.36
+ },
+ {
+  "museumId": "m061",
+  "name": "烟台市福山区王懿荣纪念馆",
+  "year": 2023,
+  "visitorsWan": 38.46
+ },
+ {
+  "museumId": "m061",
+  "name": "烟台市福山区王懿荣纪念馆",
+  "year": 2024,
+  "visitorsWan": 38.58
+ },
+ {
+  "museumId": "m061",
+  "name": "烟台市福山区王懿荣纪念馆",
+  "year": 2025,
+  "visitorsWan": 38.64
+ },
+ {
+  "museumId": "m062",
+  "name": "济南市历城区博物馆",
+  "year": 2019,
+  "visitorsWan": 2.8
+ },
+ {
+  "museumId": "m062",
+  "name": "济南市历城区博物馆",
+  "year": 2020,
+  "visitorsWan": 8.9
+ },
+ {
+  "museumId": "m062",
+  "name": "济南市历城区博物馆",
+  "year": 2021,
+  "visitorsWan": 9.1
+ },
+ {
+  "museumId": "m062",
+  "name": "济南市历城区博物馆",
+  "year": 2022,
+  "visitorsWan": 8.96
+ },
+ {
+  "museumId": "m062",
+  "name": "济南市历城区博物馆",
+  "year": 2023,
+  "visitorsWan": 10.31
+ },
+ {
+  "museumId": "m062",
+  "name": "济南市历城区博物馆",
+  "year": 2024,
+  "visitorsWan": 14.57
+ },
+ {
+  "museumId": "m062",
+  "name": "济南市历城区博物馆",
+  "year": 2025,
+  "visitorsWan": 19.2
+ },
+ {
+  "museumId": "m063",
+  "name": "新泰市博物馆",
+  "year": 2019,
+  "visitorsWan": 1.7
+ },
+ {
+  "museumId": "m063",
+  "name": "新泰市博物馆",
+  "year": 2020,
+  "visitorsWan": 3.6
+ },
+ {
+  "museumId": "m063",
+  "name": "新泰市博物馆",
+  "year": 2021,
+  "visitorsWan": 0.9
+ },
+ {
+  "museumId": "m063",
+  "name": "新泰市博物馆",
+  "year": 2022,
+  "visitorsWan": 4.5
+ },
+ {
+  "museumId": "m063",
+  "name": "新泰市博物馆",
+  "year": 2023,
+  "visitorsWan": 4.2
+ },
+ {
+  "museumId": "m063",
+  "name": "新泰市博物馆",
+  "year": 2024,
+  "visitorsWan": 4.5
+ },
+ {
+  "museumId": "m063",
+  "name": "新泰市博物馆",
+  "year": 2025,
+  "visitorsWan": 10.02
+ },
+ {
+  "museumId": "m064",
+  "name": "临清市博物馆",
+  "year": 2019,
+  "visitorsWan": 10.09
+ },
+ {
+  "museumId": "m064",
+  "name": "临清市博物馆",
+  "year": 2020,
+  "visitorsWan": 2.77
+ },
+ {
+  "museumId": "m064",
+  "name": "临清市博物馆",
+  "year": 2021,
+  "visitorsWan": 5.63
+ },
+ {
+  "museumId": "m064",
+  "name": "临清市博物馆",
+  "year": 2022,
+  "visitorsWan": 1.84
+ },
+ {
+  "museumId": "m064",
+  "name": "临清市博物馆",
+  "year": 2023,
+  "visitorsWan": 7.65
+ },
+ {
+  "museumId": "m064",
+  "name": "临清市博物馆",
+  "year": 2024,
+  "visitorsWan": 11.58
+ },
+ {
+  "museumId": "m064",
+  "name": "临清市博物馆",
+  "year": 2025,
+  "visitorsWan": 16.75
+ },
+ {
+  "museumId": "m065",
+  "name": "兰陵县博物馆",
+  "year": 2019,
+  "visitorsWan": 6
+ },
+ {
+  "museumId": "m065",
+  "name": "兰陵县博物馆",
+  "year": 2020,
+  "visitorsWan": 8.6
+ },
+ {
+  "museumId": "m065",
+  "name": "兰陵县博物馆",
+  "year": 2021,
+  "visitorsWan": 11.29
+ },
+ {
+  "museumId": "m065",
+  "name": "兰陵县博物馆",
+  "year": 2022,
+  "visitorsWan": 20.94
+ },
+ {
+  "museumId": "m065",
+  "name": "兰陵县博物馆",
+  "year": 2023,
+  "visitorsWan": 31.7
+ },
+ {
+  "museumId": "m065",
+  "name": "兰陵县博物馆",
+  "year": 2024,
+  "visitorsWan": 29.53
+ },
+ {
+  "museumId": "m065",
+  "name": "兰陵县博物馆",
+  "year": 2025,
+  "visitorsWan": 30.47
+ },
+ {
+  "museumId": "m066",
+  "name": "嘉祥武氏墓群石刻博物馆",
+  "year": 2019,
+  "visitorsWan": 7.6
+ },
+ {
+  "museumId": "m066",
+  "name": "嘉祥武氏墓群石刻博物馆",
+  "year": 2020,
+  "visitorsWan": 6.14
+ },
+ {
+  "museumId": "m066",
+  "name": "嘉祥武氏墓群石刻博物馆",
+  "year": 2021,
+  "visitorsWan": 7.37
+ },
+ {
+  "museumId": "m066",
+  "name": "嘉祥武氏墓群石刻博物馆",
+  "year": 2022,
+  "visitorsWan": 1.2
+ },
+ {
+  "museumId": "m066",
+  "name": "嘉祥武氏墓群石刻博物馆",
+  "year": 2023,
+  "visitorsWan": 3.5
+ },
+ {
+  "museumId": "m066",
+  "name": "嘉祥武氏墓群石刻博物馆",
+  "year": 2024,
+  "visitorsWan": 3.18
+ },
+ {
+  "museumId": "m066",
+  "name": "嘉祥武氏墓群石刻博物馆",
+  "year": 2025,
+  "visitorsWan": 3.26
+ },
+ {
+  "museumId": "m067",
+  "name": "无棣县博物馆",
+  "year": 2019,
+  "visitorsWan": 6.15
+ },
+ {
+  "museumId": "m067",
+  "name": "无棣县博物馆",
+  "year": 2020,
+  "visitorsWan": 1.5
+ },
+ {
+  "museumId": "m067",
+  "name": "无棣县博物馆",
+  "year": 2021,
+  "visitorsWan": 3
+ },
+ {
+  "museumId": "m067",
+  "name": "无棣县博物馆",
+  "year": 2022,
+  "visitorsWan": 2
+ },
+ {
+  "museumId": "m067",
+  "name": "无棣县博物馆",
+  "year": 2023,
+  "visitorsWan": 3
+ },
+ {
+  "museumId": "m067",
+  "name": "无棣县博物馆",
+  "year": 2024,
+  "visitorsWan": 18.91
+ },
+ {
+  "museumId": "m067",
+  "name": "无棣县博物馆",
+  "year": 2025,
+  "visitorsWan": 10.31
+ },
+ {
+  "museumId": "m068",
+  "name": "平邑县博物馆",
+  "year": 2019,
+  "visitorsWan": 12.6
+ },
+ {
+  "museumId": "m068",
+  "name": "平邑县博物馆",
+  "year": 2020,
+  "visitorsWan": 1.72
+ },
+ {
+  "museumId": "m068",
+  "name": "平邑县博物馆",
+  "year": 2021,
+  "visitorsWan": 17.22
+ },
+ {
+  "museumId": "m068",
+  "name": "平邑县博物馆",
+  "year": 2022,
+  "visitorsWan": 17.4
+ },
+ {
+  "museumId": "m068",
+  "name": "平邑县博物馆",
+  "year": 2023,
+  "visitorsWan": 18.55
+ },
+ {
+  "museumId": "m068",
+  "name": "平邑县博物馆",
+  "year": 2024,
+  "visitorsWan": 17.86
+ },
+ {
+  "museumId": "m068",
+  "name": "平邑县博物馆",
+  "year": 2025,
+  "visitorsWan": 21.37
+ },
+ {
+  "museumId": "m069",
+  "name": "五莲县博物馆",
+  "year": 2019,
+  "visitorsWan": 9.96
+ },
+ {
+  "museumId": "m069",
+  "name": "五莲县博物馆",
+  "year": 2020,
+  "visitorsWan": 9.87
+ },
+ {
+  "museumId": "m069",
+  "name": "五莲县博物馆",
+  "year": 2021,
+  "visitorsWan": 9.87
+ },
+ {
+  "museumId": "m069",
+  "name": "五莲县博物馆",
+  "year": 2022,
+  "visitorsWan": 9.67
+ },
+ {
+  "museumId": "m069",
+  "name": "五莲县博物馆",
+  "year": 2023,
+  "visitorsWan": 14.12
+ },
+ {
+  "museumId": "m069",
+  "name": "五莲县博物馆",
+  "year": 2024,
+  "visitorsWan": 15.25
+ },
+ {
+  "museumId": "m069",
+  "name": "五莲县博物馆",
+  "year": 2025,
+  "visitorsWan": 26.12
+ },
+ {
+  "museumId": "m070",
+  "name": "梁山县博物馆",
+  "year": 2019,
+  "visitorsWan": 2
+ },
+ {
+  "museumId": "m070",
+  "name": "梁山县博物馆",
+  "year": 2020,
+  "visitorsWan": 11
+ },
+ {
+  "museumId": "m070",
+  "name": "梁山县博物馆",
+  "year": 2021,
+  "visitorsWan": 9.6
+ },
+ {
+  "museumId": "m070",
+  "name": "梁山县博物馆",
+  "year": 2022,
+  "visitorsWan": 10.6
+ },
+ {
+  "museumId": "m070",
+  "name": "梁山县博物馆",
+  "year": 2023,
+  "visitorsWan": 12.25
+ },
+ {
+  "museumId": "m070",
+  "name": "梁山县博物馆",
+  "year": 2024,
+  "visitorsWan": 11.1
+ },
+ {
+  "museumId": "m070",
+  "name": "梁山县博物馆",
+  "year": 2025,
+  "visitorsWan": 11.18
+ },
+ {
+  "museumId": "m071",
+  "name": "中国文字博物馆",
+  "year": 2019,
+  "visitorsWan": 120
+ },
+ {
+  "museumId": "m071",
+  "name": "中国文字博物馆",
+  "year": 2020,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m071",
+  "name": "中国文字博物馆",
+  "year": 2021,
+  "visitorsWan": 70.99
+ },
+ {
+  "museumId": "m071",
+  "name": "中国文字博物馆",
+  "year": 2022,
+  "visitorsWan": 62.45
+ },
+ {
+  "museumId": "m071",
+  "name": "中国文字博物馆",
+  "year": 2023,
+  "visitorsWan": 143.02
+ },
+ {
+  "museumId": "m071",
+  "name": "中国文字博物馆",
+  "year": 2024,
+  "visitorsWan": 216
+ },
+ {
+  "museumId": "m071",
+  "name": "中国文字博物馆",
+  "year": 2025,
+  "visitorsWan": 226
+ },
+ {
+  "museumId": "m072",
+  "name": "二里头夏都遗址博物馆",
+  "year": 2019,
+  "visitorsWan": 48.6
+ },
+ {
+  "museumId": "m072",
+  "name": "二里头夏都遗址博物馆",
+  "year": 2020,
+  "visitorsWan": 143.6
+ },
+ {
+  "museumId": "m072",
+  "name": "二里头夏都遗址博物馆",
+  "year": 2021,
+  "visitorsWan": 66.6
+ },
+ {
+  "museumId": "m072",
+  "name": "二里头夏都遗址博物馆",
+  "year": 2022,
+  "visitorsWan": 44.6
+ },
+ {
+  "museumId": "m072",
+  "name": "二里头夏都遗址博物馆",
+  "year": 2023,
+  "visitorsWan": 142.83
+ },
+ {
+  "museumId": "m072",
+  "name": "二里头夏都遗址博物馆",
+  "year": 2024,
+  "visitorsWan": 130.1
+ },
+ {
+  "museumId": "m072",
+  "name": "二里头夏都遗址博物馆",
+  "year": 2025,
+  "visitorsWan": 138.1
+ },
+ {
+  "museumId": "m073",
+  "name": "洛阳古墓博物馆（河南古代壁画馆）",
+  "year": 2019,
+  "visitorsWan": 30.2
+ },
+ {
+  "museumId": "m073",
+  "name": "洛阳古墓博物馆（河南古代壁画馆）",
+  "year": 2020,
+  "visitorsWan": 1.82
+ },
+ {
+  "museumId": "m073",
+  "name": "洛阳古墓博物馆（河南古代壁画馆）",
+  "year": 2021,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m073",
+  "name": "洛阳古墓博物馆（河南古代壁画馆）",
+  "year": 2022,
+  "visitorsWan": 6.76
+ },
+ {
+  "museumId": "m073",
+  "name": "洛阳古墓博物馆（河南古代壁画馆）",
+  "year": 2023,
+  "visitorsWan": 140.16
+ },
+ {
+  "museumId": "m073",
+  "name": "洛阳古墓博物馆（河南古代壁画馆）",
+  "year": 2024,
+  "visitorsWan": 205.88
+ },
+ {
+  "museumId": "m073",
+  "name": "洛阳古墓博物馆（河南古代壁画馆）",
+  "year": 2025,
+  "visitorsWan": 210.22
+ },
+ {
+  "museumId": "m074",
+  "name": "安阳博物馆",
+  "year": 2019,
+  "visitorsWan": 30
+ },
+ {
+  "museumId": "m074",
+  "name": "安阳博物馆",
+  "year": 2020,
+  "visitorsWan": 10
+ },
+ {
+  "museumId": "m074",
+  "name": "安阳博物馆",
+  "year": 2021,
+  "visitorsWan": 26
+ },
+ {
+  "museumId": "m074",
+  "name": "安阳博物馆",
+  "year": 2022,
+  "visitorsWan": 14.2
+ },
+ {
+  "museumId": "m074",
+  "name": "安阳博物馆",
+  "year": 2023,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m074",
+  "name": "安阳博物馆",
+  "year": 2024,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m074",
+  "name": "安阳博物馆",
+  "year": 2025,
+  "visitorsWan": 50.68
+ },
+ {
+  "museumId": "m075",
+  "name": "平顶山博物馆",
+  "year": 2019,
+  "visitorsWan": 70
+ },
+ {
+  "museumId": "m075",
+  "name": "平顶山博物馆",
+  "year": 2020,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m075",
+  "name": "平顶山博物馆",
+  "year": 2021,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m075",
+  "name": "平顶山博物馆",
+  "year": 2022,
+  "visitorsWan": 10
+ },
+ {
+  "museumId": "m075",
+  "name": "平顶山博物馆",
+  "year": 2023,
+  "visitorsWan": 41.38
+ },
+ {
+  "museumId": "m075",
+  "name": "平顶山博物馆",
+  "year": 2024,
+  "visitorsWan": 40.52
+ },
+ {
+  "museumId": "m075",
+  "name": "平顶山博物馆",
+  "year": 2025,
+  "visitorsWan": 48.5
+ },
+ {
+  "museumId": "m076",
+  "name": "南阳市汉画馆",
+  "year": 2019,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m076",
+  "name": "南阳市汉画馆",
+  "year": 2020,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m076",
+  "name": "南阳市汉画馆",
+  "year": 2021,
+  "visitorsWan": 40
+ },
+ {
+  "museumId": "m076",
+  "name": "南阳市汉画馆",
+  "year": 2022,
+  "visitorsWan": 40.48
+ },
+ {
+  "museumId": "m076",
+  "name": "南阳市汉画馆",
+  "year": 2023,
+  "visitorsWan": 53.83
+ },
+ {
+  "museumId": "m076",
+  "name": "南阳市汉画馆",
+  "year": 2024,
+  "visitorsWan": 58.4
+ },
+ {
+  "museumId": "m076",
+  "name": "南阳市汉画馆",
+  "year": 2025,
+  "visitorsWan": 59.2
+ },
+ {
+  "museumId": "m077",
+  "name": "南阳市博物院",
+  "year": 2019,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m077",
+  "name": "南阳市博物院",
+  "year": 2020,
+  "visitorsWan": 18.3
+ },
+ {
+  "museumId": "m077",
+  "name": "南阳市博物院",
+  "year": 2021,
+  "visitorsWan": 72
+ },
+ {
+  "museumId": "m077",
+  "name": "南阳市博物院",
+  "year": 2022,
+  "visitorsWan": 63
+ },
+ {
+  "museumId": "m077",
+  "name": "南阳市博物院",
+  "year": 2023,
+  "visitorsWan": 91
+ },
+ {
+  "museumId": "m077",
+  "name": "南阳市博物院",
+  "year": 2024,
+  "visitorsWan": 106
+ },
+ {
+  "museumId": "m077",
+  "name": "南阳市博物院",
+  "year": 2025,
+  "visitorsWan": 110
+ },
+ {
+  "museumId": "m078",
+  "name": "河南自然博物馆",
+  "year": 2019,
+  "visitorsWan": 61
+ },
+ {
+  "museumId": "m078",
+  "name": "河南自然博物馆",
+  "year": 2020,
+  "visitorsWan": 25
+ },
+ {
+  "museumId": "m078",
+  "name": "河南自然博物馆",
+  "year": 2021,
+  "visitorsWan": 60.01
+ },
+ {
+  "museumId": "m078",
+  "name": "河南自然博物馆",
+  "year": 2022,
+  "visitorsWan": 36.3
+ },
+ {
+  "museumId": "m078",
+  "name": "河南自然博物馆",
+  "year": 2023,
+  "visitorsWan": 88.03
+ },
+ {
+  "museumId": "m078",
+  "name": "河南自然博物馆",
+  "year": 2024,
+  "visitorsWan": 74.2
+ },
+ {
+  "museumId": "m078",
+  "name": "河南自然博物馆",
+  "year": 2025,
+  "visitorsWan": 61.8
+ },
+ {
+  "museumId": "m079",
+  "name": "鄂豫皖苏区首府革命博物馆",
+  "year": 2019,
+  "visitorsWan": 69.8
+ },
+ {
+  "museumId": "m079",
+  "name": "鄂豫皖苏区首府革命博物馆",
+  "year": 2020,
+  "visitorsWan": 46.86
+ },
+ {
+  "museumId": "m079",
+  "name": "鄂豫皖苏区首府革命博物馆",
+  "year": 2021,
+  "visitorsWan": 61.3
+ },
+ {
+  "museumId": "m079",
+  "name": "鄂豫皖苏区首府革命博物馆",
+  "year": 2022,
+  "visitorsWan": 22
+ },
+ {
+  "museumId": "m079",
+  "name": "鄂豫皖苏区首府革命博物馆",
+  "year": 2023,
+  "visitorsWan": 65
+ },
+ {
+  "museumId": "m079",
+  "name": "鄂豫皖苏区首府革命博物馆",
+  "year": 2024,
+  "visitorsWan": 71.5
+ },
+ {
+  "museumId": "m079",
+  "name": "鄂豫皖苏区首府革命博物馆",
+  "year": 2025,
+  "visitorsWan": 76
+ },
+ {
+  "museumId": "m080",
+  "name": "新安县千唐志斋博物馆",
+  "year": 2019,
+  "visitorsWan": 30
+ },
+ {
+  "museumId": "m080",
+  "name": "新安县千唐志斋博物馆",
+  "year": 2020,
+  "visitorsWan": 34.9
+ },
+ {
+  "museumId": "m080",
+  "name": "新安县千唐志斋博物馆",
+  "year": 2021,
+  "visitorsWan": 25
+ },
+ {
+  "museumId": "m080",
+  "name": "新安县千唐志斋博物馆",
+  "year": 2022,
+  "visitorsWan": 26.75
+ },
+ {
+  "museumId": "m080",
+  "name": "新安县千唐志斋博物馆",
+  "year": 2023,
+  "visitorsWan": 29
+ },
+ {
+  "museumId": "m080",
+  "name": "新安县千唐志斋博物馆",
+  "year": 2024,
+  "visitorsWan": 2.48
+ },
+ {
+  "museumId": "m080",
+  "name": "新安县千唐志斋博物馆",
+  "year": 2025,
+  "visitorsWan": 30.25
+ },
+ {
+  "museumId": "m081",
+  "name": "洛阳周王城天子驾六博物馆",
+  "year": 2019,
+  "visitorsWan": 19
+ },
+ {
+  "museumId": "m081",
+  "name": "洛阳周王城天子驾六博物馆",
+  "year": 2020,
+  "visitorsWan": 5
+ },
+ {
+  "museumId": "m081",
+  "name": "洛阳周王城天子驾六博物馆",
+  "year": 2021,
+  "visitorsWan": 12
+ },
+ {
+  "museumId": "m081",
+  "name": "洛阳周王城天子驾六博物馆",
+  "year": 2022,
+  "visitorsWan": 7.4
+ },
+ {
+  "museumId": "m081",
+  "name": "洛阳周王城天子驾六博物馆",
+  "year": 2023,
+  "visitorsWan": 27.42
+ },
+ {
+  "museumId": "m081",
+  "name": "洛阳周王城天子驾六博物馆",
+  "year": 2024,
+  "visitorsWan": 49.1
+ },
+ {
+  "museumId": "m081",
+  "name": "洛阳周王城天子驾六博物馆",
+  "year": 2025,
+  "visitorsWan": 45.5
+ },
+ {
+  "museumId": "m082",
+  "name": "洛阳民俗博物馆",
+  "year": 2019,
+  "visitorsWan": 38
+ },
+ {
+  "museumId": "m082",
+  "name": "洛阳民俗博物馆",
+  "year": 2020,
+  "visitorsWan": 23
+ },
+ {
+  "museumId": "m082",
+  "name": "洛阳民俗博物馆",
+  "year": 2021,
+  "visitorsWan": 26.38
+ },
+ {
+  "museumId": "m082",
+  "name": "洛阳民俗博物馆",
+  "year": 2022,
+  "visitorsWan": 30.07
+ },
+ {
+  "museumId": "m082",
+  "name": "洛阳民俗博物馆",
+  "year": 2023,
+  "visitorsWan": 52.82
+ },
+ {
+  "museumId": "m082",
+  "name": "洛阳民俗博物馆",
+  "year": 2024,
+  "visitorsWan": 46.58
+ },
+ {
+  "museumId": "m082",
+  "name": "洛阳民俗博物馆",
+  "year": 2025,
+  "visitorsWan": 45.62
+ },
+ {
+  "museumId": "m083",
+  "name": "八路军驻洛办事处纪念馆",
+  "year": 2019,
+  "visitorsWan": 32
+ },
+ {
+  "museumId": "m083",
+  "name": "八路军驻洛办事处纪念馆",
+  "year": 2020,
+  "visitorsWan": 14
+ },
+ {
+  "museumId": "m083",
+  "name": "八路军驻洛办事处纪念馆",
+  "year": 2021,
+  "visitorsWan": 22.2
+ },
+ {
+  "museumId": "m083",
+  "name": "八路军驻洛办事处纪念馆",
+  "year": 2022,
+  "visitorsWan": 19.7
+ },
+ {
+  "museumId": "m083",
+  "name": "八路军驻洛办事处纪念馆",
+  "year": 2023,
+  "visitorsWan": 28.6
+ },
+ {
+  "museumId": "m083",
+  "name": "八路军驻洛办事处纪念馆",
+  "year": 2024,
+  "visitorsWan": 31.68
+ },
+ {
+  "museumId": "m083",
+  "name": "八路军驻洛办事处纪念馆",
+  "year": 2025,
+  "visitorsWan": 30.64
+ },
+ {
+  "museumId": "m084",
+  "name": "郑州二七纪念馆",
+  "year": 2019,
+  "visitorsWan": 49.6
+ },
+ {
+  "museumId": "m084",
+  "name": "郑州二七纪念馆",
+  "year": 2020,
+  "visitorsWan": 20
+ },
+ {
+  "museumId": "m084",
+  "name": "郑州二七纪念馆",
+  "year": 2021,
+  "visitorsWan": 72
+ },
+ {
+  "museumId": "m084",
+  "name": "郑州二七纪念馆",
+  "year": 2022,
+  "visitorsWan": 17
+ },
+ {
+  "museumId": "m084",
+  "name": "郑州二七纪念馆",
+  "year": 2023,
+  "visitorsWan": 92
+ },
+ {
+  "museumId": "m084",
+  "name": "郑州二七纪念馆",
+  "year": 2024,
+  "visitorsWan": 99
+ },
+ {
+  "museumId": "m084",
+  "name": "郑州二七纪念馆",
+  "year": 2025,
+  "visitorsWan": 103.98
+ },
+ {
+  "museumId": "m085",
+  "name": "洛阳隋唐大运河文化博物馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m085",
+  "name": "洛阳隋唐大运河文化博物馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m085",
+  "name": "洛阳隋唐大运河文化博物馆",
+  "year": 2021,
+  "visitorsWan": 1.8
+ },
+ {
+  "museumId": "m085",
+  "name": "洛阳隋唐大运河文化博物馆",
+  "year": 2022,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m085",
+  "name": "洛阳隋唐大运河文化博物馆",
+  "year": 2023,
+  "visitorsWan": 144
+ },
+ {
+  "museumId": "m085",
+  "name": "洛阳隋唐大运河文化博物馆",
+  "year": 2024,
+  "visitorsWan": 215
+ },
+ {
+  "museumId": "m085",
+  "name": "洛阳隋唐大运河文化博物馆",
+  "year": 2025,
+  "visitorsWan": 205.42
+ },
+ {
+  "museumId": "m086",
+  "name": "濮阳市博物馆",
+  "year": 2019,
+  "visitorsWan": 21.65
+ },
+ {
+  "museumId": "m086",
+  "name": "濮阳市博物馆",
+  "year": 2020,
+  "visitorsWan": 22.37
+ },
+ {
+  "museumId": "m086",
+  "name": "濮阳市博物馆",
+  "year": 2021,
+  "visitorsWan": 23.7
+ },
+ {
+  "museumId": "m086",
+  "name": "濮阳市博物馆",
+  "year": 2022,
+  "visitorsWan": 11.87
+ },
+ {
+  "museumId": "m086",
+  "name": "濮阳市博物馆",
+  "year": 2023,
+  "visitorsWan": 20.6
+ },
+ {
+  "museumId": "m086",
+  "name": "濮阳市博物馆",
+  "year": 2024,
+  "visitorsWan": 25.6
+ },
+ {
+  "museumId": "m086",
+  "name": "濮阳市博物馆",
+  "year": 2025,
+  "visitorsWan": 28.32
+ },
+ {
+  "museumId": "m087",
+  "name": "汤阴博物馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m087",
+  "name": "汤阴博物馆",
+  "year": 2020,
+  "visitorsWan": 7.34
+ },
+ {
+  "museumId": "m087",
+  "name": "汤阴博物馆",
+  "year": 2021,
+  "visitorsWan": 7.05
+ },
+ {
+  "museumId": "m087",
+  "name": "汤阴博物馆",
+  "year": 2022,
+  "visitorsWan": 10.51
+ },
+ {
+  "museumId": "m087",
+  "name": "汤阴博物馆",
+  "year": 2023,
+  "visitorsWan": 23.19
+ },
+ {
+  "museumId": "m087",
+  "name": "汤阴博物馆",
+  "year": 2024,
+  "visitorsWan": 16.21
+ },
+ {
+  "museumId": "m087",
+  "name": "汤阴博物馆",
+  "year": 2025,
+  "visitorsWan": 19.12
+ },
+ {
+  "museumId": "m088",
+  "name": "淇县博物馆",
+  "year": 2019,
+  "visitorsWan": 1.6
+ },
+ {
+  "museumId": "m088",
+  "name": "淇县博物馆",
+  "year": 2020,
+  "visitorsWan": 0.7
+ },
+ {
+  "museumId": "m088",
+  "name": "淇县博物馆",
+  "year": 2021,
+  "visitorsWan": 0.88
+ },
+ {
+  "museumId": "m088",
+  "name": "淇县博物馆",
+  "year": 2022,
+  "visitorsWan": 0.69
+ },
+ {
+  "museumId": "m088",
+  "name": "淇县博物馆",
+  "year": 2023,
+  "visitorsWan": 1.86
+ },
+ {
+  "museumId": "m088",
+  "name": "淇县博物馆",
+  "year": 2024,
+  "visitorsWan": 1.99
+ },
+ {
+  "museumId": "m088",
+  "name": "淇县博物馆",
+  "year": 2025,
+  "visitorsWan": 0.42
+ },
+ {
+  "museumId": "m089",
+  "name": "武陟县博物馆",
+  "year": 2019,
+  "visitorsWan": 11.8
+ },
+ {
+  "museumId": "m089",
+  "name": "武陟县博物馆",
+  "year": 2020,
+  "visitorsWan": 10.9
+ },
+ {
+  "museumId": "m089",
+  "name": "武陟县博物馆",
+  "year": 2021,
+  "visitorsWan": 10.61
+ },
+ {
+  "museumId": "m089",
+  "name": "武陟县博物馆",
+  "year": 2022,
+  "visitorsWan": 10.04
+ },
+ {
+  "museumId": "m089",
+  "name": "武陟县博物馆",
+  "year": 2023,
+  "visitorsWan": 11.3
+ },
+ {
+  "museumId": "m089",
+  "name": "武陟县博物馆",
+  "year": 2024,
+  "visitorsWan": 12.16
+ },
+ {
+  "museumId": "m089",
+  "name": "武陟县博物馆",
+  "year": 2025,
+  "visitorsWan": 14.28
+ },
+ {
+  "museumId": "m090",
+  "name": "确山县临时治安委员会纪念馆",
+  "year": 2019,
+  "visitorsWan": 18.2
+ },
+ {
+  "museumId": "m090",
+  "name": "确山县临时治安委员会纪念馆",
+  "year": 2020,
+  "visitorsWan": 3.6
+ },
+ {
+  "museumId": "m090",
+  "name": "确山县临时治安委员会纪念馆",
+  "year": 2021,
+  "visitorsWan": 19.9
+ },
+ {
+  "museumId": "m090",
+  "name": "确山县临时治安委员会纪念馆",
+  "year": 2022,
+  "visitorsWan": 5.2
+ },
+ {
+  "museumId": "m090",
+  "name": "确山县临时治安委员会纪念馆",
+  "year": 2023,
+  "visitorsWan": 18.52
+ },
+ {
+  "museumId": "m090",
+  "name": "确山县临时治安委员会纪念馆",
+  "year": 2024,
+  "visitorsWan": 11.51
+ },
+ {
+  "museumId": "m090",
+  "name": "确山县临时治安委员会纪念馆",
+  "year": 2025,
+  "visitorsWan": 18.55
+ },
+ {
+  "museumId": "m091",
+  "name": "台前县将军渡纪念馆",
+  "year": 2019,
+  "visitorsWan": 65
+ },
+ {
+  "museumId": "m091",
+  "name": "台前县将军渡纪念馆",
+  "year": 2020,
+  "visitorsWan": 25
+ },
+ {
+  "museumId": "m091",
+  "name": "台前县将军渡纪念馆",
+  "year": 2021,
+  "visitorsWan": 27
+ },
+ {
+  "museumId": "m091",
+  "name": "台前县将军渡纪念馆",
+  "year": 2022,
+  "visitorsWan": 28
+ },
+ {
+  "museumId": "m091",
+  "name": "台前县将军渡纪念馆",
+  "year": 2023,
+  "visitorsWan": 32
+ },
+ {
+  "museumId": "m091",
+  "name": "台前县将军渡纪念馆",
+  "year": 2024,
+  "visitorsWan": 32.5
+ },
+ {
+  "museumId": "m091",
+  "name": "台前县将军渡纪念馆",
+  "year": 2025,
+  "visitorsWan": 34.5
+ },
+ {
+  "museumId": "m092",
+  "name": "中原军区暨中原野战军司令部旧址陈列馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m092",
+  "name": "中原军区暨中原野战军司令部旧址陈列馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m092",
+  "name": "中原军区暨中原野战军司令部旧址陈列馆",
+  "year": 2021,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m092",
+  "name": "中原军区暨中原野战军司令部旧址陈列馆",
+  "year": 2022,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m092",
+  "name": "中原军区暨中原野战军司令部旧址陈列馆",
+  "year": 2023,
+  "visitorsWan": 28.11
+ },
+ {
+  "museumId": "m092",
+  "name": "中原军区暨中原野战军司令部旧址陈列馆",
+  "year": 2024,
+  "visitorsWan": 22.5
+ },
+ {
+  "museumId": "m092",
+  "name": "中原军区暨中原野战军司令部旧址陈列馆",
+  "year": 2025,
+  "visitorsWan": 22.8
+ },
+ {
+  "museumId": "m093",
+  "name": "遂平县嵖岈山卫星人民公社旧址博物馆",
+  "year": 2019,
+  "visitorsWan": 25
+ },
+ {
+  "museumId": "m093",
+  "name": "遂平县嵖岈山卫星人民公社旧址博物馆",
+  "year": 2020,
+  "visitorsWan": 16.89
+ },
+ {
+  "museumId": "m093",
+  "name": "遂平县嵖岈山卫星人民公社旧址博物馆",
+  "year": 2021,
+  "visitorsWan": 25
+ },
+ {
+  "museumId": "m093",
+  "name": "遂平县嵖岈山卫星人民公社旧址博物馆",
+  "year": 2022,
+  "visitorsWan": 25.1
+ },
+ {
+  "museumId": "m093",
+  "name": "遂平县嵖岈山卫星人民公社旧址博物馆",
+  "year": 2023,
+  "visitorsWan": 26.12
+ },
+ {
+  "museumId": "m093",
+  "name": "遂平县嵖岈山卫星人民公社旧址博物馆",
+  "year": 2024,
+  "visitorsWan": 26.17
+ },
+ {
+  "museumId": "m093",
+  "name": "遂平县嵖岈山卫星人民公社旧址博物馆",
+  "year": 2025,
+  "visitorsWan": 26.14
+ },
+ {
+  "museumId": "m094",
+  "name": "唐河县博物馆",
+  "year": 2019,
+  "visitorsWan": 13
+ },
+ {
+  "museumId": "m094",
+  "name": "唐河县博物馆",
+  "year": 2020,
+  "visitorsWan": 13.7
+ },
+ {
+  "museumId": "m094",
+  "name": "唐河县博物馆",
+  "year": 2021,
+  "visitorsWan": 15
+ },
+ {
+  "museumId": "m094",
+  "name": "唐河县博物馆",
+  "year": 2022,
+  "visitorsWan": 15.2
+ },
+ {
+  "museumId": "m094",
+  "name": "唐河县博物馆",
+  "year": 2023,
+  "visitorsWan": 14.8
+ },
+ {
+  "museumId": "m094",
+  "name": "唐河县博物馆",
+  "year": 2024,
+  "visitorsWan": 14.5
+ },
+ {
+  "museumId": "m094",
+  "name": "唐河县博物馆",
+  "year": 2025,
+  "visitorsWan": 14.61
+ },
+ {
+  "museumId": "m095",
+  "name": "宝鸡青铜器博物院",
+  "year": 2019,
+  "visitorsWan": 109
+ },
+ {
+  "museumId": "m095",
+  "name": "宝鸡青铜器博物院",
+  "year": 2020,
+  "visitorsWan": 31.94
+ },
+ {
+  "museumId": "m095",
+  "name": "宝鸡青铜器博物院",
+  "year": 2021,
+  "visitorsWan": 50.82
+ },
+ {
+  "museumId": "m095",
+  "name": "宝鸡青铜器博物院",
+  "year": 2022,
+  "visitorsWan": 38.55
+ },
+ {
+  "museumId": "m095",
+  "name": "宝鸡青铜器博物院",
+  "year": 2023,
+  "visitorsWan": 103.37
+ },
+ {
+  "museumId": "m095",
+  "name": "宝鸡青铜器博物院",
+  "year": 2024,
+  "visitorsWan": 115.36
+ },
+ {
+  "museumId": "m095",
+  "name": "宝鸡青铜器博物院",
+  "year": 2025,
+  "visitorsWan": 142.33
+ },
+ {
+  "museumId": "m096",
+  "name": "汉景帝阳陵博物院",
+  "year": 2019,
+  "visitorsWan": 52.38
+ },
+ {
+  "museumId": "m096",
+  "name": "汉景帝阳陵博物院",
+  "year": 2020,
+  "visitorsWan": 12.47
+ },
+ {
+  "museumId": "m096",
+  "name": "汉景帝阳陵博物院",
+  "year": 2021,
+  "visitorsWan": 18.33
+ },
+ {
+  "museumId": "m096",
+  "name": "汉景帝阳陵博物院",
+  "year": 2022,
+  "visitorsWan": 4.63
+ },
+ {
+  "museumId": "m096",
+  "name": "汉景帝阳陵博物院",
+  "year": 2023,
+  "visitorsWan": 20.33
+ },
+ {
+  "museumId": "m096",
+  "name": "汉景帝阳陵博物院",
+  "year": 2024,
+  "visitorsWan": 40.57
+ },
+ {
+  "museumId": "m096",
+  "name": "汉景帝阳陵博物院",
+  "year": 2025,
+  "visitorsWan": 46.41
+ },
+ {
+  "museumId": "m097",
+  "name": "西安博物院",
+  "year": 2019,
+  "visitorsWan": 342.2
+ },
+ {
+  "museumId": "m097",
+  "name": "西安博物院",
+  "year": 2020,
+  "visitorsWan": 34.79
+ },
+ {
+  "museumId": "m097",
+  "name": "西安博物院",
+  "year": 2021,
+  "visitorsWan": 61.51
+ },
+ {
+  "museumId": "m097",
+  "name": "西安博物院",
+  "year": 2022,
+  "visitorsWan": 40.1
+ },
+ {
+  "museumId": "m097",
+  "name": "西安博物院",
+  "year": 2023,
+  "visitorsWan": 244.38
+ },
+ {
+  "museumId": "m097",
+  "name": "西安博物院",
+  "year": 2024,
+  "visitorsWan": 296.79
+ },
+ {
+  "museumId": "m097",
+  "name": "西安博物院",
+  "year": 2025,
+  "visitorsWan": 348.93
+ },
+ {
+  "museumId": "m098",
+  "name": "西安半坡博物馆",
+  "year": 2019,
+  "visitorsWan": 19
+ },
+ {
+  "museumId": "m098",
+  "name": "西安半坡博物馆",
+  "year": 2020,
+  "visitorsWan": 8.87
+ },
+ {
+  "museumId": "m098",
+  "name": "西安半坡博物馆",
+  "year": 2021,
+  "visitorsWan": 9.26
+ },
+ {
+  "museumId": "m098",
+  "name": "西安半坡博物馆",
+  "year": 2022,
+  "visitorsWan": 4.96
+ },
+ {
+  "museumId": "m098",
+  "name": "西安半坡博物馆",
+  "year": 2023,
+  "visitorsWan": 22.38
+ },
+ {
+  "museumId": "m098",
+  "name": "西安半坡博物馆",
+  "year": 2024,
+  "visitorsWan": 24.25
+ },
+ {
+  "museumId": "m098",
+  "name": "西安半坡博物馆",
+  "year": 2025,
+  "visitorsWan": 19.69
+ },
+ {
+  "museumId": "m099",
+  "name": "法门寺博物馆",
+  "year": 2019,
+  "visitorsWan": 152.89
+ },
+ {
+  "museumId": "m099",
+  "name": "法门寺博物馆",
+  "year": 2020,
+  "visitorsWan": 50.78
+ },
+ {
+  "museumId": "m099",
+  "name": "法门寺博物馆",
+  "year": 2021,
+  "visitorsWan": 40.63
+ },
+ {
+  "museumId": "m099",
+  "name": "法门寺博物馆",
+  "year": 2022,
+  "visitorsWan": 15.26
+ },
+ {
+  "museumId": "m099",
+  "name": "法门寺博物馆",
+  "year": 2023,
+  "visitorsWan": 82.62
+ },
+ {
+  "museumId": "m099",
+  "name": "法门寺博物馆",
+  "year": 2024,
+  "visitorsWan": 74.85
+ },
+ {
+  "museumId": "m099",
+  "name": "法门寺博物馆",
+  "year": 2025,
+  "visitorsWan": 66.85
+ },
+ {
+  "museumId": "m100",
+  "name": "乾陵博物馆",
+  "year": 2019,
+  "visitorsWan": 22.3
+ },
+ {
+  "museumId": "m100",
+  "name": "乾陵博物馆",
+  "year": 2020,
+  "visitorsWan": 42.3
+ },
+ {
+  "museumId": "m100",
+  "name": "乾陵博物馆",
+  "year": 2021,
+  "visitorsWan": 38.97
+ },
+ {
+  "museumId": "m100",
+  "name": "乾陵博物馆",
+  "year": 2022,
+  "visitorsWan": 9.6
+ },
+ {
+  "museumId": "m100",
+  "name": "乾陵博物馆",
+  "year": 2023,
+  "visitorsWan": 62.8
+ },
+ {
+  "museumId": "m100",
+  "name": "乾陵博物馆",
+  "year": 2024,
+  "visitorsWan": 116.2
+ },
+ {
+  "museumId": "m100",
+  "name": "乾陵博物馆",
+  "year": 2025,
+  "visitorsWan": 109.3
+ },
+ {
+  "museumId": "m101",
+  "name": "咸阳博物院",
+  "year": 2019,
+  "visitorsWan": 31.88
+ },
+ {
+  "museumId": "m101",
+  "name": "咸阳博物院",
+  "year": 2020,
+  "visitorsWan": 6.96
+ },
+ {
+  "museumId": "m101",
+  "name": "咸阳博物院",
+  "year": 2021,
+  "visitorsWan": 12.59
+ },
+ {
+  "museumId": "m101",
+  "name": "咸阳博物院",
+  "year": 2022,
+  "visitorsWan": 5.71
+ },
+ {
+  "museumId": "m101",
+  "name": "咸阳博物院",
+  "year": 2023,
+  "visitorsWan": 52.84
+ },
+ {
+  "museumId": "m101",
+  "name": "咸阳博物院",
+  "year": 2024,
+  "visitorsWan": 60.76
+ },
+ {
+  "museumId": "m101",
+  "name": "咸阳博物院",
+  "year": 2025,
+  "visitorsWan": 63.28
+ },
+ {
+  "museumId": "m102",
+  "name": "汉中市博物馆",
+  "year": 2019,
+  "visitorsWan": 45.43
+ },
+ {
+  "museumId": "m102",
+  "name": "汉中市博物馆",
+  "year": 2020,
+  "visitorsWan": 22.02
+ },
+ {
+  "museumId": "m102",
+  "name": "汉中市博物馆",
+  "year": 2021,
+  "visitorsWan": 26.94
+ },
+ {
+  "museumId": "m102",
+  "name": "汉中市博物馆",
+  "year": 2022,
+  "visitorsWan": 10.13
+ },
+ {
+  "museumId": "m102",
+  "name": "汉中市博物馆",
+  "year": 2023,
+  "visitorsWan": 75.86
+ },
+ {
+  "museumId": "m102",
+  "name": "汉中市博物馆",
+  "year": 2024,
+  "visitorsWan": 101.34
+ },
+ {
+  "museumId": "m102",
+  "name": "汉中市博物馆",
+  "year": 2025,
+  "visitorsWan": 109.02
+ },
+ {
+  "museumId": "m103",
+  "name": "陕西自然博物馆",
+  "year": 2019,
+  "visitorsWan": 78.98
+ },
+ {
+  "museumId": "m103",
+  "name": "陕西自然博物馆",
+  "year": 2020,
+  "visitorsWan": 28.59
+ },
+ {
+  "museumId": "m103",
+  "name": "陕西自然博物馆",
+  "year": 2021,
+  "visitorsWan": 68.47
+ },
+ {
+  "museumId": "m103",
+  "name": "陕西自然博物馆",
+  "year": 2022,
+  "visitorsWan": 67.6
+ },
+ {
+  "museumId": "m103",
+  "name": "陕西自然博物馆",
+  "year": 2023,
+  "visitorsWan": 114.31
+ },
+ {
+  "museumId": "m103",
+  "name": "陕西自然博物馆",
+  "year": 2024,
+  "visitorsWan": 127.8
+ },
+ {
+  "museumId": "m103",
+  "name": "陕西自然博物馆",
+  "year": 2025,
+  "visitorsWan": 128.26
+ },
+ {
+  "museumId": "m104",
+  "name": "西安事变纪念馆",
+  "year": 2019,
+  "visitorsWan": 49.3
+ },
+ {
+  "museumId": "m104",
+  "name": "西安事变纪念馆",
+  "year": 2020,
+  "visitorsWan": 10.33
+ },
+ {
+  "museumId": "m104",
+  "name": "西安事变纪念馆",
+  "year": 2021,
+  "visitorsWan": 27.13
+ },
+ {
+  "museumId": "m104",
+  "name": "西安事变纪念馆",
+  "year": 2022,
+  "visitorsWan": 7.13
+ },
+ {
+  "museumId": "m104",
+  "name": "西安事变纪念馆",
+  "year": 2023,
+  "visitorsWan": 72.89
+ },
+ {
+  "museumId": "m104",
+  "name": "西安事变纪念馆",
+  "year": 2024,
+  "visitorsWan": 98.28
+ },
+ {
+  "museumId": "m104",
+  "name": "西安事变纪念馆",
+  "year": 2025,
+  "visitorsWan": 78.11
+ },
+ {
+  "museumId": "m105",
+  "name": "八路军西安办事处纪念馆",
+  "year": 2019,
+  "visitorsWan": 50
+ },
+ {
+  "museumId": "m105",
+  "name": "八路军西安办事处纪念馆",
+  "year": 2020,
+  "visitorsWan": 15.1
+ },
+ {
+  "museumId": "m105",
+  "name": "八路军西安办事处纪念馆",
+  "year": 2021,
+  "visitorsWan": 26.88
+ },
+ {
+  "museumId": "m105",
+  "name": "八路军西安办事处纪念馆",
+  "year": 2022,
+  "visitorsWan": 11.28
+ },
+ {
+  "museumId": "m105",
+  "name": "八路军西安办事处纪念馆",
+  "year": 2023,
+  "visitorsWan": 71.66
+ },
+ {
+  "museumId": "m105",
+  "name": "八路军西安办事处纪念馆",
+  "year": 2024,
+  "visitorsWan": 60.66
+ },
+ {
+  "museumId": "m105",
+  "name": "八路军西安办事处纪念馆",
+  "year": 2025,
+  "visitorsWan": 57.35
+ },
+ {
+  "museumId": "m106",
+  "name": "安康博物馆",
+  "year": 2019,
+  "visitorsWan": 19.3
+ },
+ {
+  "museumId": "m106",
+  "name": "安康博物馆",
+  "year": 2020,
+  "visitorsWan": 8.6
+ },
+ {
+  "museumId": "m106",
+  "name": "安康博物馆",
+  "year": 2021,
+  "visitorsWan": 11.57
+ },
+ {
+  "museumId": "m106",
+  "name": "安康博物馆",
+  "year": 2022,
+  "visitorsWan": 10.68
+ },
+ {
+  "museumId": "m106",
+  "name": "安康博物馆",
+  "year": 2023,
+  "visitorsWan": 19.28
+ },
+ {
+  "museumId": "m106",
+  "name": "安康博物馆",
+  "year": 2024,
+  "visitorsWan": 22.67
+ },
+ {
+  "museumId": "m106",
+  "name": "安康博物馆",
+  "year": 2025,
+  "visitorsWan": 20.64
+ },
+ {
+  "museumId": "m107",
+  "name": "茂陵博物馆",
+  "year": 2019,
+  "visitorsWan": 58
+ },
+ {
+  "museumId": "m107",
+  "name": "茂陵博物馆",
+  "year": 2020,
+  "visitorsWan": 23.3
+ },
+ {
+  "museumId": "m107",
+  "name": "茂陵博物馆",
+  "year": 2021,
+  "visitorsWan": 21.96
+ },
+ {
+  "museumId": "m107",
+  "name": "茂陵博物馆",
+  "year": 2022,
+  "visitorsWan": 10.57
+ },
+ {
+  "museumId": "m107",
+  "name": "茂陵博物馆",
+  "year": 2023,
+  "visitorsWan": 46.8
+ },
+ {
+  "museumId": "m107",
+  "name": "茂陵博物馆",
+  "year": 2024,
+  "visitorsWan": 52.1
+ },
+ {
+  "museumId": "m107",
+  "name": "茂陵博物馆",
+  "year": 2025,
+  "visitorsWan": 52.29
+ },
+ {
+  "museumId": "m108",
+  "name": "昭陵博物馆",
+  "year": 2019,
+  "visitorsWan": 2.8
+ },
+ {
+  "museumId": "m108",
+  "name": "昭陵博物馆",
+  "year": 2020,
+  "visitorsWan": 1.8
+ },
+ {
+  "museumId": "m108",
+  "name": "昭陵博物馆",
+  "year": 2021,
+  "visitorsWan": 1.8
+ },
+ {
+  "museumId": "m108",
+  "name": "昭陵博物馆",
+  "year": 2022,
+  "visitorsWan": 0.25
+ },
+ {
+  "museumId": "m108",
+  "name": "昭陵博物馆",
+  "year": 2023,
+  "visitorsWan": 3.6
+ },
+ {
+  "museumId": "m108",
+  "name": "昭陵博物馆",
+  "year": 2024,
+  "visitorsWan": 16.28
+ },
+ {
+  "museumId": "m108",
+  "name": "昭陵博物馆",
+  "year": 2025,
+  "visitorsWan": 10.02
+ },
+ {
+  "museumId": "m109",
+  "name": "铜川博物馆（铜川市考古研究所）",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m109",
+  "name": "铜川博物馆（铜川市考古研究所）",
+  "year": 2020,
+  "visitorsWan": 3.5
+ },
+ {
+  "museumId": "m109",
+  "name": "铜川博物馆（铜川市考古研究所）",
+  "year": 2021,
+  "visitorsWan": 10.51
+ },
+ {
+  "museumId": "m109",
+  "name": "铜川博物馆（铜川市考古研究所）",
+  "year": 2022,
+  "visitorsWan": 12.25
+ },
+ {
+  "museumId": "m109",
+  "name": "铜川博物馆（铜川市考古研究所）",
+  "year": 2023,
+  "visitorsWan": 15.3
+ },
+ {
+  "museumId": "m109",
+  "name": "铜川博物馆（铜川市考古研究所）",
+  "year": 2024,
+  "visitorsWan": 16.73
+ },
+ {
+  "museumId": "m109",
+  "name": "铜川博物馆（铜川市考古研究所）",
+  "year": 2025,
+  "visitorsWan": 22.4
+ },
+ {
+  "museumId": "m110",
+  "name": "大明宫遗址博物馆",
+  "year": 2019,
+  "visitorsWan": 97.81
+ },
+ {
+  "museumId": "m110",
+  "name": "大明宫遗址博物馆",
+  "year": 2020,
+  "visitorsWan": 47.99
+ },
+ {
+  "museumId": "m110",
+  "name": "大明宫遗址博物馆",
+  "year": 2021,
+  "visitorsWan": 33.42
+ },
+ {
+  "museumId": "m110",
+  "name": "大明宫遗址博物馆",
+  "year": 2022,
+  "visitorsWan": 13.5
+ },
+ {
+  "museumId": "m110",
+  "name": "大明宫遗址博物馆",
+  "year": 2023,
+  "visitorsWan": 71.88
+ },
+ {
+  "museumId": "m110",
+  "name": "大明宫遗址博物馆",
+  "year": 2024,
+  "visitorsWan": 64.33
+ },
+ {
+  "museumId": "m110",
+  "name": "大明宫遗址博物馆",
+  "year": 2025,
+  "visitorsWan": 44.93
+ },
+ {
+  "museumId": "m111",
+  "name": "交大西迁博物馆",
+  "year": 2019,
+  "visitorsWan": 20
+ },
+ {
+  "museumId": "m111",
+  "name": "交大西迁博物馆",
+  "year": 2020,
+  "visitorsWan": 15
+ },
+ {
+  "museumId": "m111",
+  "name": "交大西迁博物馆",
+  "year": 2021,
+  "visitorsWan": 11.5
+ },
+ {
+  "museumId": "m111",
+  "name": "交大西迁博物馆",
+  "year": 2022,
+  "visitorsWan": 3.4
+ },
+ {
+  "museumId": "m111",
+  "name": "交大西迁博物馆",
+  "year": 2023,
+  "visitorsWan": 205
+ },
+ {
+  "museumId": "m111",
+  "name": "交大西迁博物馆",
+  "year": 2024,
+  "visitorsWan": 20.6
+ },
+ {
+  "museumId": "m111",
+  "name": "交大西迁博物馆",
+  "year": 2025,
+  "visitorsWan": 17.13
+ },
+ {
+  "museumId": "m112",
+  "name": "宝鸡先秦陵园博物馆",
+  "year": 2019,
+  "visitorsWan": 4
+ },
+ {
+  "museumId": "m112",
+  "name": "宝鸡先秦陵园博物馆",
+  "year": 2020,
+  "visitorsWan": 3.5
+ },
+ {
+  "museumId": "m112",
+  "name": "宝鸡先秦陵园博物馆",
+  "year": 2021,
+  "visitorsWan": 3.6
+ },
+ {
+  "museumId": "m112",
+  "name": "宝鸡先秦陵园博物馆",
+  "year": 2022,
+  "visitorsWan": 1.35
+ },
+ {
+  "museumId": "m112",
+  "name": "宝鸡先秦陵园博物馆",
+  "year": 2023,
+  "visitorsWan": 2.67
+ },
+ {
+  "museumId": "m112",
+  "name": "宝鸡先秦陵园博物馆",
+  "year": 2024,
+  "visitorsWan": 4.23
+ },
+ {
+  "museumId": "m112",
+  "name": "宝鸡先秦陵园博物馆",
+  "year": 2025,
+  "visitorsWan": 3.6
+ },
+ {
+  "museumId": "m113",
+  "name": "陇县博物馆",
+  "year": 2019,
+  "visitorsWan": 0.5
+ },
+ {
+  "museumId": "m113",
+  "name": "陇县博物馆",
+  "year": 2020,
+  "visitorsWan": 0.31
+ },
+ {
+  "museumId": "m113",
+  "name": "陇县博物馆",
+  "year": 2021,
+  "visitorsWan": 0.4
+ },
+ {
+  "museumId": "m113",
+  "name": "陇县博物馆",
+  "year": 2022,
+  "visitorsWan": 1
+ },
+ {
+  "museumId": "m113",
+  "name": "陇县博物馆",
+  "year": 2023,
+  "visitorsWan": 2.6
+ },
+ {
+  "museumId": "m113",
+  "name": "陇县博物馆",
+  "year": 2024,
+  "visitorsWan": 3
+ },
+ {
+  "museumId": "m113",
+  "name": "陇县博物馆",
+  "year": 2025,
+  "visitorsWan": 3.42
+ },
+ {
+  "museumId": "m114",
+  "name": "长武县博物馆",
+  "year": 2019,
+  "visitorsWan": 3.3
+ },
+ {
+  "museumId": "m114",
+  "name": "长武县博物馆",
+  "year": 2020,
+  "visitorsWan": 2.8
+ },
+ {
+  "museumId": "m114",
+  "name": "长武县博物馆",
+  "year": 2021,
+  "visitorsWan": 1.5
+ },
+ {
+  "museumId": "m114",
+  "name": "长武县博物馆",
+  "year": 2022,
+  "visitorsWan": 1.63
+ },
+ {
+  "museumId": "m114",
+  "name": "长武县博物馆",
+  "year": 2023,
+  "visitorsWan": 3.12
+ },
+ {
+  "museumId": "m114",
+  "name": "长武县博物馆",
+  "year": 2024,
+  "visitorsWan": 3.2
+ },
+ {
+  "museumId": "m114",
+  "name": "长武县博物馆",
+  "year": 2025,
+  "visitorsWan": 3.52
+ },
+ {
+  "museumId": "m115",
+  "name": "潼关县博物馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m115",
+  "name": "潼关县博物馆",
+  "year": 2020,
+  "visitorsWan": 0.05
+ },
+ {
+  "museumId": "m115",
+  "name": "潼关县博物馆",
+  "year": 2021,
+  "visitorsWan": 9.47
+ },
+ {
+  "museumId": "m115",
+  "name": "潼关县博物馆",
+  "year": 2022,
+  "visitorsWan": 18.5
+ },
+ {
+  "museumId": "m115",
+  "name": "潼关县博物馆",
+  "year": 2023,
+  "visitorsWan": 19
+ },
+ {
+  "museumId": "m115",
+  "name": "潼关县博物馆",
+  "year": 2024,
+  "visitorsWan": 17.8
+ },
+ {
+  "museumId": "m115",
+  "name": "潼关县博物馆",
+  "year": 2025,
+  "visitorsWan": 18.2
+ },
+ {
+  "museumId": "m116",
+  "name": "澄城县博物馆",
+  "year": 2019,
+  "visitorsWan": 12
+ },
+ {
+  "museumId": "m116",
+  "name": "澄城县博物馆",
+  "year": 2020,
+  "visitorsWan": 10
+ },
+ {
+  "museumId": "m116",
+  "name": "澄城县博物馆",
+  "year": 2021,
+  "visitorsWan": 10.13
+ },
+ {
+  "museumId": "m116",
+  "name": "澄城县博物馆",
+  "year": 2022,
+  "visitorsWan": 4.2
+ },
+ {
+  "museumId": "m116",
+  "name": "澄城县博物馆",
+  "year": 2023,
+  "visitorsWan": 8.55
+ },
+ {
+  "museumId": "m116",
+  "name": "澄城县博物馆",
+  "year": 2024,
+  "visitorsWan": 9.85
+ },
+ {
+  "museumId": "m116",
+  "name": "澄城县博物馆",
+  "year": 2025,
+  "visitorsWan": 12.2
+ },
+ {
+  "museumId": "m117",
+  "name": "甘泉县博物馆",
+  "year": 2019,
+  "visitorsWan": 20
+ },
+ {
+  "museumId": "m117",
+  "name": "甘泉县博物馆",
+  "year": 2020,
+  "visitorsWan": 18.46
+ },
+ {
+  "museumId": "m117",
+  "name": "甘泉县博物馆",
+  "year": 2021,
+  "visitorsWan": 18.48
+ },
+ {
+  "museumId": "m117",
+  "name": "甘泉县博物馆",
+  "year": 2022,
+  "visitorsWan": 17.32
+ },
+ {
+  "museumId": "m117",
+  "name": "甘泉县博物馆",
+  "year": 2023,
+  "visitorsWan": 7.65
+ },
+ {
+  "museumId": "m117",
+  "name": "甘泉县博物馆",
+  "year": 2024,
+  "visitorsWan": 7.75
+ },
+ {
+  "museumId": "m117",
+  "name": "甘泉县博物馆",
+  "year": 2025,
+  "visitorsWan": 7.76
+ },
+ {
+  "museumId": "m118",
+  "name": "陕西水利博物馆",
+  "year": 2019,
+  "visitorsWan": 9
+ },
+ {
+  "museumId": "m118",
+  "name": "陕西水利博物馆",
+  "year": 2020,
+  "visitorsWan": 6.53
+ },
+ {
+  "museumId": "m118",
+  "name": "陕西水利博物馆",
+  "year": 2021,
+  "visitorsWan": 6.6
+ },
+ {
+  "museumId": "m118",
+  "name": "陕西水利博物馆",
+  "year": 2022,
+  "visitorsWan": 3.1
+ },
+ {
+  "museumId": "m118",
+  "name": "陕西水利博物馆",
+  "year": 2023,
+  "visitorsWan": 8.9
+ },
+ {
+  "museumId": "m118",
+  "name": "陕西水利博物馆",
+  "year": 2024,
+  "visitorsWan": 9.1
+ },
+ {
+  "museumId": "m118",
+  "name": "陕西水利博物馆",
+  "year": 2025,
+  "visitorsWan": 8.1
+ },
+ {
+  "museumId": "m119",
+  "name": "西安市临潼区博物馆",
+  "year": 2019,
+  "visitorsWan": 33.55
+ },
+ {
+  "museumId": "m119",
+  "name": "西安市临潼区博物馆",
+  "year": 2020,
+  "visitorsWan": 2.92
+ },
+ {
+  "museumId": "m119",
+  "name": "西安市临潼区博物馆",
+  "year": 2021,
+  "visitorsWan": 4.81
+ },
+ {
+  "museumId": "m119",
+  "name": "西安市临潼区博物馆",
+  "year": 2022,
+  "visitorsWan": 2.75
+ },
+ {
+  "museumId": "m119",
+  "name": "西安市临潼区博物馆",
+  "year": 2023,
+  "visitorsWan": 12.63
+ },
+ {
+  "museumId": "m119",
+  "name": "西安市临潼区博物馆",
+  "year": 2024,
+  "visitorsWan": 8.59
+ },
+ {
+  "museumId": "m119",
+  "name": "西安市临潼区博物馆",
+  "year": 2025,
+  "visitorsWan": 14.27
+ },
+ {
+  "museumId": "m120",
+  "name": "甘肃简牍博物馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m120",
+  "name": "甘肃简牍博物馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m120",
+  "name": "甘肃简牍博物馆",
+  "year": 2021,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m120",
+  "name": "甘肃简牍博物馆",
+  "year": 2022,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m120",
+  "name": "甘肃简牍博物馆",
+  "year": 2023,
+  "visitorsWan": 20.9
+ },
+ {
+  "museumId": "m120",
+  "name": "甘肃简牍博物馆",
+  "year": 2024,
+  "visitorsWan": 113.99
+ },
+ {
+  "museumId": "m120",
+  "name": "甘肃简牍博物馆",
+  "year": 2025,
+  "visitorsWan": 81.99
+ },
+ {
+  "museumId": "m121",
+  "name": "武威市博物馆",
+  "year": 2019,
+  "visitorsWan": 24.5
+ },
+ {
+  "museumId": "m121",
+  "name": "武威市博物馆",
+  "year": 2020,
+  "visitorsWan": 10.6
+ },
+ {
+  "museumId": "m121",
+  "name": "武威市博物馆",
+  "year": 2021,
+  "visitorsWan": 15.62
+ },
+ {
+  "museumId": "m121",
+  "name": "武威市博物馆",
+  "year": 2022,
+  "visitorsWan": 12.82
+ },
+ {
+  "museumId": "m121",
+  "name": "武威市博物馆",
+  "year": 2023,
+  "visitorsWan": 58.2
+ },
+ {
+  "museumId": "m121",
+  "name": "武威市博物馆",
+  "year": 2024,
+  "visitorsWan": 113.53
+ },
+ {
+  "museumId": "m121",
+  "name": "武威市博物馆",
+  "year": 2025,
+  "visitorsWan": 124.5
+ },
+ {
+  "museumId": "m122",
+  "name": "嘉峪关长城博物馆",
+  "year": 2019,
+  "visitorsWan": 46.6
+ },
+ {
+  "museumId": "m122",
+  "name": "嘉峪关长城博物馆",
+  "year": 2020,
+  "visitorsWan": 14.29
+ },
+ {
+  "museumId": "m122",
+  "name": "嘉峪关长城博物馆",
+  "year": 2021,
+  "visitorsWan": 20.2
+ },
+ {
+  "museumId": "m122",
+  "name": "嘉峪关长城博物馆",
+  "year": 2022,
+  "visitorsWan": 6.75
+ },
+ {
+  "museumId": "m122",
+  "name": "嘉峪关长城博物馆",
+  "year": 2023,
+  "visitorsWan": 40.01
+ },
+ {
+  "museumId": "m122",
+  "name": "嘉峪关长城博物馆",
+  "year": 2024,
+  "visitorsWan": 30.77
+ },
+ {
+  "museumId": "m122",
+  "name": "嘉峪关长城博物馆",
+  "year": 2025,
+  "visitorsWan": 37.1
+ },
+ {
+  "museumId": "m123",
+  "name": "张掖市博物馆",
+  "year": 2019,
+  "visitorsWan": 7.7
+ },
+ {
+  "museumId": "m123",
+  "name": "张掖市博物馆",
+  "year": 2020,
+  "visitorsWan": 6.04
+ },
+ {
+  "museumId": "m123",
+  "name": "张掖市博物馆",
+  "year": 2021,
+  "visitorsWan": 6.88
+ },
+ {
+  "museumId": "m123",
+  "name": "张掖市博物馆",
+  "year": 2022,
+  "visitorsWan": 9.94
+ },
+ {
+  "museumId": "m123",
+  "name": "张掖市博物馆",
+  "year": 2023,
+  "visitorsWan": 3.5
+ },
+ {
+  "museumId": "m123",
+  "name": "张掖市博物馆",
+  "year": 2024,
+  "visitorsWan": 25.13
+ },
+ {
+  "museumId": "m123",
+  "name": "张掖市博物馆",
+  "year": 2025,
+  "visitorsWan": 35.1
+ },
+ {
+  "museumId": "m124",
+  "name": "甘谷县博物馆",
+  "year": 2019,
+  "visitorsWan": 5.2
+ },
+ {
+  "museumId": "m124",
+  "name": "甘谷县博物馆",
+  "year": 2020,
+  "visitorsWan": 5.1
+ },
+ {
+  "museumId": "m124",
+  "name": "甘谷县博物馆",
+  "year": 2021,
+  "visitorsWan": 5.02
+ },
+ {
+  "museumId": "m124",
+  "name": "甘谷县博物馆",
+  "year": 2022,
+  "visitorsWan": 5
+ },
+ {
+  "museumId": "m124",
+  "name": "甘谷县博物馆",
+  "year": 2023,
+  "visitorsWan": 8.01
+ },
+ {
+  "museumId": "m124",
+  "name": "甘谷县博物馆",
+  "year": 2024,
+  "visitorsWan": 10.04
+ },
+ {
+  "museumId": "m124",
+  "name": "甘谷县博物馆",
+  "year": 2025,
+  "visitorsWan": 10.09
+ },
+ {
+  "museumId": "m125",
+  "name": "内蒙古自然博物馆",
+  "year": 2019,
+  "visitorsWan": 77
+ },
+ {
+  "museumId": "m125",
+  "name": "内蒙古自然博物馆",
+  "year": 2020,
+  "visitorsWan": 30
+ },
+ {
+  "museumId": "m125",
+  "name": "内蒙古自然博物馆",
+  "year": 2021,
+  "visitorsWan": 77.61
+ },
+ {
+  "museumId": "m125",
+  "name": "内蒙古自然博物馆",
+  "year": 2022,
+  "visitorsWan": 26.79
+ },
+ {
+  "museumId": "m125",
+  "name": "内蒙古自然博物馆",
+  "year": 2023,
+  "visitorsWan": 87.47
+ },
+ {
+  "museumId": "m125",
+  "name": "内蒙古自然博物馆",
+  "year": 2024,
+  "visitorsWan": 97.69
+ },
+ {
+  "museumId": "m125",
+  "name": "内蒙古自然博物馆",
+  "year": 2025,
+  "visitorsWan": 86.89
+ },
+ {
+  "museumId": "m126",
+  "name": "呼伦贝尔博物院",
+  "year": 2019,
+  "visitorsWan": 11
+ },
+ {
+  "museumId": "m126",
+  "name": "呼伦贝尔博物院",
+  "year": 2020,
+  "visitorsWan": 4.12
+ },
+ {
+  "museumId": "m126",
+  "name": "呼伦贝尔博物院",
+  "year": 2021,
+  "visitorsWan": 6.89
+ },
+ {
+  "museumId": "m126",
+  "name": "呼伦贝尔博物院",
+  "year": 2022,
+  "visitorsWan": 15.92
+ },
+ {
+  "museumId": "m126",
+  "name": "呼伦贝尔博物院",
+  "year": 2023,
+  "visitorsWan": 51.68
+ },
+ {
+  "museumId": "m126",
+  "name": "呼伦贝尔博物院",
+  "year": 2024,
+  "visitorsWan": 62.09
+ },
+ {
+  "museumId": "m126",
+  "name": "呼伦贝尔博物院",
+  "year": 2025,
+  "visitorsWan": 94.79
+ },
+ {
+  "museumId": "m127",
+  "name": "赤峰博物院",
+  "year": 2019,
+  "visitorsWan": 60
+ },
+ {
+  "museumId": "m127",
+  "name": "赤峰博物院",
+  "year": 2020,
+  "visitorsWan": 3.17
+ },
+ {
+  "museumId": "m127",
+  "name": "赤峰博物院",
+  "year": 2021,
+  "visitorsWan": 5.68
+ },
+ {
+  "museumId": "m127",
+  "name": "赤峰博物院",
+  "year": 2022,
+  "visitorsWan": 4.5
+ },
+ {
+  "museumId": "m127",
+  "name": "赤峰博物院",
+  "year": 2023,
+  "visitorsWan": 102
+ },
+ {
+  "museumId": "m127",
+  "name": "赤峰博物院",
+  "year": 2024,
+  "visitorsWan": 112.02
+ },
+ {
+  "museumId": "m127",
+  "name": "赤峰博物院",
+  "year": 2025,
+  "visitorsWan": 84.59
+ },
+ {
+  "museumId": "m128",
+  "name": "敕勒川博物馆",
+  "year": 2019,
+  "visitorsWan": 30
+ },
+ {
+  "museumId": "m128",
+  "name": "敕勒川博物馆",
+  "year": 2020,
+  "visitorsWan": 22
+ },
+ {
+  "museumId": "m128",
+  "name": "敕勒川博物馆",
+  "year": 2021,
+  "visitorsWan": 8.65
+ },
+ {
+  "museumId": "m128",
+  "name": "敕勒川博物馆",
+  "year": 2022,
+  "visitorsWan": 3.79
+ },
+ {
+  "museumId": "m128",
+  "name": "敕勒川博物馆",
+  "year": 2023,
+  "visitorsWan": 45.3
+ },
+ {
+  "museumId": "m128",
+  "name": "敕勒川博物馆",
+  "year": 2024,
+  "visitorsWan": 25.36
+ },
+ {
+  "museumId": "m128",
+  "name": "敕勒川博物馆",
+  "year": 2025,
+  "visitorsWan": 31.98
+ },
+ {
+  "museumId": "m129",
+  "name": "扎兰屯博物馆",
+  "year": 2019,
+  "visitorsWan": 27
+ },
+ {
+  "museumId": "m129",
+  "name": "扎兰屯博物馆",
+  "year": 2020,
+  "visitorsWan": 14.7
+ },
+ {
+  "museumId": "m129",
+  "name": "扎兰屯博物馆",
+  "year": 2021,
+  "visitorsWan": 16
+ },
+ {
+  "museumId": "m129",
+  "name": "扎兰屯博物馆",
+  "year": 2022,
+  "visitorsWan": 4.2
+ },
+ {
+  "museumId": "m129",
+  "name": "扎兰屯博物馆",
+  "year": 2023,
+  "visitorsWan": 12.6
+ },
+ {
+  "museumId": "m129",
+  "name": "扎兰屯博物馆",
+  "year": 2024,
+  "visitorsWan": 15.74
+ },
+ {
+  "museumId": "m129",
+  "name": "扎兰屯博物馆",
+  "year": 2025,
+  "visitorsWan": 13.48
+ },
+ {
+  "museumId": "m130",
+  "name": "银川世界岩画馆",
+  "year": 2019,
+  "visitorsWan": 6.3
+ },
+ {
+  "museumId": "m130",
+  "name": "银川世界岩画馆",
+  "year": 2020,
+  "visitorsWan": 6.37
+ },
+ {
+  "museumId": "m130",
+  "name": "银川世界岩画馆",
+  "year": 2021,
+  "visitorsWan": 31.93
+ },
+ {
+  "museumId": "m130",
+  "name": "银川世界岩画馆",
+  "year": 2022,
+  "visitorsWan": 20.37
+ },
+ {
+  "museumId": "m130",
+  "name": "银川世界岩画馆",
+  "year": 2023,
+  "visitorsWan": 58.29
+ },
+ {
+  "museumId": "m130",
+  "name": "银川世界岩画馆",
+  "year": 2024,
+  "visitorsWan": 89.5
+ },
+ {
+  "museumId": "m130",
+  "name": "银川世界岩画馆",
+  "year": 2025,
+  "visitorsWan": 89.88
+ },
+ {
+  "museumId": "m131",
+  "name": "宁夏回族自治区地质博物馆",
+  "year": 2019,
+  "visitorsWan": 7.8
+ },
+ {
+  "museumId": "m131",
+  "name": "宁夏回族自治区地质博物馆",
+  "year": 2020,
+  "visitorsWan": 1.57
+ },
+ {
+  "museumId": "m131",
+  "name": "宁夏回族自治区地质博物馆",
+  "year": 2021,
+  "visitorsWan": 8.23
+ },
+ {
+  "museumId": "m131",
+  "name": "宁夏回族自治区地质博物馆",
+  "year": 2022,
+  "visitorsWan": 10.29
+ },
+ {
+  "museumId": "m131",
+  "name": "宁夏回族自治区地质博物馆",
+  "year": 2023,
+  "visitorsWan": 10.12
+ },
+ {
+  "museumId": "m131",
+  "name": "宁夏回族自治区地质博物馆",
+  "year": 2024,
+  "visitorsWan": 11.14
+ },
+ {
+  "museumId": "m131",
+  "name": "宁夏回族自治区地质博物馆",
+  "year": 2025,
+  "visitorsWan": 10.01
+ },
+ {
+  "museumId": "m132",
+  "name": "中卫市博物馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m132",
+  "name": "中卫市博物馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m132",
+  "name": "中卫市博物馆",
+  "year": 2021,
+  "visitorsWan": 1.5
+ },
+ {
+  "museumId": "m132",
+  "name": "中卫市博物馆",
+  "year": 2022,
+  "visitorsWan": 5
+ },
+ {
+  "museumId": "m132",
+  "name": "中卫市博物馆",
+  "year": 2023,
+  "visitorsWan": 6.68
+ },
+ {
+  "museumId": "m132",
+  "name": "中卫市博物馆",
+  "year": 2024,
+  "visitorsWan": 9.04
+ },
+ {
+  "museumId": "m132",
+  "name": "中卫市博物馆",
+  "year": 2025,
+  "visitorsWan": 10.8
+ },
+ {
+  "museumId": "m133",
+  "name": "吴忠市博物馆",
+  "year": 2019,
+  "visitorsWan": 5.46
+ },
+ {
+  "museumId": "m133",
+  "name": "吴忠市博物馆",
+  "year": 2020,
+  "visitorsWan": 2.33
+ },
+ {
+  "museumId": "m133",
+  "name": "吴忠市博物馆",
+  "year": 2021,
+  "visitorsWan": 2.71
+ },
+ {
+  "museumId": "m133",
+  "name": "吴忠市博物馆",
+  "year": 2022,
+  "visitorsWan": 2.29
+ },
+ {
+  "museumId": "m133",
+  "name": "吴忠市博物馆",
+  "year": 2023,
+  "visitorsWan": 8.31
+ },
+ {
+  "museumId": "m133",
+  "name": "吴忠市博物馆",
+  "year": 2024,
+  "visitorsWan": 12.26
+ },
+ {
+  "museumId": "m133",
+  "name": "吴忠市博物馆",
+  "year": 2025,
+  "visitorsWan": 10.07
+ },
+ {
+  "museumId": "m134",
+  "name": "西吉博物馆",
+  "year": 2019,
+  "visitorsWan": 3.6
+ },
+ {
+  "museumId": "m134",
+  "name": "西吉博物馆",
+  "year": 2020,
+  "visitorsWan": 0.15
+ },
+ {
+  "museumId": "m134",
+  "name": "西吉博物馆",
+  "year": 2021,
+  "visitorsWan": 0.65
+ },
+ {
+  "museumId": "m134",
+  "name": "西吉博物馆",
+  "year": 2022,
+  "visitorsWan": 2.31
+ },
+ {
+  "museumId": "m134",
+  "name": "西吉博物馆",
+  "year": 2023,
+  "visitorsWan": 11.25
+ },
+ {
+  "museumId": "m134",
+  "name": "西吉博物馆",
+  "year": 2024,
+  "visitorsWan": 11.41
+ },
+ {
+  "museumId": "m134",
+  "name": "西吉博物馆",
+  "year": 2025,
+  "visitorsWan": 12.96
+ },
+ {
+  "museumId": "m135",
+  "name": "青海藏医药文化博物馆",
+  "year": 2019,
+  "visitorsWan": 61
+ },
+ {
+  "museumId": "m135",
+  "name": "青海藏医药文化博物馆",
+  "year": 2020,
+  "visitorsWan": 21.68
+ },
+ {
+  "museumId": "m135",
+  "name": "青海藏医药文化博物馆",
+  "year": 2021,
+  "visitorsWan": 21.69
+ },
+ {
+  "museumId": "m135",
+  "name": "青海藏医药文化博物馆",
+  "year": 2022,
+  "visitorsWan": 4.46
+ },
+ {
+  "museumId": "m135",
+  "name": "青海藏医药文化博物馆",
+  "year": 2023,
+  "visitorsWan": 71.94
+ },
+ {
+  "museumId": "m135",
+  "name": "青海藏医药文化博物馆",
+  "year": 2024,
+  "visitorsWan": 84.71
+ },
+ {
+  "museumId": "m135",
+  "name": "青海藏医药文化博物馆",
+  "year": 2025,
+  "visitorsWan": 111.19
+ },
+ {
+  "museumId": "m136",
+  "name": "西宁市湟中区博物馆",
+  "year": 2019,
+  "visitorsWan": 24
+ },
+ {
+  "museumId": "m136",
+  "name": "西宁市湟中区博物馆",
+  "year": 2020,
+  "visitorsWan": 2.77
+ },
+ {
+  "museumId": "m136",
+  "name": "西宁市湟中区博物馆",
+  "year": 2021,
+  "visitorsWan": 4.61
+ },
+ {
+  "museumId": "m136",
+  "name": "西宁市湟中区博物馆",
+  "year": 2022,
+  "visitorsWan": 1.68
+ },
+ {
+  "museumId": "m136",
+  "name": "西宁市湟中区博物馆",
+  "year": 2023,
+  "visitorsWan": 1.8
+ },
+ {
+  "museumId": "m136",
+  "name": "西宁市湟中区博物馆",
+  "year": 2024,
+  "visitorsWan": 0.68
+ },
+ {
+  "museumId": "m136",
+  "name": "西宁市湟中区博物馆",
+  "year": 2025,
+  "visitorsWan": 10.32
+ },
+ {
+  "museumId": "m137",
+  "name": "青海省自然资源博物馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m137",
+  "name": "青海省自然资源博物馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m137",
+  "name": "青海省自然资源博物馆",
+  "year": 2021,
+  "visitorsWan": 3.85
+ },
+ {
+  "museumId": "m137",
+  "name": "青海省自然资源博物馆",
+  "year": 2022,
+  "visitorsWan": 1.22
+ },
+ {
+  "museumId": "m137",
+  "name": "青海省自然资源博物馆",
+  "year": 2023,
+  "visitorsWan": 5.47
+ },
+ {
+  "museumId": "m137",
+  "name": "青海省自然资源博物馆",
+  "year": 2024,
+  "visitorsWan": 7.21
+ },
+ {
+  "museumId": "m137",
+  "name": "青海省自然资源博物馆",
+  "year": 2025,
+  "visitorsWan": 10.69
+ },
+ {
+  "museumId": "m138",
+  "name": "海南藏族自治州民族博物馆",
+  "year": 2019,
+  "visitorsWan": 1.8
+ },
+ {
+  "museumId": "m138",
+  "name": "海南藏族自治州民族博物馆",
+  "year": 2020,
+  "visitorsWan": 1.28
+ },
+ {
+  "museumId": "m138",
+  "name": "海南藏族自治州民族博物馆",
+  "year": 2021,
+  "visitorsWan": 2.29
+ },
+ {
+  "museumId": "m138",
+  "name": "海南藏族自治州民族博物馆",
+  "year": 2022,
+  "visitorsWan": 2.34
+ },
+ {
+  "museumId": "m138",
+  "name": "海南藏族自治州民族博物馆",
+  "year": 2023,
+  "visitorsWan": 1.8
+ },
+ {
+  "museumId": "m138",
+  "name": "海南藏族自治州民族博物馆",
+  "year": 2024,
+  "visitorsWan": 1.29
+ },
+ {
+  "museumId": "m138",
+  "name": "海南藏族自治州民族博物馆",
+  "year": 2025,
+  "visitorsWan": 1.95
+ },
+ {
+  "museumId": "m139",
+  "name": "互助土族自治县博物馆",
+  "year": 2019,
+  "visitorsWan": 6.4
+ },
+ {
+  "museumId": "m139",
+  "name": "互助土族自治县博物馆",
+  "year": 2020,
+  "visitorsWan": 1.52
+ },
+ {
+  "museumId": "m139",
+  "name": "互助土族自治县博物馆",
+  "year": 2021,
+  "visitorsWan": 0.65
+ },
+ {
+  "museumId": "m139",
+  "name": "互助土族自治县博物馆",
+  "year": 2022,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m139",
+  "name": "互助土族自治县博物馆",
+  "year": 2023,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m139",
+  "name": "互助土族自治县博物馆",
+  "year": 2024,
+  "visitorsWan": 0.89
+ },
+ {
+  "museumId": "m139",
+  "name": "互助土族自治县博物馆",
+  "year": 2025,
+  "visitorsWan": 0.75
+ },
+ {
+  "museumId": "m140",
+  "name": "中国煤炭博物馆",
+  "year": 2019,
+  "visitorsWan": 72
+ },
+ {
+  "museumId": "m140",
+  "name": "中国煤炭博物馆",
+  "year": 2020,
+  "visitorsWan": 5.54
+ },
+ {
+  "museumId": "m140",
+  "name": "中国煤炭博物馆",
+  "year": 2021,
+  "visitorsWan": 16.25
+ },
+ {
+  "museumId": "m140",
+  "name": "中国煤炭博物馆",
+  "year": 2022,
+  "visitorsWan": 8
+ },
+ {
+  "museumId": "m140",
+  "name": "中国煤炭博物馆",
+  "year": 2023,
+  "visitorsWan": 13.87
+ },
+ {
+  "museumId": "m140",
+  "name": "中国煤炭博物馆",
+  "year": 2024,
+  "visitorsWan": 17.06
+ },
+ {
+  "museumId": "m140",
+  "name": "中国煤炭博物馆",
+  "year": 2025,
+  "visitorsWan": 17
+ },
+ {
+  "museumId": "m141",
+  "name": "山西自然博物馆（山西地质博物馆）",
+  "year": 2019,
+  "visitorsWan": 57
+ },
+ {
+  "museumId": "m141",
+  "name": "山西自然博物馆（山西地质博物馆）",
+  "year": 2020,
+  "visitorsWan": 36.92
+ },
+ {
+  "museumId": "m141",
+  "name": "山西自然博物馆（山西地质博物馆）",
+  "year": 2021,
+  "visitorsWan": 67.31
+ },
+ {
+  "museumId": "m141",
+  "name": "山西自然博物馆（山西地质博物馆）",
+  "year": 2022,
+  "visitorsWan": 52.28
+ },
+ {
+  "museumId": "m141",
+  "name": "山西自然博物馆（山西地质博物馆）",
+  "year": 2023,
+  "visitorsWan": 40.57
+ },
+ {
+  "museumId": "m141",
+  "name": "山西自然博物馆（山西地质博物馆）",
+  "year": 2024,
+  "visitorsWan": 100.03
+ },
+ {
+  "museumId": "m141",
+  "name": "山西自然博物馆（山西地质博物馆）",
+  "year": 2025,
+  "visitorsWan": 112.02
+ },
+ {
+  "museumId": "m142",
+  "name": "运城博物馆",
+  "year": 2019,
+  "visitorsWan": 36.17
+ },
+ {
+  "museumId": "m142",
+  "name": "运城博物馆",
+  "year": 2020,
+  "visitorsWan": 6.71
+ },
+ {
+  "museumId": "m142",
+  "name": "运城博物馆",
+  "year": 2021,
+  "visitorsWan": 8.62
+ },
+ {
+  "museumId": "m142",
+  "name": "运城博物馆",
+  "year": 2022,
+  "visitorsWan": 7.51
+ },
+ {
+  "museumId": "m142",
+  "name": "运城博物馆",
+  "year": 2023,
+  "visitorsWan": 82.41
+ },
+ {
+  "museumId": "m142",
+  "name": "运城博物馆",
+  "year": 2024,
+  "visitorsWan": 101.48
+ },
+ {
+  "museumId": "m142",
+  "name": "运城博物馆",
+  "year": 2025,
+  "visitorsWan": 87.62
+ },
+ {
+  "museumId": "m143",
+  "name": "晋中市博物馆",
+  "year": 2019,
+  "visitorsWan": 12.07
+ },
+ {
+  "museumId": "m143",
+  "name": "晋中市博物馆",
+  "year": 2020,
+  "visitorsWan": 5.95
+ },
+ {
+  "museumId": "m143",
+  "name": "晋中市博物馆",
+  "year": 2021,
+  "visitorsWan": 8.54
+ },
+ {
+  "museumId": "m143",
+  "name": "晋中市博物馆",
+  "year": 2022,
+  "visitorsWan": 3.14
+ },
+ {
+  "museumId": "m143",
+  "name": "晋中市博物馆",
+  "year": 2023,
+  "visitorsWan": 16.17
+ },
+ {
+  "museumId": "m143",
+  "name": "晋中市博物馆",
+  "year": 2024,
+  "visitorsWan": 18.62
+ },
+ {
+  "museumId": "m143",
+  "name": "晋中市博物馆",
+  "year": 2025,
+  "visitorsWan": 20.24
+ },
+ {
+  "museumId": "m144",
+  "name": "平遥县博物馆",
+  "year": 2019,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m144",
+  "name": "平遥县博物馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m144",
+  "name": "平遥县博物馆",
+  "year": 2021,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m144",
+  "name": "平遥县博物馆",
+  "year": 2022,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m144",
+  "name": "平遥县博物馆",
+  "year": 2023,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m144",
+  "name": "平遥县博物馆",
+  "year": 2024,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m144",
+  "name": "平遥县博物馆",
+  "year": 2025,
+  "visitorsWan": 6.93
+ },
+ {
+  "museumId": "m145",
+  "name": "四川大学博物馆",
+  "year": 2019,
+  "visitorsWan": 3
+ },
+ {
+  "museumId": "m145",
+  "name": "四川大学博物馆",
+  "year": 2020,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m145",
+  "name": "四川大学博物馆",
+  "year": 2021,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m145",
+  "name": "四川大学博物馆",
+  "year": 2022,
+  "visitorsWan": null
+ },
+ {
+  "museumId": "m145",
+  "name": "四川大学博物馆",
+  "year": 2023,
+  "visitorsWan": 19.5
+ },
+ {
+  "museumId": "m145",
+  "name": "四川大学博物馆",
+  "year": 2024,
+  "visitorsWan": 61.15
+ },
+ {
+  "museumId": "m145",
+  "name": "四川大学博物馆",
+  "year": 2025,
+  "visitorsWan": 61.44
+ },
+ {
+  "museumId": "m146",
+  "name": "自贡恐龙博物馆",
+  "year": 2019,
+  "visitorsWan": 101
+ },
+ {
+  "museumId": "m146",
+  "name": "自贡恐龙博物馆",
+  "year": 2020,
+  "visitorsWan": 48.99
+ },
+ {
+  "museumId": "m146",
+  "name": "自贡恐龙博物馆",
+  "year": 2021,
+  "visitorsWan": 74.8
+ },
+ {
+  "museumId": "m146",
+  "name": "自贡恐龙博物馆",
+  "year": 2022,
+  "visitorsWan": 49.24
+ },
+ {
+  "museumId": "m146",
+  "name": "自贡恐龙博物馆",
+  "year": 2023,
+  "visitorsWan": 145.65
+ },
+ {
+  "museumId": "m146",
+  "name": "自贡恐龙博物馆",
+  "year": 2024,
+  "visitorsWan": 160.05
+ },
+ {
+  "museumId": "m146",
+  "name": "自贡恐龙博物馆",
+  "year": 2025,
+  "visitorsWan": 105.32
+ },
+ {
+  "museumId": "m147",
+  "name": "绵阳市博物馆",
+  "year": 2019,
+  "visitorsWan": 30
+ },
+ {
+  "museumId": "m147",
+  "name": "绵阳市博物馆",
+  "year": 2020,
+  "visitorsWan": 15.55
+ },
+ {
+  "museumId": "m147",
+  "name": "绵阳市博物馆",
+  "year": 2021,
+  "visitorsWan": 22.09
+ },
+ {
+  "museumId": "m147",
+  "name": "绵阳市博物馆",
+  "year": 2022,
+  "visitorsWan": 7.55
+ },
+ {
+  "museumId": "m147",
+  "name": "绵阳市博物馆",
+  "year": 2023,
+  "visitorsWan": 18.3
+ },
+ {
+  "museumId": "m147",
+  "name": "绵阳市博物馆",
+  "year": 2024,
+  "visitorsWan": 34.96
+ },
+ {
+  "museumId": "m147",
+  "name": "绵阳市博物馆",
+  "year": 2025,
+  "visitorsWan": 35.45
+ },
+ {
+  "museumId": "m148",
+  "name": "达州市博物馆",
+  "year": 2019,
+  "visitorsWan": 30
+ },
+ {
+  "museumId": "m148",
+  "name": "达州市博物馆",
+  "year": 2020,
+  "visitorsWan": 31.57
+ },
+ {
+  "museumId": "m148",
+  "name": "达州市博物馆",
+  "year": 2021,
+  "visitorsWan": 24.52
+ },
+ {
+  "museumId": "m148",
+  "name": "达州市博物馆",
+  "year": 2022,
+  "visitorsWan": 14.21
+ },
+ {
+  "museumId": "m148",
+  "name": "达州市博物馆",
+  "year": 2023,
+  "visitorsWan": 24.46
+ },
+ {
+  "museumId": "m148",
+  "name": "达州市博物馆",
+  "year": 2024,
+  "visitorsWan": 24.75
+ },
+ {
+  "museumId": "m148",
+  "name": "达州市博物馆",
+  "year": 2025,
+  "visitorsWan": 27.81
+ },
+ {
+  "museumId": "m149",
+  "name": "崇州市博物馆",
+  "year": 2019,
+  "visitorsWan": 2
+ },
+ {
+  "museumId": "m149",
+  "name": "崇州市博物馆",
+  "year": 2020,
+  "visitorsWan": 0.75
+ },
+ {
+  "museumId": "m149",
+  "name": "崇州市博物馆",
+  "year": 2021,
+  "visitorsWan": 1.13
+ },
+ {
+  "museumId": "m149",
+  "name": "崇州市博物馆",
+  "year": 2022,
+  "visitorsWan": 0.75
+ },
+ {
+  "museumId": "m149",
+  "name": "崇州市博物馆",
+  "year": 2023,
+  "visitorsWan": 37.39
+ },
+ {
+  "museumId": "m149",
+  "name": "崇州市博物馆",
+  "year": 2024,
+  "visitorsWan": 79.83
+ },
+ {
+  "museumId": "m149",
+  "name": "崇州市博物馆",
+  "year": 2025,
+  "visitorsWan": 99.86
+ }
+]

@@ -1,8 +1,8 @@
 # 黄河流域博物馆参观参考平台 · 平台说明
 
-**版本**：v1.0（2026-12-13）  
-**数据源**：根目录 `完整数据.xlsx`（只读）  
-**数据表**：`45家馆核查表` 第 4–48 行；`来源表` 1620 条；`数据字典` 50 条
+**版本**：v1.1（2026-12-19）  
+**数据源**：原 45 家数据基线 `data/base45/` + `source/museums104.xlsx`（《黄河流域104家博物馆数据》，只读副本）  
+**数据表**：原 45 家 + `104家馆核查表` 第 4–107 行，共 149 家；`来源表` 4533 条；`数据字典` 50 条
 
 ---
 
@@ -34,12 +34,14 @@ python -m http.server 8000
 | `styles.css` | 墨绿/米白视觉、响应式、表格与图表样式 |
 | `app.js` | 路由、五个页面、SVG 图表、筛选与交互 |
 | `data/bundle.js` | 离线数据包：`PLATFORM_DATA` + `PROVINCES_GEOJSON` |
-| `data/museums.json` | 45 家馆主数据（含 zones/rules 开放规则） |
-| `data/panel.json` | 45 × 2019—2025 = 315 条参观量面板 |
-| `data/sources.json` | 1620 条逐单元格来源 |
+| `data/museums.json` | 149 家馆主数据（含 zones/rules 开放规则） |
+| `data/panel.json` | 149 × 2019—2025 = 1043 条参观量面板 |
+| `data/sources.json` | 4533 条逐单元格来源 |
 | `data/field_dictionary.json` | 50 条字段说明 |
 | `data/meta.json` | 版本、覆盖、口径、边界 |
 | `data/provinces.geojson` | 九省边界（本地打包，离线可用） |
+| `tools/build_data.py` | 合并原 45 家与新增 104 家的构建脚本 |
+| `tools/parse_open_rules.py` | 新增馆开放原文转日历规则（保守解析） |
 | `tools/validate_data.py` | 数据校验脚本 |
 | `progress.json` | 开发步骤与 A1—A10 验收状态 |
 | `AI协作记录.md` | 提示词、AI 输出、人工修改与核验记录 |

@@ -191,7 +191,7 @@ h1,h2,h3{text-wrap:balance}
   border-radius:3px; transform:rotate(1.5deg);
   box-shadow:inset 0 0 0 1px rgba(251,243,226,.5), inset 0 0 0 3px rgba(251,243,226,.14), 0 12px 28px -8px rgba(0,0,0,.55);
 }
-.hero-scroll{position:absolute; left:50%; bottom:92px; z-index:4; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:9px; font-size:10.5px; letter-spacing:.34em; color:rgba(240,228,204,.5); pointer-events:none}
+.hero-scroll{position:absolute; left:50%; bottom:92px; z-index:4; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:9px; font-size:14px; letter-spacing:.34em; color:rgba(240,228,204,.5); pointer-events:none}
 .hero-scroll i{position:relative; display:block; width:1px; height:40px; overflow:hidden; background:rgba(240,217,164,.22)}
 .hero-scroll i::after{content:""; position:absolute; left:0; top:-100%; width:100%; height:100%; background:linear-gradient(180deg, transparent, #f6e3b6); animation:scrollDrop 2.4s var(--ease) infinite}
 
@@ -445,8 +445,11 @@ h1,h2,h3{text-wrap:balance}
 .map-svg .province.selected-province{stroke:#f7e4b8; stroke-width:2.2; filter:brightness(1.35)}
 .map-svg .province-label{font-family:var(--serif); font-weight:700; font-size:14px; letter-spacing:.1em; fill:#f0e2c2; opacity:.92; paint-order:stroke; stroke:#081d18; stroke-width:3.6px; stroke-linejoin:round; pointer-events:none}
 .map-svg .point{stroke:rgba(6,22,18,.92); stroke-width:1.4; cursor:pointer; transform-box:fill-box; transform-origin:center; animation:pointBreath 4.4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -0.37s); transition:transform .25s var(--ease), stroke-width .2s, filter .25s}
-.map-svg .point:hover{transform:scale(1.55); stroke:#fff7e4; stroke-width:2; animation:none; filter:drop-shadow(0 0 9px rgba(255,214,140,.95))}
+.map-svg .point:hover{transform:scale(1.3); stroke:#fff7e4; stroke-width:2; animation:none; filter:drop-shadow(0 0 9px rgba(255,214,140,.95))}
 .map-svg .point-glow{pointer-events:none; animation:pointGlow 4.4s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -0.37s)}
+.map-svg .point-tether{fill:none; stroke:rgba(231,203,142,.45); stroke-width:1.1; vector-effect:non-scaling-stroke; pointer-events:none}
+.map-svg .point-anchor{fill:none; stroke:rgba(231,203,142,.7); stroke-width:1.1; vector-effect:non-scaling-stroke; pointer-events:none}
+.map-svg .point-hit{fill:transparent; pointer-events:all; cursor:pointer}
 .p-loose{fill:var(--loose-b)}
 .p-mid{fill:var(--mid-b)}
 .p-tight{fill:var(--tight-b)}

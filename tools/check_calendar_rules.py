@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Check the calendar rules for all 45 museums / 12 months.
+"""Check the calendar rules for all museums / 12 months.
 Run: python -I project/tools/check_calendar_rules.py
 """
 import json
@@ -78,8 +78,8 @@ def main():
     if sorted(provinces) != sorted(expected_provinces):
         errors.append("省区集合不符: %s" % sorted(provinces))
     for p in expected_provinces:
-        if len(provinces.get(p, [])) != 5:
-            errors.append("%s 不是 5 家: %d" % (p, len(provinces.get(p, []))))
+        if not provinces.get(p):
+            errors.append("%s 没有博物馆" % p)
 
     # every museum / every month must resolve to a rule for every zone
     for m in DATA:
@@ -147,8 +147,8 @@ def main():
         for e in errors[:60]:
             print("  -", e)
         return 1
-    print("PASS: 45 馆 × 12 月规则检查通过；%d 个抽样规则断言通过" % len(checks))
-    print("  9 省各 5 家；时间段、闭馆星期、月份枚举、每月每馆区规则齐全")
+    print("PASS: %d 馆 × 12 月规则检查通过；%d 个抽样规则断言通过" % (len(DATA), len(checks)))
+    print("  9 省区；时间段、闭馆星期、月份枚举、每月每馆区规则齐全")
     return 0
 
 

@@ -1,1 +1,88 @@
-{"version":"v1.0","dataFile":"完整数据.xlsx","dataSheet":"45家馆核查表","dataCutoff":"2026-12-13","museumCount":45,"provinceCount":9,"panelRows":315,"sourceRows":1620,"fieldCount":50,"capacity":{"numeric":32,"text":11,"empty":2},"tiers":{"宽松":18,"适中":8,"偏挤":6,"未公示":13},"freeCount":37,"paidCount":8,"posterYearNote":"海报 PDF 正文 2019—2026/8 年、副标题 2019—2023；平台实际按 2019—2025/7 年展示，2026 为规划年份，不编数。","boundaries":["年度参观量 + 承载量的相对比较，不是实时客流","13 家无数字承载量的馆不排名、不插值","2020 年珍贵文物空值不是 0","不做月/日/时段推荐","不采集个人信息，不做用户画像","区域经济不进入排名"]}
+{
+ "version": "v1.1",
+ "dataFile": "45家馆核查表 + 黄河流域104家博物馆数据（104家馆核查表）",
+ "dataSheet": "45家馆核查表；104家馆核查表第4–107行",
+ "dataCutoff": "2026-12-16（新增104家）/ 2026-12-13（原45家）",
+ "museumCount": 149,
+ "provinceCount": 9,
+ "panelRows": 1043,
+ "sourceRows": 4533,
+ "fieldCount": 50,
+ "capacity": {
+  "numeric": 89,
+  "text": 11,
+  "empty": 49
+ },
+ "tiers": {
+  "宽松": 39,
+  "适中": 23,
+  "偏挤": 13,
+  "未公示": 74
+ },
+ "rankableCount": 75,
+ "notRankableCount": 74,
+ "freeCount": 126,
+ "paidCount": 23,
+ "parseCounts": {
+  "完全解析": 56,
+  "部分解析": 79,
+  "未解析": 14
+ },
+ "provinceCounts": {
+  "青海": 10,
+  "四川": 10,
+  "甘肃": 10,
+  "宁夏": 10,
+  "内蒙古": 10,
+  "陕西": 30,
+  "山西": 10,
+  "河南": 29,
+  "山东": 30
+ },
+ "nameDiffCount": 12,
+ "visitorsMissingByYear": {
+  "2019": 9,
+  "2020": 8,
+  "2021": 5,
+  "2022": 6,
+  "2023": 2,
+  "2024": 1,
+  "2025": 0
+ },
+ "preciousMissingCount": 13,
+ "saturationMissingCount": 74,
+ "batches": [
+  {
+   "name": "原45家",
+   "count": 45,
+   "cutoff": "2026-12-13",
+   "source": "45家馆核查表"
+  },
+  {
+   "name": "新增104家",
+   "count": 104,
+   "cutoff": "2026-12-16",
+   "source": "黄河流域104家博物馆数据（104家馆核查表）"
+  }
+ ],
+ "newBatch": {
+  "capacityNumeric": 57,
+  "capacityBlank": 47,
+  "saturationGiven": 43,
+  "usability": {
+   "A": 5,
+   "B": 39,
+   "C": 60
+  }
+ },
+ "boundaries": [
+  "合并展示两批数据：原45家（截至2026-12-13）与新增104家（截至2026-12-16），来源与时点不同",
+  "年度参观量 + 承载量的相对比较，不是实时客流",
+  "承载饱和度按原表给定值展示；原表为空时不补算、不排名",
+  "空值表示未报送或不适用，不补0",
+  "月历只按原文可确定的固定周规则推算；分季节、分时段、特殊日期保留原文",
+  "不采集个人信息，不做用户画像",
+  "区域经济不进入排名"
+ ],
+ "posterYearNote": "海报 PDF 正文 2019—2026/8 年、副标题 2019—2023；平台实际按 2019—2025/7 年展示，2026 为规划年份，不编数。"
+}
