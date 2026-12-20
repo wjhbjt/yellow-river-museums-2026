@@ -797,7 +797,7 @@
     var X = logScale(xd0, xd1, CH_X0, CH_X1);
     var Y = logScale(yd0, yd1, CH_Y1, CH_Y0);
     var s = '<svg viewBox="0 0 ' + CH_W + ' ' + CH_H + '" class="chart-svg chart-svg--decomp" role="group" aria-label="' +
-      esc('容量与日均客流分解图：横轴日最大承载量（座，对数），纵轴日均参观量（人次/日，对数）；当前筛选 ' + all.length + ' 家，其中 ' + d.filled.length + ' 家有可比较饱和度、' + d.hollow.length + ' 家饱和度未公示（空心圈）；斜线为等饱和度线 0.3、0.6、1.0') + '">';
+      esc('承载容量 × 日均客流分解图：横轴日最大承载量（座，对数），纵轴日均参观量（人次/日，对数）；当前筛选 ' + all.length + ' 家，其中 ' + d.filled.length + ' 家有可比较饱和度、' + d.hollow.length + ' 家饱和度未公示（空心圈）；斜线为等饱和度线 0.3、0.6、1.0') + '">';
 
     function isoSeg(sv) {
       var xa = Math.max(xd0, yd0 / sv), xb = Math.min(xd1, yd1 / sv);
@@ -949,9 +949,8 @@
       : '<div class="empty">当前筛选下没有可计算承载饱和度的馆。</div>';
     return '<div class="section card fig-card" id="crowd-quadrant" data-reveal>' +
       '<div class="card-head fig-head"><div>' +
-        '<div class="fig-kicker"><span class="fig-no">FIG. 01</span>人气 × 压力</div>' +
-        '<div class="card-title">谁偏挤？参观量 × 承载饱和度</div>' +
-        '<div class="card-sub">横轴为 2025 年参观量（对数刻度），纵轴为承载饱和度；横、纵参照线分别是当前筛选的参观量中位数与 0.9 偏挤线。圆点颜色 = 承载档位；悬停看数值，点击进入单馆详情。</div>' +
+        '<div class="card-title">参观量 × 承载饱和度四象限图</div>' +
+        '<div class="card-sub">横轴为 2025 年参观量（对数刻度），纵轴为承载饱和度；金线为当前筛选的参观量中位数，红线为 0.9 偏挤线，两线划分四个象限，用来看各馆人气与拥挤程度是否一致（r 为相关系数，越接近 0 越无关）。圆点颜色为承载档位；悬停看数值，点击进入单馆详情。</div>' +
       '</div>' + chartLegend('quad') + '</div>' + body + '</div>';
   }
   function decompChartCard(d) {
@@ -965,9 +964,8 @@
       : '<div class="empty">当前筛选下没有同时具备承载量、开放天数与参观量的馆。</div>';
     return '<div class="section card fig-card" id="crowd-decomp" data-reveal>' +
       '<div class="card-head fig-head"><div>' +
-        '<div class="fig-kicker"><span class="fig-no">FIG. 02</span>容量 × 客流</div>' +
-        '<div class="card-title">为什么偏挤？容量 × 日均客流分解</div>' +
-        '<div class="card-sub">横轴为日最大承载量（座），纵轴为日均参观量（人次/日），均为对数刻度。三条斜线是等饱和度线（0.3 / 0.6 / 1.0）：同一条线上饱和度相同，越靠左上越挤，落在 1.0 线以上为相对该分母「限额顶满」。</div>' +
+        '<div class="card-title">承载容量 × 日均客流分解图</div>' +
+        '<div class="card-sub">横轴为日最大承载量（座），纵轴为日均参观量（人次/日，即 2025 年参观量 ÷ 全年开放天数），均为对数刻度。三条斜线为等饱和度线（0.3 / 0.6 / 1.0）：同一条线上饱和度相同，越靠左上越挤，1.0 线以上表示相对该分母「限额顶满」；用来看偏挤主要来自容量偏小还是客流过高。</div>' +
       '</div>' + chartLegend('decomp') + '</div>' + body + '</div>';
   }
 
