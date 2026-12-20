@@ -819,7 +819,7 @@ details.fold-panel[open] .fold-toggle i{transform:rotate(180deg)}
 .chart-svg .band{fill:rgba(23,63,56,.065)}
 .chart-svg .bar{transform-box:fill-box; transform-origin:50% 100%; animation:barGrowY .95s var(--ease) both; animation-delay:calc(var(--i, 0) * 55ms); cursor:pointer; transition:filter .25s, opacity .25s}
 .chart-svg .bar:hover{filter:brightness(1.12) saturate(1.08)}
-.chart-svg--hbar .bar{transform-origin:0% 50%; animation-name:barGrowX}
+.chart-svg--vbar .bar{transform-origin:50% 100%}
 .bar.loose{fill:#2f8f6b}
 .bar.mid{fill:#d0912a}
 .bar.tight{fill:#b84b36}
@@ -835,6 +835,107 @@ details.fold-panel[open] .fold-toggle i{transform:rotate(180deg)}
 .h-bar{transform-box:fill-box; transform-origin:0% 50%; animation:barGrowX .95s var(--ease) both; animation-delay:calc(var(--i, 0) * 60ms); transition:filter .25s}
 .h-bar:hover{filter:brightness(1.12)}
 .scatter-dot{stroke:#fff; stroke-width:.8}
+
+/* ---------------- 分析图 FIG.01 / FIG.02（四象限散点 · 容量×客流分解） ---------------- */
+.fig-card{overflow:hidden}
+.fig-card::before{content:""; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg, var(--gold-2) 0%, var(--gold) 38%, rgba(180,134,63,0) 100%)}
+.fig-head{flex-wrap:wrap; gap:12px 20px; margin-bottom:12px}
+.fig-kicker{display:flex; align-items:center; gap:9px; margin-bottom:7px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; color:var(--gold-ink)}
+.fig-no{display:inline-block; padding:2px 7px; border:1px solid rgba(180,134,63,.55); border-radius:2px; background:rgba(255,253,247,.7); font-size:10px; letter-spacing:.12em; color:var(--green-700)}
+.chart-legend{display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; margin-right:16px; padding:6px 12px; border:1px solid var(--line-soft); border-radius:4px; background:rgba(255,253,247,.72); font-size:11.5px; letter-spacing:.02em; color:var(--muted)}
+.chart-legend .legend-item{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+.chart-legend .dot{width:9px; height:9px; border-radius:50%}
+.chart-legend .dot.loose{background:#2f8f6b}
+.chart-legend .dot.mid{background:#d0912a}
+.chart-legend .dot.tight{background:#b84b36}
+.chart-legend .dot.hollow{background:transparent; border:1.5px dashed var(--gold-ink)}
+.lg-line{display:inline-block; width:20px; height:0; border-top:1.5px dashed #b84b36}
+.lg-line.lg-med{border-top-color:var(--gold)}
+.lg-line.lg-iso{border-top:1.5px solid #8b9189; opacity:.75}
+
+.chart-shell{position:relative; margin:2px 0 0}
+.chart-swipe{display:none}
+.chart-scroll{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; padding:2px 0 4px; scrollbar-width:thin; scrollbar-color:rgba(180,134,63,.45) transparent}
+.chart-scroll::-webkit-scrollbar{height:8px}
+.chart-scroll::-webkit-scrollbar-thumb{background:rgba(180,134,63,.38); border-radius:8px}
+.chart-scroll::-webkit-scrollbar-track{background:transparent}
+
+/* 坐标系、参照线与象限标注 */
+.chart-svg .tick{font-size:11px; fill:#7c8479; font-variant-numeric:tabular-nums}
+.chart-svg .axis-title{font-size:11.5px; font-weight:600; letter-spacing:.05em; fill:#5f6b62}
+.chart-svg .axis{stroke:#cbbfa6; stroke-width:1}
+.chart-svg .ref-tight{stroke:#b84b36; stroke-width:1.5; stroke-dasharray:6 4; opacity:.82}
+.chart-svg .ref-med{stroke:var(--gold); stroke-width:1.3; stroke-dasharray:2.5 4; opacity:.85}
+.chart-svg .ref-label{font-size:11px; font-weight:600; letter-spacing:.02em; paint-order:stroke; stroke:#fbf7ec; stroke-width:4px; stroke-linejoin:round}
+.chart-svg .ref-tight-label{fill:#9c3c26}
+.chart-svg .ref-med-label{fill:var(--gold-ink)}
+.chart-svg .q-fill{stroke:none}
+.chart-svg .q-fill.q-tl{fill:rgba(184,75,54,.05)}
+.chart-svg .q-fill.q-tr{fill:rgba(184,75,54,.09)}
+.chart-svg .q-fill.q-bl{fill:rgba(47,143,107,.04)}
+.chart-svg .q-fill.q-br{fill:rgba(47,143,107,.07)}
+.chart-svg .q-label{font-family:var(--serif); paint-order:stroke; stroke:#fbf7ec; stroke-width:4px; stroke-linejoin:round; pointer-events:none}
+.chart-svg .q-label .q-name{font-size:14px; font-weight:700; letter-spacing:.05em}
+.chart-svg .q-label .q-num{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.02em}
+.chart-svg .q-label.q-tight .q-name{fill:rgba(156,60,38,.86)}
+.chart-svg .q-label.q-tight .q-num{fill:rgba(156,60,38,.72)}
+.chart-svg .q-label.q-loose .q-name{fill:rgba(34,102,76,.86)}
+.chart-svg .q-label.q-loose .q-num{fill:rgba(34,102,76,.72)}
+
+/* FIG.02 等饱和度斜线与满载区 */
+.chart-svg .iso-above{fill:rgba(184,75,54,.065); stroke:none}
+.chart-svg .iso-above-label{font-size:11px; font-weight:600; letter-spacing:.03em; fill:#9c3c26; paint-order:stroke; stroke:#fbf7ec; stroke-width:4px; stroke-linejoin:round}
+.chart-svg .iso-line{stroke-width:1.4; fill:none}
+.chart-svg .iso-03{stroke:#3f7d5c; stroke-dasharray:2 4; opacity:.8}
+.chart-svg .iso-06{stroke:#b4863f; stroke-dasharray:5 4; opacity:.85}
+.chart-svg .iso-10{stroke:#b84b36; stroke-dasharray:7 4; opacity:.9; stroke-width:1.7}
+.chart-svg .iso-label{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.03em; paint-order:stroke; stroke:#fbf7ec; stroke-width:4px; stroke-linejoin:round}
+.chart-svg .iso-label.l-03{fill:#2f6a4e}
+.chart-svg .iso-label.l-06{fill:#8a642a}
+.chart-svg .iso-label.l-10{fill:#9c3c26}
+.chart-svg .diag-note{font-family:var(--serif); font-size:11.5px; font-weight:600; letter-spacing:.04em; fill:#8a9188; paint-order:stroke; stroke:#fbf7ec; stroke-width:4px; stroke-linejoin:round; pointer-events:none}
+
+/* 数据点 */
+.pt{cursor:pointer; outline:none; transform-box:fill-box; transform-origin:center; animation:ptIn .62s var(--ease) both; animation-delay:calc(var(--i, 0) * 13ms)}
+.pt-core{stroke:#fffdf7; stroke-width:1.4; pointer-events:none; transition:r .2s var(--ease), stroke-width .2s, stroke .2s, fill .2s}
+.pt-hit{fill:transparent; pointer-events:all}
+.pt-ring{fill:none; stroke:var(--gold-ink); stroke-width:1.6; stroke-dasharray:2.5 2.5; opacity:0; pointer-events:none; transition:opacity .2s ease}
+.pt.p-loose .pt-core{fill:#2f8f6b}
+.pt.p-mid .pt-core{fill:#d0912a}
+.pt.p-tight .pt-core{fill:#b84b36}
+.pt.is-hollow .pt-core{fill:#fffdf7; stroke:var(--gold-ink); stroke-width:1.6; stroke-dasharray:2.2 1.8}
+.pt.on .pt-ring{opacity:1}
+.pt.on .pt-core{r:6.2; stroke-width:2}
+.pt.on.is-hollow .pt-core{fill:#f6ecd6}
+@media (hover:hover) and (pointer:fine){
+  .pt:hover .pt-ring{opacity:1}
+  .pt:hover .pt-core{r:6.2; stroke-width:2}
+  .pt:hover.is-hollow .pt-core{fill:#f6ecd6}
+}
+.pt:focus-visible .pt-ring{opacity:1; stroke:var(--gold)}
+.pt:focus-visible .pt-core{r:6.2; stroke-width:2}
+
+/* 信息卡（浅底纸本） */
+.chart-tip{position:absolute; left:0; top:0; z-index:8; width:max-content; max-width:250px; padding:10px 13px 11px; border:1px solid rgba(180,134,63,.6); border-radius:5px; background:#fffdf7; color:var(--ink); box-shadow:0 22px 44px -18px rgba(8,32,26,.5), 0 2px 6px rgba(8,32,26,.08); opacity:0; transform:translateY(4px); pointer-events:none; transition:opacity .16s ease, transform .22s var(--ease)}
+.chart-tip.on{opacity:1; transform:none}
+.chart-tip .ct-name{font-family:var(--serif); font-size:14.5px; font-weight:700; letter-spacing:.03em; line-height:1.4; color:var(--green-800)}
+.chart-tip .ct-meta{margin-top:2px; font-size:11px; line-height:1.5; color:var(--muted)}
+.chart-tip .ct-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:5px; font-size:11.5px; color:var(--muted)}
+.chart-tip .ct-row b{margin-left:auto; padding-left:10px; font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--green-800); font-variant-numeric:tabular-nums; white-space:nowrap}
+.chart-tip .ct-row b.ct-muted{font-family:var(--sans); font-weight:600; color:var(--muted)}
+.chart-tip .ct-row .tag{padding:1px 7px; font-size:10.5px}
+.chart-tip .ct-cta{margin-top:8px; padding-top:7px; border-top:1px solid var(--line-soft); font-size:10.5px; letter-spacing:.06em; color:var(--gold-ink)}
+
+/* 读图要点 */
+.fig-insights{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin-top:16px; padding-top:15px; border-top:1px solid var(--line-soft)}
+.ins-item{min-width:0; padding:0 16px; border-left:1px solid var(--line-soft)}
+.ins-item:first-child{padding-left:0; border-left:0}
+.ins-k{display:block; font-size:10.5px; font-weight:600; letter-spacing:.06em; line-height:1.5; color:var(--muted)}
+.ins-v{display:block; margin:3px 0 4px; font-family:var(--serif); font-size:23px; font-weight:700; line-height:1.15; letter-spacing:.01em; color:var(--green-800); font-variant-numeric:lining-nums tabular-nums; white-space:nowrap}
+.ins-v.ins-tight{color:#9c3c26}
+.ins-v.ins-loose{color:#22664c}
+.ins-t{display:block; font-size:11.5px; line-height:1.6; color:var(--muted)}
+.chart-note{margin-top:10px; font-size:11px; line-height:1.65; color:#8a9188}
 
 /* ---------------- 页脚 ---------------- */
 .footer{position:relative; overflow:hidden; margin-top:70px; color:rgba(240,228,204,.76); border-top:1px solid rgba(217,181,110,.5); background:radial-gradient(80% 130% at 88% 0%, rgba(224,172,78,.16), transparent 55%), linear-gradient(118deg, #05130f 0%, #0a231d 55%, #0f3129 100%)}
@@ -872,6 +973,7 @@ details.fold-panel[open] .fold-toggle i{transform:rotate(180deg)}
 @keyframes pointBreath{0%,100%{opacity:.82}50%{opacity:1}}
 @keyframes pointGlow{0%,100%{opacity:.1}50%{opacity:.26}}
 @keyframes mpPop{from{transform:scale(.15); opacity:0}to{transform:scale(1); opacity:1}}
+@keyframes ptIn{from{opacity:0; transform:scale(.35)}to{opacity:1; transform:scale(1)}}
 @keyframes clSpin{to{stroke-dashoffset:-56}}
 @keyframes waveDrift{to{transform:translateX(-100px)}}
 @keyframes scrollDrop{0%{top:-100%}62%,100%{top:100%}}
@@ -911,6 +1013,14 @@ details.fold-panel[open] .fold-toggle i{transform:rotate(180deg)}
   .grid-2{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2, minmax(0,1fr))}
   .same-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .fig-insights{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .ins-item:nth-child(3){padding-left:0; border-left:0}
+  .ins-item:nth-child(n+3){margin-top:14px; padding-top:13px; border-top:1px solid var(--line-soft)}
+}
+@media (max-width:940px){
+  .chart-scroll > .chart-svg{min-width:820px}
+  .chart-swipe{display:block; margin:0 0 6px; text-align:center; font-size:11px; letter-spacing:.08em; line-height:1.5; color:var(--muted)}
+  .chart-swipe span{color:var(--gold); font-family:var(--mono)}
 }
 @media (max-width:760px){
   .app{padding:0 14px 4px}
@@ -973,6 +1083,15 @@ details.fold-panel[open] .fold-toggle i{transform:rotate(180deg)}
   .card-title{font-size:17px}
   .card-sub{font-size:12px}
   .card-head{flex-wrap:wrap}
+  .fig-head{gap:10px}
+  .chart-legend{margin-right:0; padding:5px 10px; gap:6px 12px; font-size:11px}
+  .chart-scroll > .chart-svg{min-width:800px}
+  .fig-insights{gap:0; margin-top:12px; padding-top:12px}
+  .ins-item{padding:0 10px}
+  .ins-item:nth-child(odd){padding-left:0; border-left:0}
+  .ins-v{font-size:19px}
+  .ins-t{font-size:11px; line-height:1.55}
+  .chart-tip{max-width:210px; padding:8px 10px 9px}
   .feature-grid{grid-template-columns:1fr; gap:12px}
   .feature-card{min-height:0; padding:20px 18px 18px}
   .feature-card p{padding-right:70px}

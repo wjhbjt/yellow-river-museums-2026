@@ -600,28 +600,460 @@
     return s;
   }
 
-  function barHorizontal(items, opts) {
-    opts = opts || {};
-    var W = 760, rowH = 26, padL = 216, padR = 64, padT = 8, padB = 6;
-    var H = padT + padB + items.length * rowH;
-    var max = Math.max.apply(null, items.map(function (d) { return d.value || 0; }).concat([1])) * 1.05;
-    function x(v) { return padL + (v / max) * (W - padL - padR); }
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg chart-svg--hbar" role="img" aria-label="' + esc(opts.aria || '排名图') + '">';
-    items.forEach(function (d, i) {
-      var y = padT + i * rowH;
-      s += '<rect x="' + padL + '" y="' + (y + 5) + '" width="' + (W - padL - padR) + '" height="12" rx="6" fill="#efe8d8"/>';
-      s += '<text x="' + (padL - 12) + '" y="' + (y + 16) + '" text-anchor="end" font-size="11.5" fill="#2b3a33">' + esc(d.label) + '</text>';
-      if (d.value === null) {
-        s += '<rect class="bar unknown" x="' + padL + '" y="' + (y + 5) + '" width="18" height="12" rx="6" style="--i:' + i + '"><title>' + esc(d.label) + ' · 暂不可比</title></rect>';
-      } else {
-        var cls = tierClass(d.tier);
-        s += '<rect class="bar ' + cls + '" x="' + padL + '" y="' + (y + 5) + '" width="' + Math.max(4, x(d.value) - padL).toFixed(1) + '" height="12" rx="6" style="--i:' + i + '"' +
-          (d.id ? ' data-museum="' + d.id + '"' : '') + '><title>' + esc(d.label) + ' · ' + pct(d.value) + '</title></rect>';
+  /* ============================================================
+     分析图：FIG.01 参观量 × 饱和度四象限 / FIG.02 容量 × 日均客流分解
+     内联 SVG；点圆点/聚焦看信息卡，点击或回车进入单馆详情
+     ============================================================ */
+  var CH_W = 880, CH_H = 460, CH_L = 58, CH_R = 24, CH_T = 24, CH_B = 52;
+  var CH_X0 = CH_L, CH_X1 = CH_W - CH_R, CH_Y0 = CH_T, CH_Y1 = CH_H - CH_B;
+  var CH_PW = CH_X1 - CH_X0, CH_PH = CH_Y1 - CH_Y0;
+  var PT_R = 4.5, PT_GAP = 14.2, PT_HIT = 7.1, PT_SHIFT = 18;
+
+  function medNum(arr) {
+    if (!arr.length) return null;
+    var s = arr.slice().sort(function (a, b) { return a - b; });
+    var n = s.length;
+    return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  }
+  function log10(v) { return Math.log(v) / Math.LN10; }
+  function logScale(d0, d1, a, b) {
+    var l0 = log10(d0), l1 = log10(d1), span = (l1 - l0) || 1;
+    return function (v) { return a + (log10(v) - l0) / span * (b - a); };
+  }
+  function logTicks(d0, d1) {
+    var out = [];
+    for (var e = -1; e <= 7; e++) {
+      [1, 2, 5].forEach(function (b) {
+        var v = b * Math.pow(10, e);
+        if (v >= d0 && v <= d1) out.push(v);
+      });
+    }
+    return out;
+  }
+  function tickText(v) {
+    if (v >= 10000) return (Math.round(v / 1000) / 10) + '万';
+    return v >= 1000 ? v.toLocaleString('zh-CN') : String(Math.round(v * 100) / 100);
+  }
+  function pearson(xs, ys) {
+    var n = xs.length, i;
+    if (n < 3) return null;
+    var mx = 0, my = 0;
+    for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; }
+    mx /= n; my /= n;
+    var sx = 0, sy = 0, sxy = 0;
+    for (i = 0; i < n; i++) { var dx = xs[i] - mx, dy = ys[i] - my; sx += dx * dx; sy += dy * dy; sxy += dx * dy; }
+    if (sx <= 0 || sy <= 0) return null;
+    return sxy / Math.sqrt(sx * sy);
+  }
+  function dailyVisitors(m) { return m.openDays > 0 ? m.visitors2025 * 10000 / m.openDays : null; }
+  /* 屏幕坐标内排斥避让：密集处圆点轻微错开（限制最大位移），每个点都能被悬停/点中 */
+  function dispersePts(pts, b) {
+    var n = pts.length, i, j, it;
+    for (i = 0; i < n; i++) { pts[i].ox = pts[i].x; pts[i].oy = pts[i].y; }
+    for (it = 0; it < 110; it++) {
+      var moved = false;
+      for (i = 0; i < n; i++) {
+        for (j = i + 1; j < n; j++) {
+          var a = pts[i], c = pts[j];
+          var dx = c.x - a.x, dy = c.y - a.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d >= PT_GAP) continue;
+          moved = true;
+          if (d < 0.01) { var ang = i * 2.399 + j * 1.1; dx = Math.cos(ang); dy = Math.sin(ang); d = 1; }
+          var push = (PT_GAP - d) / 2 + 0.02, ux = dx / d, uy = dy / d;
+          a.x -= ux * push; a.y -= uy * push;
+          c.x += ux * push; c.y += uy * push;
+        }
       }
-      s += '<text x="' + (W - 6) + '" y="' + (y + 16) + '" text-anchor="end" font-size="11" font-weight="600" fill="#173f38">' + (d.value === null ? '暂不可比' : pct(d.value)) + '</text>';
+      for (i = 0; i < n; i++) {
+        var p = pts[i];
+        p.x = Math.max(b.x0, Math.min(b.x1, p.x));
+        p.y = Math.max(b.y0, Math.min(b.y1, p.y));
+        var sdx = p.x - p.ox, sdy = p.y - p.oy, sd = Math.sqrt(sdx * sdx + sdy * sdy);
+        if (sd > PT_SHIFT) { p.x = p.ox + sdx / sd * PT_SHIFT; p.y = p.oy + sdy / sd * PT_SHIFT; }
+      }
+      if (!moved) break;
+    }
+    return pts;
+  }
+  function ptMarkup(m, x, y, i, hollow) {
+    var cls = hollow ? 'pt is-hollow' : 'pt p-' + tierClass(m.tier);
+    var label = m.name + ' · ' + m.province + m.city + ' · ' + m.level + ' · 2025 参观量 ' + fmtWan(m.visitors2025) +
+      (hollow ? ' · 饱和度未公示' : ' · 饱和度 ' + pct(m.saturation) + ' · ' + tierName(m.tier)) + ' · 回车进入单馆详情';
+    return '<g class="' + cls + '" data-museum="' + m.id + '" style="--i:' + Math.min(i, 24) + '" tabindex="0" role="link" aria-label="' + esc(label) + '">' +
+      '<circle class="pt-ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9.5"/>' +
+      '<circle class="pt-hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + PT_HIT + '"/>' +
+      '<circle class="pt-core" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + PT_R + '"/>' +
+      '</g>';
+  }
+
+  /* FIG.01 数据：可比较饱和度馆；中位数仅在同一筛选内计算（不足 4 家不划分象限） */
+  function crowdQuadData(filtered) {
+    var rows = filtered.filter(function (m) { return m.saturation !== null; });
+    var vmed = rows.length >= 4 ? medNum(rows.map(function (m) { return m.visitors2025; })) : null;
+    var c = { tl: 0, tr: 0, bl: 0, br: 0 };
+    rows.forEach(function (m) {
+      var hiV = vmed !== null && m.visitors2025 > vmed;
+      var hiS = m.saturation >= 0.9;
+      if (hiS) { if (hiV) c.tr++; else c.tl++; }
+      else { if (hiV) c.br++; else c.bl++; }
     });
+    var r = pearson(
+      rows.map(function (m) { return log10(Math.max(m.visitors2025, 0.01)); }),
+      rows.map(function (m) { return m.saturation; })
+    );
+    var tight = rows.filter(function (m) { return m.saturation >= 0.9; });
+    return { rows: rows, vmed: vmed, c: c, r: r, tight: tight };
+  }
+  function quadLabel(count, name, x, y, anchor, tone) {
+    return '<text class="q-label q-' + tone + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '">' +
+      '<tspan class="q-name">' + name + '</tspan><tspan class="q-num" dx="6">' + count + ' 家</tspan></text>';
+  }
+  function quadChartSvg(d) {
+    var rows = d.rows;
+    var xs = rows.map(function (m) { return m.visitors2025; });
+    var vmin = Math.min.apply(null, xs), vmax = Math.max.apply(null, xs);
+    var pad = rows.length === 1 ? 2.1 : 1.7;
+    var d0 = Math.max(0.05, vmin / pad), d1 = vmax * pad;
+    var X = logScale(d0, d1, CH_X0, CH_X1);
+    var smax = Math.max.apply(null, rows.map(function (m) { return m.saturation; }));
+    var sTop = Math.max(1.05, Math.ceil(smax * 1.08 * 20) / 20);
+    function Y(v) { return CH_Y1 - (v / sTop) * CH_PH; }
+    var xm = d.vmed !== null ? X(d.vmed) : null, ym = Y(0.9);
+    var s = '<svg viewBox="0 0 ' + CH_W + ' ' + CH_H + '" class="chart-svg chart-svg--quad" role="group" aria-label="' +
+      esc('四象限散点图：横轴 2025 参观量（对数），纵轴承载饱和度；当前筛选 ' + rows.length + ' 家可比较馆' +
+        (d.vmed !== null ? '，参观量中位 ' + Number(d.vmed).toFixed(2) + ' 万' : '') + '，偏挤线 0.9') + '">';
+
+    /* 象限底色 */
+    if (xm !== null && xm > CH_X0 + 1 && xm < CH_X1 - 1) {
+      s += '<rect class="q-fill q-tl" x="' + CH_X0 + '" y="' + CH_Y0 + '" width="' + (xm - CH_X0).toFixed(1) + '" height="' + (ym - CH_Y0).toFixed(1) + '"/>';
+      s += '<rect class="q-fill q-tr" x="' + xm.toFixed(1) + '" y="' + CH_Y0 + '" width="' + (CH_X1 - xm).toFixed(1) + '" height="' + (ym - CH_Y0).toFixed(1) + '"/>';
+      s += '<rect class="q-fill q-bl" x="' + CH_X0 + '" y="' + ym.toFixed(1) + '" width="' + (xm - CH_X0).toFixed(1) + '" height="' + (CH_Y1 - ym).toFixed(1) + '"/>';
+      s += '<rect class="q-fill q-br" x="' + xm.toFixed(1) + '" y="' + ym.toFixed(1) + '" width="' + (CH_X1 - xm).toFixed(1) + '" height="' + (CH_Y1 - ym).toFixed(1) + '"/>';
+    }
+
+    /* 网格与刻度 */
+    var xt = logTicks(d0, d1), yt = [], yv;
+    for (yv = 0; yv <= sTop + 1e-9; yv += 0.5) yt.push(Math.round(yv * 10) / 10);
+    xt.forEach(function (v) {
+      var px = X(v);
+      s += '<line class="grid-line" x1="' + px.toFixed(1) + '" y1="' + CH_Y0 + '" x2="' + px.toFixed(1) + '" y2="' + CH_Y1 + '"/>';
+      s += '<line class="axis" x1="' + px.toFixed(1) + '" y1="' + CH_Y1 + '" x2="' + px.toFixed(1) + '" y2="' + (CH_Y1 + 5) + '"/>';
+      s += '<text class="tick" x="' + px.toFixed(1) + '" y="' + (CH_Y1 + 19) + '" text-anchor="middle">' + tickText(v) + '</text>';
+    });
+    yt.forEach(function (v) {
+      var py = Y(v);
+      if (v > 0) s += '<line class="grid-line" x1="' + CH_X0 + '" y1="' + py.toFixed(1) + '" x2="' + CH_X1 + '" y2="' + py.toFixed(1) + '"/>';
+      s += '<text class="tick" x="' + (CH_X0 - 10) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + (v === 0 ? '0' : v.toFixed(1)) + '</text>';
+    });
+    s += '<line class="axis" x1="' + CH_X0 + '" y1="' + CH_Y0 + '" x2="' + CH_X0 + '" y2="' + CH_Y1 + '"/>';
+    s += '<line class="axis" x1="' + CH_X0 + '" y1="' + CH_Y1 + '" x2="' + CH_X1 + '" y2="' + CH_Y1 + '"/>';
+    s += '<text class="axis-title" x="' + ((CH_X0 + CH_X1) / 2).toFixed(1) + '" y="' + (CH_H - 10) + '" text-anchor="middle">2025 年参观量（万 · 对数刻度）</text>';
+    s += '<text class="axis-title" text-anchor="middle" transform="translate(16 ' + ((CH_Y0 + CH_Y1) / 2).toFixed(1) + ') rotate(-90)">承载饱和度</text>';
+
+    /* 参照线：0.9 偏挤线 + 参观量中位线 */
+    s += '<line class="ref-tight" x1="' + CH_X0 + '" y1="' + ym.toFixed(1) + '" x2="' + CH_X1 + '" y2="' + ym.toFixed(1) + '"/>';
+    s += '<text class="ref-label ref-tight-label" x="' + (CH_X0 + 8) + '" y="' + (ym - 7).toFixed(1) + '">偏挤线 0.9</text>';
+    if (xm !== null && xm > CH_X0 + 1 && xm < CH_X1 - 1) {
+      s += '<line class="ref-med" x1="' + xm.toFixed(1) + '" y1="' + CH_Y0 + '" x2="' + xm.toFixed(1) + '" y2="' + CH_Y1 + '"/>';
+      var mlab = '参观量中位 ' + Number(d.vmed).toFixed(2) + ' 万';
+      var mlLeft = xm - 128 > CH_X0 + 6;
+      s += '<text class="ref-label ref-med-label" x="' + (xm + (mlLeft ? -6 : 6)).toFixed(1) + '" y="' + (CH_Y0 + 18) + '"' + (mlLeft ? ' text-anchor="end"' : '') + '>' + mlab + '</text>';
+    }
+
+    /* 圆点（密集处避让） */
+    var pts = rows.map(function (m) { return { m: m, x: X(m.visitors2025), y: Y(m.saturation) }; });
+    dispersePts(pts, { x0: CH_X0 + 7, x1: CH_X1 - 7, y0: CH_Y0 + 7, y1: CH_Y1 - 7 });
+    s += '<g class="pt-layer">' + pts.map(function (p, i) { return ptMarkup(p.m, p.x, p.y, i, false); }).join('') + '</g>';
+
+    /* 象限名与家数（后画并带纸底描边，保证可读） */
+    if (xm !== null && xm > CH_X0 + 1 && xm < CH_X1 - 1) {
+      s += quadLabel(d.c.tl, '人少也挤', CH_X0 + 14, CH_Y0 + 25, 'start', 'tight');
+      s += quadLabel(d.c.tr, '人多也挤', CH_X1 - 14, CH_Y0 + 25, 'end', 'tight');
+      s += quadLabel(d.c.bl, '人少宽松', CH_X0 + 14, ym + 25, 'start', 'loose');
+      s += quadLabel(d.c.br, '人多从容', CH_X1 - 14, CH_Y1 - 14, 'end', 'loose');
+    }
     s += '</svg>';
     return s;
+  }
+
+  /* FIG.02 数据：有承载量、开放天数与参观量的馆；饱和度为空 → 空心圈（不补算） */
+  function crowdCapData(filtered) {
+    var all = filtered.filter(function (m) {
+      return m.capacityValue > 0 && m.openDays > 0 && m.visitors2025 > 0;
+    }).map(function (m) { return { m: m, daily: dailyVisitors(m) }; });
+    return {
+      all: all,
+      filled: all.filter(function (r) { return r.m.saturation !== null; }),
+      hollow: all.filter(function (r) { return r.m.saturation === null; })
+    };
+  }
+  function decompChartSvg(d) {
+    var all = d.all;
+    var caps = all.map(function (r) { return r.m.capacityValue; });
+    var dailies = all.map(function (r) { return r.daily; });
+    var pad = all.length === 1 ? 2.1 : 1.7;
+    var xd0 = Math.max(1, Math.min.apply(null, caps) / pad), xd1 = Math.max.apply(null, caps) * pad;
+    var yd0 = Math.max(1, Math.min.apply(null, dailies) / pad), yd1 = Math.max.apply(null, dailies) * pad;
+    var X = logScale(xd0, xd1, CH_X0, CH_X1);
+    var Y = logScale(yd0, yd1, CH_Y1, CH_Y0);
+    var s = '<svg viewBox="0 0 ' + CH_W + ' ' + CH_H + '" class="chart-svg chart-svg--decomp" role="group" aria-label="' +
+      esc('容量与日均客流分解图：横轴日最大承载量（座，对数），纵轴日均参观量（人次/日，对数）；当前筛选 ' + all.length + ' 家，其中 ' + d.filled.length + ' 家有可比较饱和度、' + d.hollow.length + ' 家饱和度未公示（空心圈）；斜线为等饱和度线 0.3、0.6、1.0') + '">';
+
+    function isoSeg(sv) {
+      var xa = Math.max(xd0, yd0 / sv), xb = Math.min(xd1, yd1 / sv);
+      if (xb <= xa) return null;
+      return { xa: X(xa), ya: Y(sv * xa), xb: X(xb), yb: Y(sv * xb) };
+    }
+    var seg1 = isoSeg(1);
+    if (seg1) {
+      s += '<path class="iso-above" d="M' + seg1.xa.toFixed(1) + ' ' + seg1.ya.toFixed(1) + ' L' + seg1.xb.toFixed(1) + ' ' + seg1.yb.toFixed(1) +
+        ' L' + CH_X1 + ' ' + CH_Y0 + ' L' + CH_X0 + ' ' + CH_Y0 + ' Z"/>';
+      s += '<text class="iso-above-label" x="' + (CH_X0 + 12) + '" y="' + (CH_Y0 + 20) + '">饱和度 &gt; 1.0 · 限额顶满</text>';
+    }
+
+    /* 网格与刻度 */
+    var xt = logTicks(xd0, xd1), yt = logTicks(yd0, yd1);
+    xt.forEach(function (v) {
+      var px = X(v);
+      s += '<line class="grid-line" x1="' + px.toFixed(1) + '" y1="' + CH_Y0 + '" x2="' + px.toFixed(1) + '" y2="' + CH_Y1 + '"/>';
+      s += '<line class="axis" x1="' + px.toFixed(1) + '" y1="' + CH_Y1 + '" x2="' + px.toFixed(1) + '" y2="' + (CH_Y1 + 5) + '"/>';
+      s += '<text class="tick" x="' + px.toFixed(1) + '" y="' + (CH_Y1 + 19) + '" text-anchor="middle">' + tickText(v) + '</text>';
+    });
+    yt.forEach(function (v) {
+      var py = Y(v);
+      s += '<line class="grid-line" x1="' + CH_X0 + '" y1="' + py.toFixed(1) + '" x2="' + CH_X1 + '" y2="' + py.toFixed(1) + '"/>';
+      s += '<text class="tick" x="' + (CH_X0 - 10) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + tickText(v) + '</text>';
+    });
+    s += '<line class="axis" x1="' + CH_X0 + '" y1="' + CH_Y0 + '" x2="' + CH_X0 + '" y2="' + CH_Y1 + '"/>';
+    s += '<line class="axis" x1="' + CH_X0 + '" y1="' + CH_Y1 + '" x2="' + CH_X1 + '" y2="' + CH_Y1 + '"/>';
+    s += '<text class="axis-title" x="' + ((CH_X0 + CH_X1) / 2).toFixed(1) + '" y="' + (CH_H - 10) + '" text-anchor="middle">日最大承载量（座 · 对数刻度）</text>';
+    s += '<text class="axis-title" text-anchor="middle" transform="translate(16 ' + ((CH_Y0 + CH_Y1) / 2).toFixed(1) + ') rotate(-90)">日均参观量（人次/日 · 对数）</text>';
+
+    /* 等饱和度斜线（对数坐标下为直线） */
+    [0.3, 0.6, 1.0].forEach(function (sv) {
+      var sg = isoSeg(sv);
+      if (!sg) return;
+      var cls = String(sv).replace('.', '');
+      s += '<line class="iso-line iso-' + cls + '" x1="' + sg.xa.toFixed(1) + '" y1="' + sg.ya.toFixed(1) + '" x2="' + sg.xb.toFixed(1) + '" y2="' + sg.yb.toFixed(1) + '"/>';
+    });
+    /* 圆点：先画空心（未公示），再画实心；密集处避让 */
+    var pts = all.map(function (r) { return { m: r.m, hollow: r.m.saturation === null, x: X(r.m.capacityValue), y: Y(r.daily) }; });
+    pts = pts.filter(function (p) { return p.hollow; }).concat(pts.filter(function (p) { return !p.hollow; }));
+    dispersePts(pts, { x0: CH_X0 + 7, x1: CH_X1 - 7, y0: CH_Y0 + 7, y1: CH_Y1 - 7 });
+    s += '<g class="pt-layer">' + pts.map(function (p, i) { return ptMarkup(p.m, p.x, p.y, i, p.hollow); }).join('') + '</g>';
+
+    /* 斜线标签：沿线采样取离圆点与其他标签最远的位置，避免压住数据点 */
+    var lbls = [{ s: 1, txt: '1.0 · 满载线', half: 31 }, { s: 0.6, txt: '0.6', half: 10 }, { s: 0.3, txt: '0.3', half: 10 }];
+    var chosen = [];
+    lbls.forEach(function (lb) {
+      var sg = isoSeg(lb.s);
+      if (!sg) return;
+      var dx = sg.xb - sg.xa, dy = sg.yb - sg.ya, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var nx = dy / len, ny = -dx / len, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      var best = null;
+      for (var t = 0.14; t <= 0.92; t += 0.02) {
+        var px = sg.xa + dx * t + nx * 8, py = sg.ya + dy * t + ny * 8;
+        if (px < CH_X0 + lb.half + 8 || px > CH_X1 - lb.half - 8 || py < CH_Y0 + 14 || py > CH_Y1 - 22) continue;
+        var score = 999;
+        for (var pi = 0; pi < pts.length; pi++) {
+          var qd = Math.sqrt(Math.pow(pts[pi].x - px, 2) + Math.pow(pts[pi].y - py, 2)) - PT_R - lb.half * 0.75;
+          if (qd < score) score = qd;
+        }
+        for (var ci = 0; ci < chosen.length; ci++) {
+          var cd = Math.sqrt(Math.pow(chosen[ci].x - px, 2) + Math.pow(chosen[ci].y - py, 2)) - 52;
+          if (cd < score) score = cd;
+        }
+        if (!best || score > best.score) best = { x: px, y: py, score: score };
+      }
+      if (!best) return;
+      chosen.push(best);
+      s += '<text class="iso-label l-' + String(lb.s).replace('.', '') + '" transform="translate(' + best.x.toFixed(1) + ' ' + best.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')" text-anchor="middle">' + lb.txt + '</text>';
+    });
+    s += '<text class="diag-note" x="' + (CH_X1 - 12) + '" y="' + (CH_Y1 - 12) + '" text-anchor="end">↖ 越靠左上越挤</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function chartLegend(kind) {
+    var base = '<span class="legend-item"><i class="dot loose"></i>宽松</span>' +
+      '<span class="legend-item"><i class="dot mid"></i>适中</span>' +
+      '<span class="legend-item"><i class="dot tight"></i>偏挤</span>';
+    if (kind === 'quad') {
+      return '<div class="chart-legend" aria-label="图例">' + base +
+        '<span class="legend-item"><i class="lg-line lg-tight"></i>0.9 偏挤线</span>' +
+        '<span class="legend-item"><i class="lg-line lg-med"></i>参观量中位</span></div>';
+    }
+    return '<div class="chart-legend" aria-label="图例">' + base +
+      '<span class="legend-item"><i class="dot hollow"></i>饱和度未公示</span>' +
+      '<span class="legend-item"><i class="lg-line lg-iso"></i>等饱和度线 0.3 / 0.6 / 1.0</span></div>';
+  }
+  function insightsHtml(items) {
+    return '<div class="fig-insights" aria-label="读图要点">' + items.map(function (it) {
+      return '<div class="ins-item"><span class="ins-k">' + it.k + '</span><b class="ins-v' + (it.cls ? ' ins-' + it.cls : '') + '">' + it.v + '</b><span class="ins-t">' + it.t + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function quadInsightsHtml(d) {
+    var n = d.rows.length, tight = d.tight.length;
+    var rV = '—', rT = '样本不足 3 家，暂不计算相关';
+    if (d.r !== null) {
+      var ar = Math.abs(d.r);
+      var strength = ar < 0.15 ? '几乎不相关' : ar < 0.35 ? '弱相关' : ar < 0.55 ? '中等相关' : '强相关';
+      rV = d.r.toFixed(2);
+      rT = strength + '：' + (ar < 0.35 ? '人气高不等于更挤' : (d.r > 0 ? '参观量越高，饱和度倾向越高' : '参观量越高，饱和度倾向越低'));
+    }
+    var items = [{ k: '相关系数 r（对数参观量 × 饱和度）', v: rV, t: rT, cls: '' }];
+    items.push({
+      k: '偏挤馆（饱和度 ≥ 0.9）', v: tight + ' 家',
+      t: d.vmed !== null ? ('占可比较馆 ' + (n ? Math.round(tight / n * 100) : 0) + '%；其中 ' + d.c.tl + ' 家客流低于中位') : '当前筛选饱和度 ≥ 0.9 的馆数',
+      cls: tight ? 'tight' : ''
+    });
+    if (d.vmed !== null) {
+      items.push({ k: '人多也挤', v: d.c.tr + ' 家', t: '客流前 50% 且饱和度 ≥ 0.9', cls: d.c.tr ? 'tight' : '' });
+      items.push({ k: '人多从容', v: d.c.br + ' 家', t: '客流前 50% 但饱和度 < 0.9', cls: 'loose' });
+    } else {
+      items.push({ k: '人多也挤', v: '—', t: '可比较馆不足 4 家，不划分象限', cls: '' });
+      items.push({ k: '人多从容', v: '—', t: '可比较馆不足 4 家，不划分象限', cls: '' });
+    }
+    return insightsHtml(items);
+  }
+  function capInsightsHtml(d) {
+    var filled = d.filled, hollow = d.hollow;
+    var medCap = medNum(filled.map(function (r) { return r.m.capacityValue; }));
+    var tight = filled.filter(function (r) { return r.m.saturation >= 0.9; });
+    var lowCap = medCap !== null ? tight.filter(function (r) { return r.m.capacityValue <= medCap; }).length : 0;
+    var over1 = filled.filter(function (r) { return r.m.saturation > 1; }).length;
+    var i1;
+    if (!tight.length) i1 = { k: '偏挤馆的容量（≤ 中位）', v: '0 家', t: '当前筛选下没有饱和度 ≥ 0.9 的偏挤馆', cls: '' };
+    else {
+      var why = lowCap * 2 > tight.length ? '偏挤多因容量偏小' : '偏挤并非只因容量小，也与客流、开放天数有关';
+      i1 = { k: '偏挤馆的容量（≤ 中位）', v: lowCap + ' / ' + tight.length, t: '偏挤馆中 ' + lowCap + ' 家日承载量不高于可比较馆中位，' + why, cls: 'tight' };
+    }
+    var items = [
+      i1,
+      medCap !== null
+        ? { k: '可比较馆容量中位', v: Math.round(medCap).toLocaleString('zh-CN') + ' 座', t: '当前筛选 ' + filled.length + ' 家有饱和度馆的日最大承载量中位数', cls: '' }
+        : { k: '可比较馆容量中位', v: '—', t: '当前筛选没有可比较馆', cls: '' },
+      { k: '满载线以上（> 1.0）', v: over1 + ' 家', t: '相对该分母已「限额顶满」，不写物理超载', cls: over1 ? 'tight' : '' },
+      { k: '饱和度未公示（空心圈）', v: hollow.length + ' 家', t: '有容量与开放天数，原表未给饱和度；不补算、不排名', cls: '' }
+    ];
+    return insightsHtml(items);
+  }
+  function quadChartCard(d) {
+    var body = d.rows.length
+      ? '<div class="chart-shell" data-chart="quad">' +
+          '<div class="chart-swipe" aria-hidden="true"><span>←</span> 左右滑动查看完整图表 <span>→</span></div>' +
+          '<div class="chart-scroll">' + quadChartSvg(d) + '</div>' +
+          '<div class="chart-tip" role="status" aria-live="polite"></div>' +
+        '</div>' + quadInsightsHtml(d) +
+        '<div class="chart-note">注：密集处圆点有轻微避让（最多约 18 像素，不改变数值），悬停或用 Tab 聚焦可看原值；暂不可比（无饱和度）不画入此图。</div>'
+      : '<div class="empty">当前筛选下没有可计算承载饱和度的馆。</div>';
+    return '<div class="section card fig-card" id="crowd-quadrant" data-reveal>' +
+      '<div class="card-head fig-head"><div>' +
+        '<div class="fig-kicker"><span class="fig-no">FIG. 01</span>人气 × 压力</div>' +
+        '<div class="card-title">谁偏挤？参观量 × 承载饱和度</div>' +
+        '<div class="card-sub">横轴为 2025 年参观量（对数刻度），纵轴为承载饱和度；横、纵参照线分别是当前筛选的参观量中位数与 0.9 偏挤线。圆点颜色 = 承载档位；悬停看数值，点击进入单馆详情。</div>' +
+      '</div>' + chartLegend('quad') + '</div>' + body + '</div>';
+  }
+  function decompChartCard(d) {
+    var body = d.all.length
+      ? '<div class="chart-shell" data-chart="decomp">' +
+          '<div class="chart-swipe" aria-hidden="true"><span>←</span> 左右滑动查看完整图表 <span>→</span></div>' +
+          '<div class="chart-scroll">' + decompChartSvg(d) + '</div>' +
+          '<div class="chart-tip" role="status" aria-live="polite"></div>' +
+        '</div>' + capInsightsHtml(d) +
+        '<div class="chart-note">注：日均参观量 = 2025 参观量（人次）÷ 全年开放天数；空心虚线圈 = 有承载量与开放天数、但原表饱和度未公示（暂不可比，不补算、不排名）；密集处圆点有轻微避让。</div>'
+      : '<div class="empty">当前筛选下没有同时具备承载量、开放天数与参观量的馆。</div>';
+    return '<div class="section card fig-card" id="crowd-decomp" data-reveal>' +
+      '<div class="card-head fig-head"><div>' +
+        '<div class="fig-kicker"><span class="fig-no">FIG. 02</span>容量 × 客流</div>' +
+        '<div class="card-title">为什么偏挤？容量 × 日均客流分解</div>' +
+        '<div class="card-sub">横轴为日最大承载量（座），纵轴为日均参观量（人次/日），均为对数刻度。三条斜线是等饱和度线（0.3 / 0.6 / 1.0）：同一条线上饱和度相同，越靠左上越挤，落在 1.0 线以上为相对该分母「限额顶满」。</div>' +
+      '</div>' + chartLegend('decomp') + '</div>' + body + '</div>';
+  }
+
+  function chartTipHtml(kind, m) {
+    var rows = '', daily = dailyVisitors(m);
+    if (kind === 'decomp') {
+      rows += '<div class="ct-row"><span>日最大承载量</span><b>' + Math.round(m.capacityValue).toLocaleString('zh-CN') + ' 座</b></div>';
+      rows += '<div class="ct-row"><span>日均参观量</span><b>' + (daily !== null ? Math.round(daily).toLocaleString('zh-CN') + ' 人次/日' : '—') + '</b></div>';
+      rows += '<div class="ct-row"><span>开放天数</span><b>' + fmt(m.openDays) + ' 天</b></div>';
+      rows += '<div class="ct-row"><span>承载饱和度</span>' + (m.saturation === null ? '<b class="ct-muted">未公示</b>' + tierTag(m.tier) : '<b>' + pct(m.saturation) + '</b>' + tierTag(m.tier)) + '</div>';
+    } else {
+      rows += '<div class="ct-row"><span>2025 参观量</span><b>' + fmtWan(m.visitors2025) + '</b></div>';
+      rows += '<div class="ct-row"><span>承载饱和度</span><b>' + pct(m.saturation) + '</b>' + tierTag(m.tier) + '</div>';
+    }
+    return '<div class="ct-name">' + esc(m.name) + '</div>' +
+      '<div class="ct-meta">' + esc(m.province) + ' · ' + esc(m.city) + ' · ' + esc(m.level) + '</div>' +
+      rows + '<div class="ct-cta">点击进入单馆详情 →</div>';
+  }
+  function initCrowdCharts() {
+    var shells = document.querySelectorAll('.chart-shell[data-chart]');
+    Array.prototype.forEach.call(shells, function (shell) {
+      var kind = shell.getAttribute('data-chart');
+      var tip = shell.querySelector('.chart-tip');
+      if (!tip) return;
+      var current = null;
+      function hide() {
+        tip.classList.remove('on');
+        if (current) { current.classList.remove('on'); current = null; }
+      }
+      function show(pt) {
+        var m = byId(pt.getAttribute('data-museum'));
+        if (!m) return;
+        if (current && current !== pt) current.classList.remove('on');
+        current = pt;
+        pt.classList.add('on');
+        tip.innerHTML = chartTipHtml(kind, m);
+        var core = pt.querySelector('.pt-core');
+        var sr = shell.getBoundingClientRect();
+        var cr = (core || pt).getBoundingClientRect();
+        var tw = tip.offsetWidth, th = tip.offsetHeight;
+        var cx = cr.left + cr.width / 2 - sr.left;
+        var left = Math.max(8, Math.min(sr.width - tw - 8, cx - tw / 2));
+        var top = cr.top - sr.top - th - 10;
+        if (top < 6) top = cr.bottom - sr.top + 10;
+        tip.style.left = left.toFixed(1) + 'px';
+        tip.style.top = top.toFixed(1) + 'px';
+        tip.classList.add('on');
+      }
+      function ptOf(e) {
+        var el = e.target && e.target.closest ? e.target.closest('.pt') : null;
+        return el && shell.contains(el) ? el : null;
+      }
+      function onOver(e) {
+        if (e.pointerType === 'touch') return;
+        /* 键盘聚焦某圆点时，页面滚动可能让静止鼠标落到别的点上；不让悬停覆盖键盘焦点对应的信息卡 */
+        var ae = document.activeElement;
+        if (ae && ae !== shell && ae.classList && ae.classList.contains('pt') && ae.matches && ae.matches(':focus-visible') && shell.contains(ae)) return;
+        var pt = ptOf(e);
+        if (pt) show(pt);
+      }
+      function onOut(e) {
+        var pt = ptOf(e);
+        if (!pt) return;
+        var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.pt') : null;
+        if (to && shell.contains(to)) return;
+        hide();
+      }
+      function onFocusIn(e) {
+        var pt = ptOf(e);
+        if (pt && (!pt.matches || pt.matches(':focus-visible'))) show(pt);
+      }
+      function onFocusOut(e) {
+        var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.pt') : null;
+        if (!to || !shell.contains(to)) hide();
+      }
+      shell.addEventListener('pointerover', onOver);
+      shell.addEventListener('pointerout', onOut);
+      shell.addEventListener('focusin', onFocusIn);
+      shell.addEventListener('focusout', onFocusOut);
+      onCleanup(function () {
+        shell.removeEventListener('pointerover', onOver);
+        shell.removeEventListener('pointerout', onOut);
+        shell.removeEventListener('focusin', onFocusIn);
+        shell.removeEventListener('focusout', onFocusOut);
+      });
+    });
   }
 
   /* ---------- line ---------- */
@@ -1479,6 +1911,7 @@
     initMagnetic();
     initRiver();
     initMapZoom();
+    initCrowdCharts();
   }
 
   /* ---------- page: overview ---------- */
@@ -1735,7 +2168,8 @@
     var filtered = crowdFiltered();
     var numeric = filtered.filter(function (m) { return m.saturation !== null; }).sort(function (a, b) { return b.saturation - a.saturation; });
     var unknown = filtered.filter(function (m) { return m.saturation === null; });
-    var rankItems = numeric.map(function (m) { return { label: m.name, value: m.saturation, tier: m.tier, id: m.id }; });
+    var quad = crowdQuadData(filtered);
+    var cap = crowdCapData(filtered);
     var unknownPills = unknown.map(function (m) { return '<span class="pill" data-museum="' + m.id + '">' + esc(m.name) + ' · ' + esc(m.capacityLabel || '未公布') + '</span>'; }).join('');
     var map = mapBlock(filtered, {
       selectedProvince: province !== '全部' ? province : '',
@@ -1785,10 +2219,8 @@
         '<div class="card-head"><div><div class="card-title">筛选结果 · ' + esc(scope) + '（' + filtered.length + ' 家）</div><div class="card-sub">同时按省区与质量等级筛选；名称使用全称。同类馆按质量等级，完整数据未含题材类型。</div></div><button class="btn btn-outline btn-sm" type="button" data-scroll-map>回到地图 ↑</button></div>' +
         (filtered.length ? crowdListHtml(filtered) : '<div class="empty">没有符合条件的博物馆。</div>') +
       '</div>' +
-      '<div class="section card" data-reveal>' +
-        '<div class="card-head"><div><div class="card-title">筛选结果排名 · ' + rankItems.length + ' 家有可比较饱和度</div><div class="card-sub">按承载饱和度降序；点条形进入单馆详情。暂不可比不参与排名。</div></div></div>' +
-        (rankItems.length ? '<div class="table-wrap" style="max-height:620px;padding:8px 6px">' + barHorizontal(rankItems, { aria: '筛选结果排名' }) + '</div>' : '<div class="empty">当前筛选下没有可计算承载饱和度的馆。</div>') +
-      '</div>' +
+      quadChartCard(quad) +
+      decompChartCard(cap) +
       '<div class="section card" data-reveal>' +
         foldPanel('crowd-unknown', '暂不可比 · 不排名', unknown.length + ' 家',
           '当前筛选下原表未给出可用承载饱和度的馆；不用邻近馆均值或设计日接待量替代。名单可滚动，点馆名进入单馆详情。',
@@ -2193,6 +2625,13 @@
     }
     if (e.key === 'Escape' && MAP_CTRL) { MAP_CTRL.reset(); return; }
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
+      var cpt = e.target.closest('.pt');
+      if (cpt) {
+        e.preventDefault();
+        var cid = cpt.getAttribute('data-museum');
+        if (cid) location.hash = '#/museum/' + cid;
+        return;
+      }
       var mp = e.target.closest('.mp');
       if (mp && mp.getAttribute('tabindex') === '0') {
         e.preventDefault();
