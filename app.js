@@ -797,7 +797,7 @@
     var X = logScale(xd0, xd1, CH_X0, CH_X1);
     var Y = logScale(yd0, yd1, CH_Y1, CH_Y0);
     var s = '<svg viewBox="0 0 ' + CH_W + ' ' + CH_H + '" class="chart-svg chart-svg--decomp" role="group" aria-label="' +
-      esc('承载容量 × 日均客流分解图：横轴日最大承载量（座，对数），纵轴日均参观量（人次/日，对数）；当前筛选 ' + all.length + ' 家，其中 ' + d.filled.length + ' 家有可比较饱和度、' + d.hollow.length + ' 家饱和度未公示（空心圈）；斜线为等饱和度线 0.3、0.6、1.0') + '">';
+      esc('承载容量 × 日均客流分解图：横轴日最大承载量（座，对数），纵轴日均参观量（人次/日，对数）；当前筛选 ' + all.length + ' 家，其中 ' + d.filled.length + ' 家有可比较饱和度、' + d.hollow.length + ' 家饱和度未公示（空心圈）；三条斜线为按分档绘制的等饱和度线：0.5 适中线、0.9 偏挤线、1.0 满载线') + '">';
 
     function isoSeg(sv) {
       var xa = Math.max(xd0, yd0 / sv), xb = Math.min(xd1, yd1 / sv);
@@ -829,11 +829,11 @@
     s += '<text class="axis-title" x="' + ((CH_X0 + CH_X1) / 2).toFixed(1) + '" y="' + (CH_H - 10) + '" text-anchor="middle">日最大承载量（座 · 对数刻度）</text>';
     s += '<text class="axis-title" text-anchor="middle" transform="translate(16 ' + ((CH_Y0 + CH_Y1) / 2).toFixed(1) + ') rotate(-90)">日均参观量（人次/日 · 对数）</text>';
 
-    /* 等饱和度斜线（对数坐标下为直线） */
-    [0.3, 0.6, 1.0].forEach(function (sv) {
+    /* 等饱和度斜线（对数坐标下为直线）：与口径图三档对齐——0.5 适中线 / 0.9 偏挤线 / 1.0 满载线 */
+    [0.5, 0.9, 1.0].forEach(function (sv) {
       var sg = isoSeg(sv);
       if (!sg) return;
-      var cls = String(sv).replace('.', '');
+      var cls = sv.toFixed(1).replace('.', '');
       s += '<line class="iso-line iso-' + cls + '" x1="' + sg.xa.toFixed(1) + '" y1="' + sg.ya.toFixed(1) + '" x2="' + sg.xb.toFixed(1) + '" y2="' + sg.yb.toFixed(1) + '"/>';
     });
     /* 圆点：先画空心（未公示），再画实心；密集处避让 */
@@ -843,13 +843,13 @@
     s += '<g class="pt-layer">' + pts.map(function (p, i) { return ptMarkup(p.m, p.x, p.y, i, p.hollow); }).join('') + '</g>';
 
     /* 斜线标签：沿线采样取离圆点与其他标签最远的位置，避免压住数据点 */
-    var lbls = [{ s: 1, txt: '1.0 · 满载线', half: 31 }, { s: 0.6, txt: '0.6', half: 10 }, { s: 0.3, txt: '0.3', half: 10 }];
+    var lbls = [{ s: 1, txt: '1.0 · 满载线', half: 34, side: 1 }, { s: 0.9, txt: '0.9 · 偏挤线', half: 34, side: -1 }, { s: 0.5, txt: '0.5 · 适中线', half: 34, side: 1 }];
     var chosen = [];
     lbls.forEach(function (lb) {
       var sg = isoSeg(lb.s);
       if (!sg) return;
       var dx = sg.xb - sg.xa, dy = sg.yb - sg.ya, len = Math.sqrt(dx * dx + dy * dy) || 1;
-      var nx = dy / len, ny = -dx / len, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      var nx = dy / len * (lb.side || 1), ny = -dx / len * (lb.side || 1), ang = Math.atan2(dy, dx) * 180 / Math.PI;
       var best = null;
       for (var t = 0.14; t <= 0.92; t += 0.02) {
         var px = sg.xa + dx * t + nx * 8, py = sg.ya + dy * t + ny * 8;
@@ -867,7 +867,7 @@
       }
       if (!best) return;
       chosen.push(best);
-      s += '<text class="iso-label l-' + String(lb.s).replace('.', '') + '" transform="translate(' + best.x.toFixed(1) + ' ' + best.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')" text-anchor="middle">' + lb.txt + '</text>';
+      s += '<text class="iso-label l-' + lb.s.toFixed(1).replace('.', '') + '" transform="translate(' + best.x.toFixed(1) + ' ' + best.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')" text-anchor="middle">' + lb.txt + '</text>';
     });
     s += '<text class="diag-note" x="' + (CH_X1 - 12) + '" y="' + (CH_Y1 - 12) + '" text-anchor="end">↖ 越靠左上越挤</text>';
     s += '</svg>';
@@ -885,7 +885,7 @@
     }
     return '<div class="chart-legend" aria-label="图例">' + base +
       '<span class="legend-item"><i class="dot hollow"></i>饱和度未公示</span>' +
-      '<span class="legend-item"><i class="lg-line lg-iso"></i>等饱和度线 0.3 / 0.6 / 1.0</span></div>';
+      '<span class="legend-item"><i class="lg-line lg-iso"></i>等饱和度线 0.5 / 0.9 / 1.0</span></div>';
   }
   function insightsHtml(items) {
     return '<div class="fig-insights" aria-label="读图要点">' + items.map(function (it) {
@@ -965,16 +965,17 @@
     return '<div class="section card fig-card" id="crowd-decomp" data-reveal>' +
       '<div class="card-head fig-head"><div>' +
         '<div class="card-title">承载容量 × 日均客流分解图</div>' +
-        '<div class="card-sub">横轴为日最大承载量（座），纵轴为日均参观量（人次/日，即 2025 年参观量 ÷ 全年开放天数），均为对数刻度。三条斜线为等饱和度线（0.3 / 0.6 / 1.0）：同一条线上饱和度相同，越靠左上越挤，1.0 线以上表示相对该分母「限额顶满」；用来看偏挤主要来自容量偏小还是客流过高。</div>' +
+        '<div class="card-sub">横轴为日最大承载量（座），纵轴为日均参观量（人次/日，即 2025 年参观量 ÷ 全年开放天数），均为对数刻度。三条斜线按上方计算口径的三档划分绘制：0.5 为宽松与适中的分界（适中线），0.9 为偏挤线，1.0 为满载线；同一条线上饱和度相同，越靠左上越挤，1.0 线以上表示相对该分母「限额顶满」。用来看偏挤是容量偏小，还是客流与开放天数推高了日均参观量。</div>' +
       '</div>' + chartLegend('decomp') + '</div>' + body + '</div>';
   }
 
   function chartTipHtml(kind, m) {
     var rows = '', daily = dailyVisitors(m);
     if (kind === 'decomp') {
+      rows += '<div class="ct-row"><span>2025 参观量</span><b>' + fmtWan(m.visitors2025) + '</b></div>';
+      rows += '<div class="ct-row"><span>全年开放天数</span><b>' + fmt(m.openDays) + ' 天</b></div>';
       rows += '<div class="ct-row"><span>日最大承载量</span><b>' + Math.round(m.capacityValue).toLocaleString('zh-CN') + ' 座</b></div>';
       rows += '<div class="ct-row"><span>日均参观量</span><b>' + (daily !== null ? Math.round(daily).toLocaleString('zh-CN') + ' 人次/日' : '—') + '</b></div>';
-      rows += '<div class="ct-row"><span>开放天数</span><b>' + fmt(m.openDays) + ' 天</b></div>';
       rows += '<div class="ct-row"><span>承载饱和度</span>' + (m.saturation === null ? '<b class="ct-muted">未公示</b>' + tierTag(m.tier) : '<b>' + pct(m.saturation) + '</b>' + tierTag(m.tier)) + '</div>';
     } else {
       rows += '<div class="ct-row"><span>2025 参观量</span><b>' + fmtWan(m.visitors2025) + '</b></div>';
