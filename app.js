@@ -797,20 +797,13 @@
     var X = logScale(xd0, xd1, CH_X0, CH_X1);
     var Y = logScale(yd0, yd1, CH_Y1, CH_Y0);
     var s = '<svg viewBox="0 0 ' + CH_W + ' ' + CH_H + '" class="chart-svg chart-svg--decomp" role="group" aria-label="' +
-      esc('承载容量 × 日均客流分解图：横轴日最大承载量（座，对数），纵轴日均参观量（人次/日，对数）；当前筛选 ' + all.length + ' 家，其中 ' + d.filled.length + ' 家有可比较饱和度、' + d.hollow.length + ' 家饱和度未公示（空心圈）；三条斜线为按分档绘制的等饱和度线：0.5 适中线、0.9 偏挤线、1.0 满载线') + '">';
+      esc('承载容量 × 日均客流分解图：横轴日最大承载量（座，对数），纵轴日均参观量（人次/日，对数）；当前筛选 ' + all.length + ' 家，其中 ' + d.filled.length + ' 家有可比较饱和度、' + d.hollow.length + ' 家饱和度未公示（空心圈）；两条斜线为按分档绘制的等饱和度线：0.5 适中线、0.9 偏挤线') + '">';
 
     function isoSeg(sv) {
       var xa = Math.max(xd0, yd0 / sv), xb = Math.min(xd1, yd1 / sv);
       if (xb <= xa) return null;
       return { xa: X(xa), ya: Y(sv * xa), xb: X(xb), yb: Y(sv * xb) };
     }
-    var seg1 = isoSeg(1);
-    if (seg1) {
-      s += '<path class="iso-above" d="M' + seg1.xa.toFixed(1) + ' ' + seg1.ya.toFixed(1) + ' L' + seg1.xb.toFixed(1) + ' ' + seg1.yb.toFixed(1) +
-        ' L' + CH_X1 + ' ' + CH_Y0 + ' L' + CH_X0 + ' ' + CH_Y0 + ' Z"/>';
-      s += '<text class="iso-above-label" x="' + (CH_X0 + 12) + '" y="' + (CH_Y0 + 20) + '">饱和度 &gt; 1.0 · 限额顶满</text>';
-    }
-
     /* 网格与刻度 */
     var xt = logTicks(xd0, xd1), yt = logTicks(yd0, yd1);
     xt.forEach(function (v) {
@@ -829,8 +822,8 @@
     s += '<text class="axis-title" x="' + ((CH_X0 + CH_X1) / 2).toFixed(1) + '" y="' + (CH_H - 10) + '" text-anchor="middle">日最大承载量（座 · 对数刻度）</text>';
     s += '<text class="axis-title" text-anchor="middle" transform="translate(16 ' + ((CH_Y0 + CH_Y1) / 2).toFixed(1) + ') rotate(-90)">日均参观量（人次/日 · 对数）</text>';
 
-    /* 等饱和度斜线（对数坐标下为直线）：与口径图三档对齐——0.5 适中线 / 0.9 偏挤线 / 1.0 满载线 */
-    [0.5, 0.9, 1.0].forEach(function (sv) {
+    /* 等饱和度斜线（对数坐标下为直线）：只画两条分档线——0.5 适中线 / 0.9 偏挤线 */
+    [0.5, 0.9].forEach(function (sv) {
       var sg = isoSeg(sv);
       if (!sg) return;
       var cls = sv.toFixed(1).replace('.', '');
@@ -843,7 +836,7 @@
     s += '<g class="pt-layer">' + pts.map(function (p, i) { return ptMarkup(p.m, p.x, p.y, i, p.hollow); }).join('') + '</g>';
 
     /* 斜线标签：沿线采样取离圆点与其他标签最远的位置，避免压住数据点 */
-    var lbls = [{ s: 1, txt: '1.0 · 满载线', half: 34, side: 1 }, { s: 0.9, txt: '0.9 · 偏挤线', half: 34, side: -1 }, { s: 0.5, txt: '0.5 · 适中线', half: 34, side: 1 }];
+    var lbls = [{ s: 0.9, txt: '0.9 · 偏挤线', half: 34, side: -1 }, { s: 0.5, txt: '0.5 · 适中线', half: 34, side: 1 }];
     var chosen = [];
     lbls.forEach(function (lb) {
       var sg = isoSeg(lb.s);
@@ -885,7 +878,7 @@
     }
     return '<div class="chart-legend" aria-label="图例">' + base +
       '<span class="legend-item"><i class="dot hollow"></i>饱和度未公示</span>' +
-      '<span class="legend-item"><i class="lg-line lg-iso"></i>等饱和度线 0.5 / 0.9 / 1.0</span></div>';
+      '<span class="legend-item"><i class="lg-line lg-iso"></i>等饱和度线 0.5 / 0.9</span></div>';
   }
   function insightsHtml(items) {
     return '<div class="fig-insights" aria-label="读图要点">' + items.map(function (it) {
@@ -933,7 +926,7 @@
       medCap !== null
         ? { k: '可比较馆容量中位', v: Math.round(medCap).toLocaleString('zh-CN') + ' 座', t: '当前筛选 ' + filled.length + ' 家有饱和度馆的日最大承载量中位数', cls: '' }
         : { k: '可比较馆容量中位', v: '—', t: '当前筛选没有可比较馆', cls: '' },
-      { k: '满载线以上（> 1.0）', v: over1 + ' 家', t: '相对该分母已「限额顶满」，不写物理超载', cls: over1 ? 'tight' : '' },
+      { k: '饱和度 > 1.0（顶满）', v: over1 + ' 家', t: '相对该分母已「限额顶满」，不写物理超载', cls: over1 ? 'tight' : '' },
       { k: '饱和度未公示（空心圈）', v: hollow.length + ' 家', t: '有容量与开放天数，原表未给饱和度；不补算、不排名', cls: '' }
     ];
     return insightsHtml(items);
@@ -965,7 +958,7 @@
     return '<div class="section card fig-card" id="crowd-decomp" data-reveal>' +
       '<div class="card-head fig-head"><div>' +
         '<div class="card-title">承载容量 × 日均客流分解图</div>' +
-        '<div class="card-sub">横轴为日最大承载量（座），纵轴为日均参观量（人次/日，即 2025 年参观量 ÷ 全年开放天数），均为对数刻度。三条斜线按上方计算口径的三档划分绘制：0.5 为宽松与适中的分界（适中线），0.9 为偏挤线，1.0 为满载线；同一条线上饱和度相同，越靠左上越挤，1.0 线以上表示相对该分母「限额顶满」。用来看偏挤是容量偏小，还是客流与开放天数推高了日均参观量。</div>' +
+        '<div class="card-sub">横轴为日最大承载量（座），纵轴为日均参观量（人次/日，即 2025 年参观量 ÷ 全年开放天数），均为对数刻度。两条斜线对应上方计算口径的两处阈值：0.5 为宽松与适中的分界（适中线），0.9 为偏挤起点（偏挤线）；同一条线上饱和度相同，越靠左上越挤。用来看偏挤是容量偏小，还是客流与开放天数推高了日均参观量。</div>' +
       '</div>' + chartLegend('decomp') + '</div>' + body + '</div>';
   }
 
